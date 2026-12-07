@@ -121,7 +121,7 @@ LoopSampler::LoopSampler(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
 
   wxString s;
 
-  s.Printf(wxT("%d"), BeatCount);
+  s.Printf("%d", BeatCount);
 
   MesCountLabel = new wxStaticText(this, -1, s, wxPoint(288, 87), wxSize(-1, 12));
   MesCountLabel->SetFont(wxFont(10, wxDEFAULT, wxNORMAL, wxNORMAL));
@@ -131,7 +131,7 @@ LoopSampler::LoopSampler(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
   MesDownBtn = new HoldButton(this, LoopSampler_MesDown, wxPoint(268, 96), wxSize(13, 9), 
 			      down_up, down_down);
 
-  s.Printf(wxT("%d"), PolyphonyCount);
+  s.Printf("%d", PolyphonyCount);
   PolyCountLabel = new wxStaticText(this, -1, s, wxPoint(288, 111), wxSize(-1, 12));
   PolyCountLabel->SetFont(wxFont(10, wxDEFAULT, wxNORMAL, wxNORMAL));
   PolyCountLabel->SetLabel(s);
@@ -302,29 +302,29 @@ LoopSampler::LoopSampler(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
 
 LoopSampler::~LoopSampler()
 {
-  delete BgBmp;
-  delete bmp;  
-  delete ls_bg;
-  delete play_up;
-  delete play_down;
-  delete open_up;
-  delete open_down;
-  delete save_up;
-  delete save_down;
-  delete seq_up;
-  delete seq_down;
-  delete opt_up;
-  delete opt_down;
-  delete up_up;
-  delete up_down;
-  delete down_up;
-  delete down_down;
-  delete fader_bg;
-  delete fader_fg;
-  delete fader_vol_bg;
-  delete fader_vol_fg;
-  delete knob_bg;
-  delete knob_fg;
+  if (BgBmp) delete BgBmp;
+  if (bmp) delete bmp;  
+  if (ls_bg) delete ls_bg;
+  if (play_up) delete play_up;
+  if (play_down) delete play_down;
+  if (open_up) delete open_up;
+  if (open_down) delete open_down;
+  if (save_up) delete save_up;
+  if (save_down) delete save_down;
+  if (seq_up) delete seq_up;
+  if (seq_down) delete seq_down;
+  if (opt_up) delete opt_up;
+  if (opt_down) delete opt_down;
+  if (up_up) delete up_up;
+  if (up_down) delete up_down;
+  if (down_up) delete down_up;
+  if (down_down) delete down_down;
+  if (fader_bg) delete fader_bg;
+  if (fader_fg) delete fader_fg;
+  if (fader_vol_bg) delete fader_vol_bg;
+  if (fader_vol_fg) delete fader_vol_fg;
+  if (knob_bg) delete knob_bg;
+  if (knob_fg) delete knob_fg;
 
   list<Slice *>::iterator k;
   for (k = Slices.begin(); k != Slices.end(); k++)
@@ -332,7 +332,7 @@ LoopSampler::~LoopSampler()
 
   //  DestroyView();
   if (Wave)
-    delete Wave;
+    if (Wave) delete Wave;
   list<LoopNote *>::iterator i;
   for (i = Notes.begin(); i != Notes.end(); i++)
     delete *i;
@@ -341,7 +341,7 @@ LoopSampler::~LoopSampler()
     {
       delete read_buf[0];
       delete read_buf[1];
-      delete read_buf;
+      if (read_buf) delete read_buf;
     }
 }
 
@@ -349,62 +349,62 @@ LoopSampler::~LoopSampler()
 void LoopSampler::OnHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("This is Wired's Loop Sampler. It enables you to load loops and modify them, by cutting them into slices for automatic loop scaling, with pitch shifting and time stretching."));
+    SendHelp("This is Wired's Loop Sampler. It enables you to load loops and modify them, by cutting them into slices for automatic loop scaling, with pitch shifting and time stretching.");
 }
 
 void LoopSampler::OnOctaveHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("This knob sets the octave of the loaded sample. It will use a pitch shifting algorithm to achieve that effect. Right click on it to set the MIDI automation controller."));
+    SendHelp("This knob sets the octave of the loaded sample. It will use a pitch shifting algorithm to achieve that effect. Right click on it to set the MIDI automation controller.");
 }
 
 void LoopSampler::OnPitchHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("Changes the pitch (speed) of the whole loaded sample. Right click on it to set the MIDI automation controller."));
+    SendHelp("Changes the pitch (speed) of the whole loaded sample. Right click on it to set the MIDI automation controller.");
 }
 
 void LoopSampler::OnAutoStretchHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("Stretch the whole sample that it synchronizes with the sequencer BPM Right click on it to set the MIDI automation controller."));
+    SendHelp("Stretch the whole sample that it synchronizes with the sequencer BPM Right click on it to set the MIDI automation controller.");
 }
 
 void LoopSampler::OnInvertHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("Inverts the sample audio data. Right click on it to set the MIDI automation controller."));
+    SendHelp("Inverts the sample audio data. Right click on it to set the MIDI automation controller.");
 }
 
 
 void LoopSampler::OnPlayHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("Plays the sample, synchronized with the sequencer."));
+    SendHelp("Plays the sample, synchronized with the sequencer.");
 }
 
 void LoopSampler::OnOpenHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("Opens an audio file or Loop Sampler patch."));
+    SendHelp("Opens an audio file or Loop Sampler patch.");
 }
 
 void LoopSampler::OnSaveHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("Saves current configuration to a Loop Sampler patch file."));
+    SendHelp("Saves current configuration to a Loop Sampler patch file.");
 }
 
 void LoopSampler::OnSendSeqHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("Send current slices configuration to the selected MIDI tracks, as MIDI notes."));
+    SendHelp("Send current slices configuration to the selected MIDI tracks, as MIDI notes.");
 }
 
 void LoopSampler::OnOptViewHelp(wxMouseEvent &event)
 {
   if (HelpMode)
-    SendHelp(_("Shows Loop Sampler's optional view."));
+    SendHelp("Shows Loop Sampler's optional view.");
 }
 
 void LoopSampler::SetBufferSize(long size) 
@@ -419,7 +419,7 @@ void LoopSampler::SetBufferSize(long size)
     {
       delete read_buf[0];
       delete read_buf[1];
-      delete read_buf;
+      if (read_buf) delete read_buf;
     }
 
   read_buf = new float *[2];
@@ -928,7 +928,7 @@ void LoopSampler::Load(int fd, long size)
 
   wxString str;
 
-  str.Printf(wxT("%d"), BeatCount);
+  str.Printf("%d", BeatCount);
   MesCountLabel->SetLabel(str);
   VolumeFader->SetValue((long)(Volume * 100.f));
   AttackFader->SetValue((long)(Attack * 100.f));
@@ -1157,10 +1157,10 @@ void LoopSampler:: SetWaveFile(WaveFile *w)
 
   if (tmpw)
     {
-      delete tmpw;
+      if (tmpw) delete tmpw;
       /*
-      delete tmpl;
-      delete tmpr;
+      if (tmpl) delete tmpl;
+      if (tmpr) delete tmpr;
       */
     }
 
@@ -1194,28 +1194,28 @@ void LoopSampler::OnOpenFile(wxCommandEvent &event)
 {
   vector<wxString> exts;  
 
-  exts.push_back(_("wav\tMicrosoft WAV format (*.wav)"));
-  exts.push_back(_("wls\tLoop Sampler patch (*.wls)"));
-  exts.push_back(_("aif\tApple/SGI AIFF format (*.aif)"));
-  exts.push_back(_("au;snd\tSun/NeXT AU format (*.au; *.snd)"));
-  exts.push_back(_("svx\tAmiga IFF / SVX8 / SV16 format (*.svx)"));
-  exts.push_back(_("paf;fap\tEnsoniq PARIS format (*.paf; *.fap)"));
-  exts.push_back(_("nist\tSphere NIST format (*.nist)"));
-  exts.push_back(_("ircam;sf\tBerkeley/IRCAM/CARL format (*.ircam; *.sf)"));
-  exts.push_back(_("voc\tCreative Labs VOC format (*.voc)"));
-  exts.push_back(_("w64\tSonic Foundry's 64 bit RIFF/WAV format (*.w64)"));
-  exts.push_back(_("raw\tRAW PCM data format (*.raw)"));
-  exts.push_back(_("mat4;mat\tMatlab (tm) V4.2 / GNU Octave 2.0 format (*.mat4; *.mat)"));
-  exts.push_back(_("mat5\tMatlab (tm) V5 / GNU Octave 2.1 format (*.mat5)"));
-  exts.push_back(_("pvf\tPortable Voice Format (*.pvf)"));
-  exts.push_back(_("xi\tFastracker 2 format (*.xi)"));
+  exts.push_back("wav\tMicrosoft WAV format (*.wav)");
+  exts.push_back("wls\tLoop Sampler patch (*.wls)");
+  exts.push_back("aif\tApple/SGI AIFF format (*.aif)");
+  exts.push_back("au;snd\tSun/NeXT AU format (*.au; *.snd)");
+  exts.push_back("svx\tAmiga IFF / SVX8 / SV16 format (*.svx)");
+  exts.push_back("paf;fap\tEnsoniq PARIS format (*.paf; *.fap)");
+  exts.push_back("nist\tSphere NIST format (*.nist)");
+  exts.push_back("ircam;sf\tBerkeley/IRCAM/CARL format (*.ircam; *.sf)");
+  exts.push_back("voc\tCreative Labs VOC format (*.voc)");
+  exts.push_back("w64\tSonic Foundry's 64 bit RIFF/WAV format (*.w64)");
+  exts.push_back("raw\tRAW PCM data format (*.raw)");
+  exts.push_back("mat4;mat\tMatlab (tm) V4.2 / GNU Octave 2.0 format (*.mat4; *.mat)");
+  exts.push_back("mat5\tMatlab (tm) V5 / GNU Octave 2.1 format (*.mat5)");
+  exts.push_back("pvf\tPortable Voice Format (*.pvf)");
+  exts.push_back("xi\tFastracker 2 format (*.xi)");
 
-  wxString s = OpenFileLoader(_("Loading sound file"), &exts);
+  wxString s = OpenFileLoader("Loading sound file", &exts);
   if (!s.empty())
     {
       wxString selfile = s;
 
-      wxProgressDialog *Progress = new wxProgressDialog(_("Loading wave file"), _("Please wait..."), 
+      wxProgressDialog *Progress = new wxProgressDialog("Loading wave file", "Please wait...", 
 							100, this, wxPD_AUTO_HIDE | wxPD_CAN_ABORT
                                                         | wxPD_REMAINING_TIME);
       Progress->Update(1);
@@ -1244,7 +1244,7 @@ void LoopSampler::OnOpenFile(wxCommandEvent &event)
 	    {
 	      BeatCount = dlg->BeatCtrl->GetValue();
 	      wxString s;      
-	      s.Printf(wxT("%d"), BeatCount);
+	      s.Printf("%d", BeatCount);
 	      MesCountLabel->SetLabel(s);
 	      SetBarCoeff();
 	      if (View)
@@ -1269,7 +1269,7 @@ void LoopSampler::OnOpenFile(wxCommandEvent &event)
 	  else 
 	    cout << "[LOOPSAMPLER] Could not open file: " << s << endl;
 	}
-      delete Progress;
+      if (Progress) delete Progress;
     }
 }
 
@@ -1279,14 +1279,14 @@ void LoopSampler::OnSaveFile(wxCommandEvent &event)
   vector<wxString> exts;
   wxString s;
 
-  exts.push_back(_("wls\tLoop Sampler patch (*.wls)"));
-  s = SaveFileLoader(_("Save Loop Sampler patch"), &exts);
+  exts.push_back("wls\tLoop Sampler patch (*.wls)");
+  s = SaveFileLoader("Save Loop Sampler patch", &exts);
 
   if (!s.empty())
     {
       wxFileName f(s);
       if (!f.HasExt())
-	s = s + wxT(".wls");
+	s = s + ".wls";
       if ((fd = open(s.mb_str(*wxConvCurrent), O_CREAT | O_TRUNC | O_WRONLY, S_IRUSR | S_IWUSR)) > -1)
 	{
 	  cout << "[LOOPSAMPLER] Patch saved: " << Save(fd) << " bytes" << endl;
@@ -1348,7 +1348,7 @@ void LoopSampler::OnMesDown(wxCommandEvent &event)
 
       BeatCount--;
       wxString s;      
-      s.Printf(wxT("%d"), BeatCount);
+      s.Printf("%d", BeatCount);
       MesCountLabel->SetLabel(s);
       SetBarCoeff();
       if (View)
@@ -1368,7 +1368,7 @@ void LoopSampler::OnMesUp(wxCommandEvent &event)
 
       BeatCount++;
       wxString s;      
-      s.Printf(wxT("%d"), BeatCount);
+      s.Printf("%d", BeatCount);
       MesCountLabel->SetLabel(s);
       SetBarCoeff();
       if (View)
@@ -1390,7 +1390,7 @@ void LoopSampler::OnPolyUp(wxCommandEvent &event)
 
       PolyphonyCount++;
       Workshop.SetPolyphony(PolyphonyCount);
-      s.Printf(wxT("%d"), PolyphonyCount);
+      s.Printf("%d", PolyphonyCount);
       PolyCountLabel->SetLabel(s);      
 
       Mutex.Unlock();  
@@ -1407,7 +1407,7 @@ void LoopSampler::OnPolyDown(wxCommandEvent &event)
 
       PolyphonyCount--;
       Workshop.SetPolyphony(PolyphonyCount);
-      s.Printf(wxT("%d"), PolyphonyCount);
+      s.Printf("%d", PolyphonyCount);
       PolyCountLabel->SetLabel(s);      
 
       Mutex.Unlock();
@@ -1571,7 +1571,7 @@ void LoopSampler::OnVolumeController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void LoopSampler::OnAttackController(wxMouseEvent &event)
@@ -1589,7 +1589,7 @@ void LoopSampler::OnAttackController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void LoopSampler::OnDecayController(wxMouseEvent &event)
@@ -1607,7 +1607,7 @@ void LoopSampler::OnDecayController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void LoopSampler::OnSustainController(wxMouseEvent &event)
@@ -1625,7 +1625,7 @@ void LoopSampler::OnSustainController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void LoopSampler::OnReleaseController(wxMouseEvent &event)
@@ -1643,7 +1643,7 @@ void LoopSampler::OnReleaseController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void LoopSampler::OnOctaveController(wxMouseEvent &event)
@@ -1661,7 +1661,7 @@ void LoopSampler::OnOctaveController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void LoopSampler::OnPitchController(wxMouseEvent &event)
@@ -1679,7 +1679,7 @@ void LoopSampler::OnPitchController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void LoopSampler::OnTempoController(wxMouseEvent &event)
@@ -1697,7 +1697,7 @@ void LoopSampler::OnTempoController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void LoopSampler::OnInvertController(wxMouseEvent &event)
@@ -1715,7 +1715,7 @@ void LoopSampler::OnInvertController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 /******** Main and mandatory library functions *********/
@@ -1723,7 +1723,7 @@ void LoopSampler::OnInvertController(wxMouseEvent &event)
 extern "C"
 {
 
-  PlugInitInfo init()
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "PLLS");
     info.Name = PLUGIN_NAME;
@@ -1733,17 +1733,18 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new LoopSampler(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
-    delete p;
+    if (p) delete p;
   }
 
 }

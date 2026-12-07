@@ -36,12 +36,12 @@ using namespace	std;
 
 Sequencer::Sequencer(WiredDocument* docParent)
   : wxThread(),
-    WiredDocument(wxT("Sequencer"), docParent)
+    WiredDocument("Sequencer", docParent)
 {
   Init();
   try
     {
-      ClickWave = new WaveFile(WiredSettings->DataDir + wxString(wxT("wired_click.wav"), *wxConvCurrent));
+      ClickWave = new WaveFile(WiredSettings->DataDir + wxString("wired_click.wav", *wxConvCurrent));
     }
   catch (...)
     {
@@ -965,14 +965,14 @@ void					Sequencer::PlayFile(wxString filename, bool isakai)
 	  wxString mDevice, mFilename, mName;
 	  int mPart;
 
-	  mDevice = filename.substr(0, filename.find(wxT(":"), 0));
-	  filename = filename.substr(filename.find(wxT(":"), 0) + 1, filename.size() - filename.find(wxT(":"), 0));
+	  mDevice = filename.substr(0, filename.find(":", 0));
+	  filename = filename.substr(filename.find(":", 0) + 1, filename.size() - filename.find(":", 0));
 	  mFilename = filename.substr(10, filename.size() - 10);
-	  int pos = mFilename.find(wxT("/"), 0);
-	  mPart = mFilename.substr(0, pos).c_str()[0] - 64;
+	  int pos = mFilename.find("/", 0);
+	  mPart = (int)mFilename.substr(0, pos).c_str()[0] - 64;
 	  mFilename = mFilename.substr(pos, mFilename.size() - pos);
 	  int opos = 0;
-	  while ((pos = mFilename.find(wxT("/"), opos)) != wxString::npos)
+	  while ((pos = mFilename.find("/", opos)) != wxString::npos)
 	    opos = pos + 1;
 
 	  mName = mFilename.substr(opos, mFilename.size() - opos);
@@ -1055,31 +1055,31 @@ void			Sequencer::Load(SaveElementArray data)
 
   for (i = 0; i < data.GetCount(); i++)
     {
-      if (data[i]->getKey() == wxT("TracksNumber"))
+      if (data[i]->getKey() == "TracksNumber")
 	nbTracks = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("Recording")) Record(data[i]->getValueInt());
-      else if (data[i]->getKey() == wxT("BPM")) SetBPM(data[i]->getValueFloat());
-      else if (data[i]->getKey() == wxT("SigNumerator")) SetSigNumerator(data[i]->getValueInt());
-      else if (data[i]->getKey() == wxT("SigDenomiator")) SetSigDenominator(data[i]->getValueInt());
-      else if (data[i]->getKey() == wxT("Loop")) Loop = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("Click")) Click = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("CurrentPos")) SetCurrentPos(data[i]->getValueFloat());
-      else if (data[i]->getKey() == wxT("BeginLoopPos"))
+      else if (data[i]->getKey() == "Recording") Record(data[i]->getValueInt());
+      else if (data[i]->getKey() == "BPM") SetBPM(data[i]->getValueFloat());
+      else if (data[i]->getKey() == "SigNumerator") SetSigNumerator(data[i]->getValueInt());
+      else if (data[i]->getKey() == "SigDenomiator") SetSigDenominator(data[i]->getValueInt());
+      else if (data[i]->getKey() == "Loop") Loop = data[i]->getValueInt();
+      else if (data[i]->getKey() == "Click") Click = data[i]->getValueInt();
+      else if (data[i]->getKey() == "CurrentPos") SetCurrentPos(data[i]->getValueFloat());
+      else if (data[i]->getKey() == "BeginLoopPos")
       {
 	BeginLoopPos = data[i]->getValueInt();
 	SeqPanel->SetBeginLoopPos(data[i]->getValueDouble());
       }
-      else if (data[i]->getKey() == wxT("EndLoopPos"))
+      else if (data[i]->getKey() == "EndLoopPos")
       {
 	EndLoopPos = data[i]->getValueInt();
 	SeqPanel->SetEndLoopPos(data[i]->getValueDouble());
       }
-      else if (data[i]->getKey() == wxT("EndPos")) EndPos = data[i]->getValueInt();
+      else if (data[i]->getKey() == "EndPos") EndPos = data[i]->getValueInt();
     }
   n = 0;
   for (i = 0; i < data.GetCount(); i++)
     {
-      if (data[i]->getKey() == (wxString(wxT("Track_")) << n))
+      if (data[i]->getKey() == (wxString("Track_") << n))
 	{
 	  SeqPanel->CreateTrack((trackType)data[i]->getValueInt());
 	  n++;
@@ -1095,22 +1095,22 @@ void			Sequencer::Save()
   int			i;
 
   // save tracks
-  saveDocData(new SaveElement(wxT("TracksNumber"), (int)Tracks.size()));
+  saveDocData(new SaveElement("TracksNumber", (int)Tracks.size()));
   for (i = 0; i < Tracks.size(); i++)
-    saveDocData(new SaveElement(wxString(wxT("Track_")) << i,
+    saveDocData(new SaveElement(wxString("Track_") << i,
 				(int)Tracks[i]->GetType()));
 
   // save states of elements (current position, bpm, ...)
-  saveDocData(new SaveElement(wxT("Recording"), Recording));
-  saveDocData(new SaveElement(wxT("BPM"), BPM));
-  saveDocData(new SaveElement(wxT("SigNumerator"), SigNumerator));
-  saveDocData(new SaveElement(wxT("SigDenominator"), SigDenominator));
-  saveDocData(new SaveElement(wxT("Loop"), Loop));
-  saveDocData(new SaveElement(wxT("Click"), Click));
-  saveDocData(new SaveElement(wxT("CurrentPos"), CurrentPos));
-  saveDocData(new SaveElement(wxT("BeginLoopPos"), BeginLoopPos));
-  saveDocData(new SaveElement(wxT("EndLoopPos"), EndLoopPos));
-  saveDocData(new SaveElement(wxT("EndPos"), EndPos));
+  saveDocData(new SaveElement("Recording", Recording));
+  saveDocData(new SaveElement("BPM", BPM));
+  saveDocData(new SaveElement("SigNumerator", SigNumerator));
+  saveDocData(new SaveElement("SigDenominator", SigDenominator));
+  saveDocData(new SaveElement("Loop", Loop));
+  saveDocData(new SaveElement("Click", Click));
+  saveDocData(new SaveElement("CurrentPos", CurrentPos));
+  saveDocData(new SaveElement("BeginLoopPos", BeginLoopPos));
+  saveDocData(new SaveElement("EndLoopPos", EndLoopPos));
+  saveDocData(new SaveElement("EndPos", EndPos));
 
 }
 

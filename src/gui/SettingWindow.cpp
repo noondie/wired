@@ -51,7 +51,7 @@
 using namespace std;
 
 SettingWindow::SettingWindow()
-  : wxDialog(0x0, -1, _("Wired Settings"), wxDefaultPosition, WIN_SIZE)
+  : wxDialog(0x0, -1, "Wired Settings", wxDefaultPosition, WIN_SIZE)
 {
   wxTreeItemId	root;
   wxTreeItemId	AudioItem;
@@ -86,13 +86,13 @@ SettingWindow::SettingWindow()
   AudioOutputPanelView();
   MidiPanelView();
 
-  SettingsTree->AddRoot(wxT(""), -1, -1);
+  SettingsTree->AddRoot("", -1, -1);
   root = SettingsTree->GetRootItem();
-  SettingsTree->AppendItem(root, _("General"), 0, -1, (wxTreeItemData*)GeneralPanel);
-  AudioItem = SettingsTree->AppendItem(root, _("Audio"), 1, -1, (wxTreeItemData*)AudioPanel);
-  SettingsTree->AppendItem(AudioItem, _("Output"), 2, -1, (wxTreeItemData*)AudioOutputPanel);
-  SettingsTree->AppendItem(AudioItem, _("Input"), 3, -1, (wxTreeItemData*)AudioInputPanel);
-  SettingsTree->AppendItem(root, _("Midi"), 4, -1, (wxTreeItemData*)MidiPanel);
+  SettingsTree->AppendItem(root, "General", 0, -1, (wxTreeItemData*)GeneralPanel);
+  AudioItem = SettingsTree->AppendItem(root, "Audio", 1, -1, (wxTreeItemData*)AudioPanel);
+  SettingsTree->AppendItem(AudioItem, "Output", 2, -1, (wxTreeItemData*)AudioOutputPanel);
+  SettingsTree->AppendItem(AudioItem, "Input", 3, -1, (wxTreeItemData*)AudioInputPanel);
+  SettingsTree->AppendItem(root, "Midi", 4, -1, (wxTreeItemData*)MidiPanel);
 
   // start with audio item already expanded
   SettingsTree->Expand(AudioItem);
@@ -104,9 +104,9 @@ SettingWindow::SettingWindow()
   GeneralPanel->Show(true);
   CurrentPanel = GeneralPanel;
 
-  OkBtn = new wxButton(this, wxID_OK, _("OK"), BTN_OK_POS, BTN_SIZE);
-  ApplyBtn = new wxButton(this, wxID_APPLY, _("Apply"), BTN_APPLY_POS, BTN_SIZE);
-  CancelBtn = new wxButton(this, wxID_CANCEL, _("Cancel"), BTN_CANCEL_POS, BTN_SIZE);
+  OkBtn = new wxButton(this, wxID_OK, "OK", BTN_OK_POS, BTN_SIZE);
+  ApplyBtn = new wxButton(this, wxID_APPLY, "Apply", BTN_APPLY_POS, BTN_SIZE);
+  CancelBtn = new wxButton(this, wxID_CANCEL, "Cancel", BTN_CANCEL_POS, BTN_SIZE);
 
   Load();
 }
@@ -124,10 +124,10 @@ SettingWindow::~SettingWindow()
 void				SettingWindow::GeneralPanelView()
 {
    GeneralPanel = new wxPanel(this, -1, PAN_POS, PAN_SIZE, wxSUNKEN_BORDER);
-   QuickWaveBox = new wxCheckBox(GeneralPanel, -1, _("Quickly render waveforms"), wxPoint(8, 8));
-   dBWaveBox = new wxCheckBox(GeneralPanel, -1, _("Render waveforms in dB mode"), wxPoint(8, 28));
-   undoRedoMaxDepthTextCtrl = new wxTextCtrl(GeneralPanel, -1, wxT(""), wxPoint(218, 50), wxSize(45, 25));
-   undoRedoMaxDepthStaticText = new wxStaticText(GeneralPanel, -1, _("Undo redo maximum depth"), wxPoint(10, 50));
+   QuickWaveBox = new wxCheckBox(GeneralPanel, -1, "Quickly render waveforms", wxPoint(8, 8));
+   dBWaveBox = new wxCheckBox(GeneralPanel, -1, "Render waveforms in dB mode", wxPoint(8, 28));
+   undoRedoMaxDepthTextCtrl = new wxTextCtrl(GeneralPanel, -1, "", wxPoint(218, 50), wxSize(45, 25));
+   undoRedoMaxDepthStaticText = new wxStaticText(GeneralPanel, -1, "Undo redo maximum depth", wxPoint(10, 50));
 }
 
 // Creates the panel for global audio settings
@@ -163,11 +163,11 @@ void				SettingWindow::AudioInputPanelView()
 
   // sizer
   InputBox = new wxBoxSizer(wxVERTICAL);
-  InputBox->Add(new wxStaticText(AudioInputPanel, -1, _("Available sound system:")), BoxFlags);
+  InputBox->Add(new wxStaticText(AudioInputPanel, -1, "Available sound system:"), BoxFlags);
   InputBox->Add(InputSystemChoice, BoxFlags);
-  InputBox->Add(new wxStaticText(AudioInputPanel, -1, _("Select Input sound card:")), BoxFlags);
+  InputBox->Add(new wxStaticText(AudioInputPanel, -1, "Select Input sound card:"), BoxFlags);
   InputBox->Add(InputDeviceChoice, BoxFlags);
-  InputBox->Add(new wxStaticText(AudioInputPanel, -1, _("Select Input channels to use with this sound card:")),
+  InputBox->Add(new wxStaticText(AudioInputPanel, -1, "Select Input channels to use with this sound card:"),
 		BoxFlags);
   InputBox->Add(InputChannelList, BoxFlags);
 
@@ -185,11 +185,11 @@ void				SettingWindow::AudioOutputPanelView()
   AudioOutputPanel = new wxPanel(this, -1, PAN_POS, PAN_SIZE, wxSUNKEN_BORDER);
 
   //samplerate and bitrate choice
-  BitRateText = new wxStaticText(AudioOutputPanel, -1, _("Sample format:"), wxPoint(8, 10));
+  BitRateText = new wxStaticText(AudioOutputPanel, -1, "Sample format:", wxPoint(8, 10));
   BitsChoice = new wxChoice(AudioOutputPanel, Setting_Bits);
-  SampleRateText = new wxStaticText(AudioOutputPanel, -1, _("Sample rate:"));
+  SampleRateText = new wxStaticText(AudioOutputPanel, -1, "Sample rate:");
   RateChoice = new wxChoice(AudioOutputPanel, Setting_Rate);
-  Latency = new wxStaticText(AudioOutputPanel, -1, _("Latency:"));
+  Latency = new wxStaticText(AudioOutputPanel, -1, "Latency:");
   LatencySlider = new wxSlider(AudioOutputPanel, Setting_Latency, 4096, 0, 65536);
   LatencySlider->SetRange(0, 8);
   LatencySlider->SetPageSize(1);
@@ -215,11 +215,11 @@ void				SettingWindow::AudioOutputPanelView()
 
   // sizer
   OutputBox = new wxBoxSizer(wxVERTICAL);
-  OutputBox->Add(new wxStaticText(AudioOutputPanel, -1, _("Available sound system:")), BoxFlags);
+  OutputBox->Add(new wxStaticText(AudioOutputPanel, -1, "Available sound system:"), BoxFlags);
   OutputBox->Add(OutputSystemChoice, BoxFlags);
-  OutputBox->Add(new wxStaticText(AudioOutputPanel, -1, _("Select Output sound card:")), BoxFlags);
+  OutputBox->Add(new wxStaticText(AudioOutputPanel, -1, "Select Output sound card:"), BoxFlags);
   OutputBox->Add(OutputDeviceChoice, BoxFlags);
-  OutputBox->Add(new wxStaticText(AudioOutputPanel, -1, _("Select left and right Output channels for this sound card:")),
+  OutputBox->Add(new wxStaticText(AudioOutputPanel, -1, "Select left and right Output channels for this sound card:"),
 		 BoxFlags);
   OutputBox->Add(OutputChannelList, BoxFlags);
   //add samplerate and bitrate choice
@@ -246,7 +246,7 @@ void				SettingWindow::AudioOutputPanelView()
 void				SettingWindow::MidiPanelView()
 {
   MidiPanel = new wxPanel(this, -1, PAN_POS, PAN_SIZE, wxSUNKEN_BORDER);
-  new wxStaticText(MidiPanel, -1, _("Select MIDI In devices to use:"),
+  new wxStaticText(MidiPanel, -1, "Select MIDI In devices to use:",
 		   wxPoint(8, 8));
   MidiInList = new wxCheckListBox(MidiPanel, Setting_MidiIn, wxPoint(8, 30), wxSize(368, 200), 0);
   PopulateMidiIn(MidiInList);
@@ -333,8 +333,8 @@ void SettingWindow::OnCancelClick(wxCommandEvent &event)
 void SettingWindow::OnApplyClick(wxCommandEvent &event)
 {
     if (MainWin->InitAudio(true) < 0)
-	wxGetApp().AlertDialog(_("audio engine"),
-			       _("Could not open audio device : check that the device is not busy (used by another application) and that your audio settings are correct."));
+	wxGetApp().AlertDialog("audio engine",
+			       "Could not open audio device : check that the device is not busy (used by another application) and that your audio settings are correct.");
   AudioLoaded = false;
   MidiLoaded = false;
 }
@@ -376,7 +376,7 @@ void SettingWindow::RefreshSystems(wxChoice* choice)
   vector<AudioSystem*>::iterator	sys;
 
   choice->Clear();
-  choice->Append(_("None"));
+  choice->Append("None");
 
   for (sys = Audio->SystemList.begin(); sys != Audio->SystemList.end(); sys++)
     choice->Append((*sys)->GetName());
@@ -388,7 +388,7 @@ void SettingWindow::RefreshDevices(wxChoice* choice, int system_selected, int se
   vector<Device*>::iterator	dev;
 
   choice->Clear();
-  choice->Append(_("None"));
+  choice->Append("None");
   choice->SetSelection(0);
 
   // system is "None"
@@ -422,9 +422,9 @@ void SettingWindow::RefreshChannels(wxCheckListBox* list, int system_selected,
     {
       str.Clear();
       if (input)
-	str << _("Input ");
+	str << "Input ";
       else
-	str << _("Output ");
+	str << "Output ";
       str << i;
       list->Append(str);
       if (i < 3)
@@ -452,7 +452,7 @@ void SettingWindow::OnOutputChanClick(wxCommandEvent &event)
   if (j > 2)
     {
       OutputChannelList->Check(event.GetInt(), false);
-      wxMessageDialog msg(this, _("No more than 2 output channels can be selected"), wxT("Wired"),
+      wxMessageDialog msg(this, "No more than 2 output channels can be selected", "Wired",
 			  wxOK | wxICON_EXCLAMATION);
       msg.ShowModal();
     }
@@ -640,8 +640,8 @@ void SettingWindow::Save()
 	}
       else
 	{
-	  WiredSettings->OutputSystemStr = wxT("None");
-	  WiredSettings->OutputDeviceStr = wxT("None");
+	  WiredSettings->OutputSystemStr = "None";
+	  WiredSettings->OutputDeviceStr = "None";
 	}
       if (input)
 	{
@@ -650,8 +650,8 @@ void SettingWindow::Save()
 	}
       else
 	{
-	  WiredSettings->InputSystemStr = wxT("None");
-	  WiredSettings->InputDeviceStr = wxT("None");
+	  WiredSettings->InputSystemStr = "None";
+	  WiredSettings->InputDeviceStr = "None";
 	}
 
       // save output channels
@@ -704,7 +704,7 @@ void SettingWindow::LoadSampleFormat()
 	      BitsChoice->SetSelection(BitsChoice->Append(_FormatTypes[n].FormatName));
 	    else
 	      BitsChoice->Append(wxString(_FormatTypes[n].FormatName) +
-				 _("[currently unsupported]"));
+				 "[currently unsupported]");
 
  if (BitsChoice->GetCount() == 0)
     {
@@ -728,7 +728,7 @@ void SettingWindow::LoadSampleRates()
 				 OutputSystemChoice->GetSelection());
 
   // put default sample rate into a string (same format like below)
-  s.Printf(wxT("%d Hz"), DEFAULT_SAMPLE_RATE_INT);
+  s.Printf("%d Hz", DEFAULT_SAMPLE_RATE_INT);
   defaultSampleRate = s;
 
   RateChoice->Clear();
@@ -738,7 +738,7 @@ void SettingWindow::LoadSampleRates()
       DeviceFormat *f = dev->SupportedFormats.at(k);
       for (i = f->SampleRates.begin(); i != f->SampleRates.end(); i++)
 	{
-	  s.Printf(wxT("%.0f Hz"), *i);
+	  s.Printf("%.0f Hz", *i);
 	  k = RateChoice->Append(s);
 
 	  // check the default value
@@ -813,7 +813,7 @@ void SettingWindow::UpdateLatency()
     }
 
   // FIXME : sth really weird delete all things after %.2f
-  s.Printf(_("Latency: %d samples per buffer, %.2f msec"),
+  s.Printf("Latency: %d samples per buffer, %.2f msec",
 	   Latencies[LatencySlider->GetValue()],
 	   static_cast<float>( static_cast<double>(
 	   (Latencies[LatencySlider->GetValue()]/res)*1000.0) ) );

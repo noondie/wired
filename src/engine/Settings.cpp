@@ -22,31 +22,31 @@ Settings::Settings()
 
   SetDefault();
 
-  ConfDir = wxString(wxT(SYSCONF_DIR)) + wxT("/");
+  ConfDir = wxString(wxT(SYSCONF_DIR)) + "/";
   PlugConfFile = ConfDir + PLUG_CONF_FILE;
 
   f.Assign(PlugConfFile);
   if (!f.FileExists())
     {
       // if not found let hope it belongs the current directory
-      ConfDir = wxT("./");
+      ConfDir = "./";
       PlugConfFile = ConfDir + PLUG_CONF_FILE;
     }
 #ifdef _WIN32
-  DataDir = wxStandardPaths::Get().GetDataDir() + wxFileName::GetPathSeparator() + wxT(DATA_DIR) + wxT("\\wired\\");
+  DataDir = wxStandardPaths::Get().GetDataDir() + wxFileName::GetPathSeparator() + wxT(DATA_DIR) + "\\wired\\";
 #else
-  DataDir = wxString(wxT(DATA_DIR)) + wxT("/wired/");
+  DataDir = wxString(wxT(DATA_DIR)) + "/wired/";
 #endif
   f.Assign(DataDir);
 
   if (!f.DirExists())
     {
       // if not found let hope it belongs the current directory
-      DataDir = wxT("./");
+      DataDir = "./";
       f.Assign(DataDir);
     }
 
-  f.AssignDir(f.GetHomeDir() + wxString(wxT("/")) + wxString(WIRED_DIRECTORY));
+  f.AssignDir(f.GetHomeDir() + wxString("/") + wxString(WIRED_DIRECTORY));
 
   HomeDir = wxString(f.GetFullPath());
 
@@ -57,7 +57,7 @@ Settings::Settings()
       if (!f.FileExists())
 	FirstLaunch = true;
 
-      conf = new wxFileConfig(WIRED_NAME, wxT("P31"),
+      conf = new wxFileConfig(WIRED_NAME, "P31",
 			  wxString(WIRED_DIRECTORY) + wxString(WIRED_CONF),
 			  wxString(WIRED_DIRECTORY) + wxString(WIRED_CONF),
 			  wxCONFIG_USE_LOCAL_FILE);
@@ -91,7 +91,7 @@ void Settings::SetDefault()
   SamplesPerBuffer = DEFAULT_SAMPLES_PER_BUFFER;
   SampleFormat = DEFAULT_SAMPLE_FORMAT;
   maxUndoRedoDepth = DEFAULT_MAXUNDOREDODEPTH;
-  WorkingDir = wxT("");
+  WorkingDir = "";
 
   // private vars
   FirstLaunch = false;
@@ -107,7 +107,7 @@ void Settings::ReadChannels(wxString Group, vector<int>& list)
   conf->SetPath(Group);
   for (l = 0; ; l++)
     {
-      s.Printf(wxT("%d"), l);
+      s.Printf("%d", l);
       if (!conf->Read(s, &val, -1))
 	return;
       list.push_back(val);
@@ -127,7 +127,7 @@ void Settings::SaveChannels(wxString Group, vector<int>& list)
   conf->SetPath(Group);
   for (l = 0, i = list.begin(); i != list.end(); i++, l++)
     {
-      s.Printf(wxT("%d"), l);
+      s.Printf("%d", l);
       conf->Write(s, (*i));
     }
 }
@@ -137,8 +137,8 @@ void Settings::Load()
   // general part
   wxString	version;
 
-  conf->SetPath(wxT("/General"));
-  conf->Read(wxT("confVersion"), &version, wxT("0"));
+  conf->SetPath("/General");
+  conf->Read("confVersion", &version, "0");
   if (version != WIRED_CONF_VERSION)
     {
       cout << "[SETTINGS] Your configuration file is deprecated or empty:" << version.mb_str() << endl;
@@ -146,28 +146,28 @@ void Settings::Load()
       return;
     }
 
-  conf->Read(wxT("QuickWaveRender"), &QuickWaveRender, false);
-  conf->Read(wxT("dbWaveRender"), &dbWaveRender, false);
-  conf->Read(wxT("maxUndoRedoDepth"), &maxUndoRedoDepth, DEFAULT_MAXUNDOREDODEPTH);
-  conf->Read(wxT("WorkingDirectory"), &WorkingDir, wxT(""));
+  conf->Read("QuickWaveRender", &QuickWaveRender, false);
+  conf->Read("dbWaveRender", &dbWaveRender, false);
+  conf->Read("maxUndoRedoDepth", &maxUndoRedoDepth, DEFAULT_MAXUNDOREDODEPTH);
+  conf->Read("WorkingDirectory", &WorkingDir, "");
 
   // audio part, system and device
-  conf->SetPath(wxT("/AudioSoundCard"));
-  conf->Read(wxT("OutputSystemStr"), &OutputSystemStr, wxT(""));
-  conf->Read(wxT("InputSystemStr"), &InputSystemStr, wxT(""));
+  conf->SetPath("/AudioSoundCard");
+  conf->Read("OutputSystemStr", &OutputSystemStr, "");
+  conf->Read("InputSystemStr", &InputSystemStr, "");
 
-  conf->Read(wxT("OutputDeviceStr"), &OutputDeviceStr, wxT(""));
-  conf->Read(wxT("InputDeviceStr"), &InputDeviceStr, wxT(""));
+  conf->Read("OutputDeviceStr", &OutputDeviceStr, "");
+  conf->Read("InputDeviceStr", &InputDeviceStr, "");
 
   // audio part, options
-  conf->SetPath(wxT("/AudioOptions"));
-  conf->Read(wxT("SampleRate"), &SampleRate, (int)DEFAULT_SAMPLE_RATE);
-  conf->Read(wxT("SampleFormat"), &SampleFormat, 0);
-  conf->Read(wxT("SamplesPerBuffer"), &SamplesPerBuffer, DEFAULT_SAMPLES_PER_BUFFER);
+  conf->SetPath("/AudioOptions");
+  conf->Read("SampleRate", &SampleRate, (int)DEFAULT_SAMPLE_RATE);
+  conf->Read("SampleFormat", &SampleFormat, 0);
+  conf->Read("SamplesPerBuffer", &SamplesPerBuffer, DEFAULT_SAMPLES_PER_BUFFER);
 
-  ReadChannels(wxT("/OutputChannels"), OutputChannels);
-  ReadChannels(wxT("/InputChannels"), InputChannels);
-  ReadChannels(wxT("/MidiDevices"), MidiIn);
+  ReadChannels("/OutputChannels", OutputChannels);
+  ReadChannels("/InputChannels", InputChannels);
+  ReadChannels("/MidiDevices", MidiIn);
 
   // avoid bad config file
   AssertConfig();
@@ -191,29 +191,29 @@ void Settings::Save()
   DeleteDeprecatedEntries();
 
   // general part
-  conf->SetPath(wxT("/General"));
-  conf->Write(wxT("confVersion"), WIRED_CONF_VERSION);
-  conf->Write(wxT("QuickWaveRender"), QuickWaveRender);
-  conf->Write(wxT("dbWaveRender"), dbWaveRender);
-  conf->Write(wxT("maxUndoRedoDepth"), maxUndoRedoDepth);
-  conf->Write(wxT("WorkingDirectory"), WorkingDir);
+  conf->SetPath("/General");
+  conf->Write("confVersion", WIRED_CONF_VERSION);
+  conf->Write("QuickWaveRender", QuickWaveRender);
+  conf->Write("dbWaveRender", dbWaveRender);
+  conf->Write("maxUndoRedoDepth", maxUndoRedoDepth);
+  conf->Write("WorkingDirectory", WorkingDir);
 
   // audio part, system and device
-  conf->SetPath(wxT("/AudioSoundCard"));
-  conf->Write(wxT("OutputSystemStr"), OutputSystemStr);
-  conf->Write(wxT("InputSystemStr"), InputSystemStr);
-  conf->Write(wxT("OutputDeviceStr"), OutputDeviceStr);
-  conf->Write(wxT("InputDeviceStr"), InputDeviceStr);
+  conf->SetPath("/AudioSoundCard");
+  conf->Write("OutputSystemStr", OutputSystemStr);
+  conf->Write("InputSystemStr", InputSystemStr);
+  conf->Write("OutputDeviceStr", OutputDeviceStr);
+  conf->Write("InputDeviceStr", InputDeviceStr);
 
   // audio part, options
-  conf->SetPath(wxT("/AudioOptions"));
-  conf->Write(wxT("SampleRate"), SampleRate);
-  conf->Write(wxT("SampleFormat"), SampleFormat);
-  conf->Write(wxT("SamplesPerBuffer"), SamplesPerBuffer);
+  conf->SetPath("/AudioOptions");
+  conf->Write("SampleRate", SampleRate);
+  conf->Write("SampleFormat", SampleFormat);
+  conf->Write("SamplesPerBuffer", SamplesPerBuffer);
 
-  SaveChannels(wxT("/OutputChannels"), OutputChannels);
-  SaveChannels(wxT("/InputChannels"), InputChannels);
-  SaveChannels(wxT("/MidiDevices"), MidiIn);
+  SaveChannels("/OutputChannels", OutputChannels);
+  SaveChannels("/InputChannels", InputChannels);
+  SaveChannels("/MidiDevices", MidiIn);
 
   // be sure to save it
   conf->Flush();
@@ -222,17 +222,17 @@ void Settings::Save()
 
 void Settings::DeleteDeprecatedEntries()
 {
-  conf->DeleteEntry(wxT("QuickWaveRender"));
-  conf->DeleteEntry(wxT("dbWaveRender"));
-  conf->DeleteEntry(wxT("maxUndoRedoDepth"));
-  conf->DeleteEntry(wxT("WorkingDirectory"));
-  conf->DeleteEntry(wxT("OutputSystem"));
-  conf->DeleteEntry(wxT("InputSystem"));
-  conf->DeleteEntry(wxT("OutputDevice"));
-  conf->DeleteEntry(wxT("InputDevice"));
-  conf->DeleteEntry(wxT("SampleRate"));
-  conf->DeleteEntry(wxT("SampleFormat"));
-  conf->DeleteEntry(wxT("SamplesPerBuffer"));
+  conf->DeleteEntry("QuickWaveRender");
+  conf->DeleteEntry("dbWaveRender");
+  conf->DeleteEntry("maxUndoRedoDepth");
+  conf->DeleteEntry("WorkingDirectory");
+  conf->DeleteEntry("OutputSystem");
+  conf->DeleteEntry("InputSystem");
+  conf->DeleteEntry("OutputDevice");
+  conf->DeleteEntry("InputDevice");
+  conf->DeleteEntry("SampleRate");
+  conf->DeleteEntry("SampleFormat");
+  conf->DeleteEntry("SamplesPerBuffer");
 }
 
 vector<wxFileName>	Settings::GetRecentDirs()
@@ -241,14 +241,14 @@ vector<wxFileName>	Settings::GetRecentDirs()
   int					i;
   wxString				recent, tmpstr;
   wxFileName			path;
-  wxString				Group = wxT("/Recent");
+  wxString				Group = "/Recent";
   int					max_recent;
   long					l;
 
   if(conf)
   {
 	conf->SetPath(Group);
-	if (conf->Read(wxT("max_recent"), &tmpstr))
+	if (conf->Read("max_recent", &tmpstr))
 	  tmpstr.ToLong(&l);
 	else
 	  l = MAX_RECENT;
@@ -256,7 +256,7 @@ vector<wxFileName>	Settings::GetRecentDirs()
 	for (i = 0; i < max_recent; i++)
 	{
 	  recent.Clear();
-	  recent << wxT("Recent") << i;
+	  recent << "Recent" << i;
 	  if (conf->Read(recent, &tmpstr))
 	  {
 	    path.Assign(tmpstr);
@@ -277,14 +277,14 @@ void	Settings::RemoveRecentDir(int idx)
   long					l;
   wxString				recent, tmpstr;
   wxFileName			path;
-  wxString				Group = wxT("/Recent");
+  wxString				Group = "/Recent";
   int					max_recent;
 
   if(conf)
   {
 	conf->SetPath(Group);
-	conf->Read(wxT("max_recent"), &tmpstr, wxT(""));
-	if (tmpstr != wxT(""))
+	conf->Read("max_recent", &tmpstr, "");
+	if (tmpstr != "")
 	  tmpstr.ToLong(&l);
 	else
 	  l = MAX_RECENT;
@@ -292,8 +292,8 @@ void	Settings::RemoveRecentDir(int idx)
 	for (i = 0; i < max_recent; i++)
 	{
 	  recent.Clear();
-	  recent << wxT("Recent") << i;
-	  conf->Read(recent, &tmpstr, wxT(""));
+	  recent << "Recent" << i;
+	  conf->Read(recent, &tmpstr, "");
 	  path.Assign(tmpstr);
 	  if (path.DirExists() && i != idx)
 		pathList.push_back(path);
@@ -303,7 +303,7 @@ void	Settings::RemoveRecentDir(int idx)
 	  for (i = 0; i < pathList.size() && i < max_recent; i++)
 	  {
 		recent.Clear();
-		recent << wxT("Recent") << i;
+		recent << "Recent" << i;
 		conf->Write(recent, pathList[i].GetFullPath());
 	  }
   }
@@ -317,15 +317,15 @@ bool Settings::AddDirToRecent(wxString pathstr)
   wxString				tmpstr, recent;
   wxFileName			newpath, path;
   int					i;
-  wxString				Group = wxT("/Recent");
+  wxString				Group = "/Recent";
   int					max_recent;
   long					l;
 
   if(conf)
   {
 	conf->SetPath(Group);
-	conf->Read(wxT("max_recent"), &tmpstr, wxT(""));
-	if (tmpstr != wxT(""))
+	conf->Read("max_recent", &tmpstr, "");
+	if (tmpstr != "")
 	  tmpstr.ToLong(&l);
 	else
 	  l = MAX_RECENT;
@@ -337,8 +337,8 @@ bool Settings::AddDirToRecent(wxString pathstr)
 	for (i = 0; i < max_recent; i++)
 	{
 	  recent.Clear();
-	  recent << wxT("Recent") << i;
-	  conf->Read(recent, &tmpstr, wxT(""));
+	  recent << "Recent" << i;
+	  conf->Read(recent, &tmpstr, "");
 	  path.Assign(tmpstr);
 	  // DirExists or IsOk ?
 	  if (path.DirExists())
@@ -350,7 +350,7 @@ bool Settings::AddDirToRecent(wxString pathstr)
 	for (i = 0; i < pathList.size() && i < max_recent; i++)
 	{
 	  recent.Clear();
-	  recent << wxT("Recent") << i;
+	  recent << "Recent" << i;
 	  conf->Write(recent, pathList[i].GetFullPath());
 	}
   }

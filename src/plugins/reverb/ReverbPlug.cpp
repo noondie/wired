@@ -30,10 +30,9 @@ ReverbPlugin::ReverbPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
 {
   Init();
 
-  wxImage *tr_bg = 
-    new wxImage(GetDataDir() + wxString(IMG_RV_BG), 
+  wxImage tr_bg(GetDataDir() + wxString(IMG_RV_BG), 
 		wxBITMAP_TYPE_PNG);
-  TpBmp = new wxBitmap(*tr_bg);  
+  TpBmp = new wxBitmap(tr_bg);  
   bmp = new wxBitmap(GetDataDir() + wxString(IMG_RV_BMP), 
 		     wxBITMAP_TYPE_BMP);
   img_bg = new wxImage(GetDataDir() + wxString(IMG_RV_FADER_BG), 
@@ -412,8 +411,8 @@ void ReverbPlugin::OnPaint(wxPaintEvent &event)
 
 extern "C"
 {
-  
-  PlugInitInfo init()
+
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "REVERB");
     info.Name = PLUGIN_NAME;
@@ -423,17 +422,19 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new ReverbPlugin(*startinfo, &info);
     return (p);
   }
   
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
     delete p;
   }
   
 }
+

@@ -49,7 +49,7 @@ void WiredLibFlac::init(list<s_LibInfo> &Info)
   int			temp;
 
   LibInfo.CodecMask = EXIST;
-  LibInfo.Extension = _("flac\tFree Lossless Audio Codec (*.flac)");
+  LibInfo.Extension = "flac\tFree Lossless Audio Codec (*.flac)";
   LibInfo.Note = 5;
   handle = dlopen(SO_NAME, RTLD_LAZY);
   if (!handle)

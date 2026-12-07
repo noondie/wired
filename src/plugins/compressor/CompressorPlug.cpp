@@ -18,9 +18,8 @@ CompressorPlugin::CompressorPlugin(PlugStartInfo &startinfo, PlugInitInfo *initi
 {
   Init();
 
-  wxImage *tr_bg = 
-    new wxImage(GetDataDir() + wxString(IMG_CP_BG), wxBITMAP_TYPE_PNG);
-  if (tr_bg)
+  wxImage tr_bg(GetDataDir() + wxString(IMG_CP_BG), wxBITMAP_TYPE_PNG);
+  if (tr_bg.IsOk())
     TpBmp = new wxBitmap(tr_bg);
   
   bmp = new wxBitmap(GetDataDir() + wxString(IMG_CP_BMP), wxBITMAP_TYPE_BMP); 
@@ -106,7 +105,7 @@ void CompressorPlugin::OnPaint(wxPaintEvent &event)
 extern "C"
 {
 
-  PlugInitInfo init()
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "COMP");
     info.Name = PLUGIN_NAME;
@@ -116,15 +115,16 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new CompressorPlugin(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
     delete p;
   }

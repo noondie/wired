@@ -13,17 +13,17 @@
 #include "DownButton.h"
 #include "midi.h"
 
-#define PLUGIN_NAME	wxT("Crusher")
+#define PLUGIN_NAME	"Crusher"
 
-#define IMG_CR_BG	wxT("plugins/crusher/crusher_bg.png")
-#define IMG_CR_BMP	wxT("plugins/crusher/CrusherPlug.bmp")
-#define IMG_CR_FADER_BG	wxT("plugins/crusher/fader_bg.png")
-#define IMG_CR_FADER_FG	wxT("plugins/crusher/fader_button.png")
+#define IMG_CR_BG	"plugins/crusher/crusher_bg.png"
+#define IMG_CR_BMP	"plugins/crusher/CrusherPlug.bmp"
+#define IMG_CR_FADER_BG	"plugins/crusher/fader_bg.png"
+#define IMG_CR_FADER_FG	"plugins/crusher/fader_button.png"
 
-#define IMG_LIQUID_ON	wxT("plugins/reverb/liquid-cristal_play.png")
-#define IMG_LIQUID_OFF	wxT("plugins/reverb/liquid-cristal_stop.png")
-#define IMG_BYPASS_ON	wxT("plugins/reverb/bypass_button_down.png")
-#define IMG_BYPASS_OFF	wxT("plugins/reverb/bypass_button_up.png")
+#define IMG_LIQUID_ON	"plugins/reverb/liquid-cristal_play.png"
+#define IMG_LIQUID_OFF	"plugins/reverb/liquid-cristal_stop.png"
+#define IMG_BYPASS_ON	"plugins/reverb/bypass_button_down.png"
+#define IMG_BYPASS_OFF	"plugins/reverb/bypass_button_up.png"
 
 static PlugInitInfo info;
 
@@ -40,7 +40,7 @@ class		CrusherPlugin: public Plugin
   void		Load(int fd, long size);
   long		Save(int fd);
 
-  wxString	DefaultName() { return wxT("Crusher"); }
+  wxString	DefaultName() { return "Crusher"; }
   
   bool		IsAudio();
   bool		IsMidi();
@@ -106,10 +106,9 @@ CrusherPlugin::CrusherPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
 {
   Init();
 
-  wxImage *tr_bg = 
-    new wxImage(GetDataDir() + wxString(IMG_CR_BG), wxBITMAP_TYPE_PNG);
-  if (tr_bg)
-    TpBmp = new wxBitmap(*tr_bg);
+  wxImage tr_bg(GetDataDir() + wxString(IMG_CR_BG), wxBITMAP_TYPE_PNG);
+  if (tr_bg.IsOk())
+    TpBmp = new wxBitmap(tr_bg);
   
   bmp = new wxBitmap(GetDataDir() + wxString(IMG_CR_BMP), wxBITMAP_TYPE_BMP); 
 
@@ -296,7 +295,7 @@ void			CrusherPlugin::OnBypassController(wxMouseEvent &event)
 extern "C"
 {
 
-  PlugInitInfo init()
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "CRUS");
     info.Name = PLUGIN_NAME;
@@ -306,17 +305,19 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new CrusherPlugin(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
     delete p;
   }
 
 }
+

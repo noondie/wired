@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -280,7 +280,7 @@ if(ENABLE_TESTS)
+     add_subdirectory(test)
+ endif()
+ 
+-if(INSTALL_MANPAGES)
++if(FALSE AND INSTALL_MANPAGES)
+     if(NOT Pandoc_FOUND)
+         message(FATAL_ERROR "Pandoc nor prebuild manpages are found.  Cannot install manpages.  Set
+   INSTALL_MANPAGES to OFF to build without man pages")

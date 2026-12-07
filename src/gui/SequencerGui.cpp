@@ -38,22 +38,22 @@
 DEFINE_EVENT_TYPE(EVT_DROP)
 const struct s_combo_choice		ComboChoices[NB_COMBO_CHOICES + 1] =
 {
-  { _("Bar")	,	1	},
-  { wxT("1/2")	,	2	},
-  { wxT("1/4")	,	4	},
-  { wxT("1/8")	,	8	},
-  { wxT("1/16")	,	16	},
-  { wxT("1/32")	,	32	},
-  { wxT("1/64")	,	64	},
-  { wxT("1/128"),	128	},
-  { wxT("1/256"),	256	},
-  { wxT("")	,	4242	}
+  { "Bar"	,	1	},
+  { "1/2"	,	2	},
+  { "1/4"	,	4	},
+  { "1/8"	,	8	},
+  { "1/16"	,	16	},
+  { "1/32"	,	32	},
+  { "1/64"	,	64	},
+  { "1/128",	128	},
+  { "1/256",	256	},
+  { ""	,	4242	}
 };
 
 SequencerGui::SequencerGui(wxWindow *parent, const wxPoint &pos, const wxSize &size,
 			   wxWindow *mainwindow, WiredDocument* docParent)
   : wxPanel(parent, -1, pos, size, wxSIMPLE_BORDER | wxWS_EX_PROCESS_IDLE),
-    WiredDocument(wxT("SequencerGui"), docParent)
+    WiredDocument("SequencerGui", docParent)
 {
   wxSize				s;
   wxSize				v;
@@ -80,12 +80,12 @@ SequencerGui::SequencerGui(wxWindow *parent, const wxPoint &pos, const wxSize &s
   SetForegroundColour(CL_SEQ_FOREGROUND);
   Toolbar = new wxToolBar(this, -1, wxPoint(-1, -1), wxSize(-1, TOOLS_HEIGHT), wxTB_FLAT);
   Toolbar->SetToolBitmapSize(wxSize(ICONS_SIZE,ICONS_SIZE));
-  Toolbar->AddRadioTool(ID_SEQ_MOVE, _("Move"), wxBitmap(WiredSettings->DataDir + HAND_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + HAND_DOWN, wxBITMAP_TYPE_PNG), _("Move Pattern"), _("Move Pattern"), NULL);
-  Toolbar->AddRadioTool(ID_SEQ_DRAW, _("Draw"), wxBitmap(WiredSettings->DataDir + DRAW_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + DRAW_DOWN, wxBITMAP_TYPE_PNG), _("Draw Pattern"), _("Draw Pattern"), NULL);
-  Toolbar->AddRadioTool(ID_SEQ_DEL, _("Delete"), wxBitmap(WiredSettings->DataDir + ERASE_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + ERASE_DOWN, wxBITMAP_TYPE_PNG), _("Delete Pattern"), _("Deletes notes"), NULL);
-  Toolbar->AddRadioTool(ID_SEQ_SPLIT, _("Split"), wxBitmap(WiredSettings->DataDir + SPLIT_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + SPLIT_DOWN, wxBITMAP_TYPE_PNG), _("Split Pattern"), _("Split Pattern"), NULL);
-  Toolbar->AddRadioTool(ID_SEQ_MERGE, _("Merge"), wxBitmap(WiredSettings->DataDir + MERGE_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + MERGE_DOWN, wxBITMAP_TYPE_PNG), _("Merge Patterns"), _("Merge Patterns"), NULL);
-  Toolbar->AddRadioTool(ID_SEQ_COLOR, _("Color"), wxBitmap(WiredSettings->DataDir + COLOR_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + COLOR_DOWN, wxBITMAP_TYPE_PNG),  _("Color Pattern"),  _("Delete Pattern"), NULL);
+  Toolbar->AddRadioTool(ID_SEQ_MOVE, "Move", wxBitmap(WiredSettings->DataDir + HAND_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + HAND_DOWN, wxBITMAP_TYPE_PNG), "Move Pattern", "Move Pattern", NULL);
+  Toolbar->AddRadioTool(ID_SEQ_DRAW, "Draw", wxBitmap(WiredSettings->DataDir + DRAW_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + DRAW_DOWN, wxBITMAP_TYPE_PNG), "Draw Pattern", "Draw Pattern", NULL);
+  Toolbar->AddRadioTool(ID_SEQ_DEL, "Delete", wxBitmap(WiredSettings->DataDir + ERASE_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + ERASE_DOWN, wxBITMAP_TYPE_PNG), "Delete Pattern", "Deletes notes", NULL);
+  Toolbar->AddRadioTool(ID_SEQ_SPLIT, "Split", wxBitmap(WiredSettings->DataDir + SPLIT_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + SPLIT_DOWN, wxBITMAP_TYPE_PNG), "Split Pattern", "Split Pattern", NULL);
+  Toolbar->AddRadioTool(ID_SEQ_MERGE, "Merge", wxBitmap(WiredSettings->DataDir + MERGE_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + MERGE_DOWN, wxBITMAP_TYPE_PNG), "Merge Patterns", "Merge Patterns", NULL);
+  Toolbar->AddRadioTool(ID_SEQ_COLOR, "Color", wxBitmap(WiredSettings->DataDir + COLOR_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + COLOR_DOWN, wxBITMAP_TYPE_PNG),  "Color Pattern",  "Delete Pattern", NULL);
 
   BrushColor = CL_DEFAULT_SEQ_BRUSH;
   ColorBox = new ColoredBox(Toolbar, ID_SEQ_COLORBOX, wxDefaultPosition, wxSize(ICONS_SIZE,ICONS_SIZE), BrushColor, CL_DEFAULT_SEQ_PEN);
@@ -94,7 +94,7 @@ SequencerGui::SequencerGui(wxWindow *parent, const wxPoint &pos, const wxSize &s
   ColorDialogBox = new wxColourDialog(mainwindow, 0);
   Connect(ID_SEQ_COLORBOX, wxEVT_SCROLL_TOP, (wxObjectEventFunction)(wxEventFunction)(wxScrollEventFunction) &SequencerGui::OnColoredBoxClick);
   Toolbar->AddSeparator();
-  Toolbar->AddCheckTool(ID_SEQ_MAGNET, _("Magnet"), wxBitmap(WiredSettings->DataDir + MAGN_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + MAGN_DOWN, wxBITMAP_TYPE_PNG), _("Magnetize"), _("Magnetize"), NULL);
+  Toolbar->AddCheckTool(ID_SEQ_MAGNET, "Magnet", wxBitmap(WiredSettings->DataDir + MAGN_UP, wxBITMAP_TYPE_PNG), wxBitmap(WiredSettings->DataDir + MAGN_DOWN, wxBITMAP_TYPE_PNG), "Magnetize", "Magnetize", NULL);
   for (c = 0; c < NB_COMBO_CHOICES; c++)
     combo_choices[c] = ComboChoices[c].s;
   MagnetQuant = new wxComboBox(Toolbar, ID_SEQ_COMBO_MAGNET, DEFAULT_MAGNETISM_COMBO_VALUE,
@@ -112,7 +112,7 @@ SequencerGui::SequencerGui(wxWindow *parent, const wxPoint &pos, const wxSize &s
   HorizScrollBar = new wxScrollBar(this, ID_SEQ_SCROLLING, wxPoint(-1, -1), wxSize(-1, -1), wxSB_HORIZONTAL);
   TrackView = new wxScrolledWindow(this, ID_TRACK_VIEW, wxPoint(-1, -1), wxSize(TRACK_WIDTH, -1), wxSUNKEN_BORDER);
   VertZoomSlider = new wxSlider(this, ID_SEQ_VSLIDER, 100, 100, 400, wxPoint(-1, -1), wxSize(-1, RULER_HEIGHT),
-				wxMAXIMIZE_BOX | wxNO_BORDER, wxDefaultValidator, _("Vertical Zoom"));
+				wxMAXIMIZE_BOX | wxNO_BORDER, wxDefaultValidator, "Vertical Zoom");
   HoriZoomSlider = new wxSlider(this, ID_SEQ_HSLIDER, 100, 25, 400, wxPoint(-1, -1),
 				wxSize(-1, HorizScrollBar->GetSize().y));
   RulerPanel = new Ruler(this, ID_SEQ_RULER, wxPoint(-1, -1), wxSize(-1, RULER_HEIGHT));
@@ -165,14 +165,14 @@ SequencerGui::SequencerGui(wxWindow *parent, const wxPoint &pos, const wxSize &s
   Connect(ID_SEQ_DRAWMIDI, TYPE_SEQ_DRAWMIDI, (wxObjectEventFunction)&SequencerGui::OnDrawMidi);
   // Cr?ation du popup menu
   PopMenu = new wxMenu();
-  PopMenu->Append(ID_POPUP_MOVE_TO_CURSOR, _("Move to cursor"));
-  PopMenu->Append(ID_POPUP_DELETE, _("Delete"));
+  PopMenu->Append(ID_POPUP_MOVE_TO_CURSOR, "Move to cursor");
+  PopMenu->Append(ID_POPUP_DELETE, "Delete");
   PopMenu->AppendSeparator();
-  PopMenu->Append(ID_POPUP_CUT, _("Cut"));
-  PopMenu->Append(ID_POPUP_COPY, _("Copy"));
-  PopMenu->Append(ID_POPUP_PASTE, _("Paste"));
+  PopMenu->Append(ID_POPUP_CUT, "Cut");
+  PopMenu->Append(ID_POPUP_COPY, "Copy");
+  PopMenu->Append(ID_POPUP_PASTE, "Paste");
   PopMenu->AppendSeparator();
-  PopMenu->Append(ID_POPUP_SELECT_ALL, _("Select all"));
+  PopMenu->Append(ID_POPUP_SELECT_ALL, "Select all");
 
   Connect(ID_POPUP_MOVE_TO_CURSOR, wxEVT_COMMAND_MENU_SELECTED,
 	  (wxObjectEventFunction)(wxEventFunction)(wxCommandEventFunction)
@@ -1112,19 +1112,19 @@ void					SequencerGui::Drop(wxCommandEvent &event)
 // WiredDocument implementation
 void					SequencerGui::Save()
 {
-  saveDocData(new SaveElement(wxT("HoriZoomFactor"), HoriZoomFactor));
-  saveDocData(new SaveElement(wxT("VertZoomFactor"), VertZoomFactor));
-  saveDocData(new SaveElement(wxT("CurrentXScrollPos"), CurrentXScrollPos));
-  saveDocData(new SaveElement(wxT("CurrentYScrollPos"), CurrentYScrollPos));
-  saveDocData(new SaveElement(wxT("FirstMeasure"), FirstMeasure));
-  saveDocData(new SaveElement(wxT("LastMeasure"),LastMeasure ));
-  saveDocData(new SaveElement(wxT("FollowPlayCursor"), FollowPlayCursor));
-  saveDocData(new SaveElement(wxT("Magnetism"), Magnetism));
-  saveDocData(new SaveElement(wxT("CursorMagnetism"), CursorMagnetism));
-  saveDocData(new SaveElement(wxT("PatternMagnetism"), PatternMagnetism));
-  saveDocData(new SaveElement(wxT("VertNowPos"), (int)VertNowPos));
-  saveDocData(new SaveElement(wxT("HorizNowPos"), (int)HorizNowPos));
-  saveDocData(new SaveElement(wxT("DoCut"), DoCut));
+  saveDocData(new SaveElement("HoriZoomFactor", HoriZoomFactor));
+  saveDocData(new SaveElement("VertZoomFactor", VertZoomFactor));
+  saveDocData(new SaveElement("CurrentXScrollPos", CurrentXScrollPos));
+  saveDocData(new SaveElement("CurrentYScrollPos", CurrentYScrollPos));
+  saveDocData(new SaveElement("FirstMeasure", FirstMeasure));
+  saveDocData(new SaveElement("LastMeasure",LastMeasure ));
+  saveDocData(new SaveElement("FollowPlayCursor", FollowPlayCursor));
+  saveDocData(new SaveElement("Magnetism", Magnetism));
+  saveDocData(new SaveElement("CursorMagnetism", CursorMagnetism));
+  saveDocData(new SaveElement("PatternMagnetism", PatternMagnetism));
+  saveDocData(new SaveElement("VertNowPos", (int)VertNowPos));
+  saveDocData(new SaveElement("HorizNowPos", (int)HorizNowPos));
+  saveDocData(new SaveElement("DoCut", DoCut));
 }
 
 void					SequencerGui::Load(SaveElementArray data)
@@ -1137,19 +1137,19 @@ void					SequencerGui::Load(SaveElementArray data)
   }
   for (i = 0; i < data.GetCount(); i++)
     {
-      if (data[i]->getKey() == wxT("HoriZoomFactor"))		HoriZoomFactor = data[i]->getValueFloat();
-      else if (data[i]->getKey() == wxT("VertZoomFactor"))	VertZoomFactor = data[i]->getValueFloat();
-      else if (data[i]->getKey() == wxT("CurrentXScrollPos"))	CurrentXScrollPos = data[i]->getValueDouble();
-      else if (data[i]->getKey() == wxT("CurrentYScrollPos"))	CurrentYScrollPos = data[i]->getValueDouble();
-      else if (data[i]->getKey() == wxT("FirstMeasure"))	FirstMeasure = data[i]->getValueDouble();
-      else if (data[i]->getKey() == wxT("LastMeasure"))		LastMeasure = data[i]->getValueDouble();
-      else if (data[i]->getKey() == wxT("FollowPlayCursor"))	FollowPlayCursor = (char)data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("Magnetism"))		Magnetism = (char)data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("CursorMagnetism"))	CursorMagnetism = (unsigned short)data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("PatternMagnetism"))	PatternMagnetism = (unsigned short)data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("VertNowPos"))		VertNowPos = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("HorizNowPos"))		HorizNowPos = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("DoCut"))		DoCut = data[i]->getValueInt();
+      if (data[i]->getKey() == "HoriZoomFactor")		HoriZoomFactor = data[i]->getValueFloat();
+      else if (data[i]->getKey() == "VertZoomFactor")	VertZoomFactor = data[i]->getValueFloat();
+      else if (data[i]->getKey() == "CurrentXScrollPos")	CurrentXScrollPos = data[i]->getValueDouble();
+      else if (data[i]->getKey() == "CurrentYScrollPos")	CurrentYScrollPos = data[i]->getValueDouble();
+      else if (data[i]->getKey() == "FirstMeasure")	FirstMeasure = data[i]->getValueDouble();
+      else if (data[i]->getKey() == "LastMeasure")		LastMeasure = data[i]->getValueDouble();
+      else if (data[i]->getKey() == "FollowPlayCursor")	FollowPlayCursor = (char)data[i]->getValueInt();
+      else if (data[i]->getKey() == "Magnetism")		Magnetism = (char)data[i]->getValueInt();
+      else if (data[i]->getKey() == "CursorMagnetism")	CursorMagnetism = (unsigned short)data[i]->getValueInt();
+      else if (data[i]->getKey() == "PatternMagnetism")	PatternMagnetism = (unsigned short)data[i]->getValueInt();
+      else if (data[i]->getKey() == "VertNowPos")		VertNowPos = data[i]->getValueInt();
+      else if (data[i]->getKey() == "HorizNowPos")		HorizNowPos = data[i]->getValueInt();
+      else if (data[i]->getKey() == "DoCut")		DoCut = data[i]->getValueInt();
     }
 }
 

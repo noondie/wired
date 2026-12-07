@@ -82,7 +82,7 @@ BeatBoxChannel::BeatBoxChannel( wxWindow *parent, wxWindowID id,
   
   /* Wave label */
   WaveLabel = 
-    new wxStaticText(this, -1, _("empty"), wxPoint(10,5), wxSize(25, 10), 
+    new wxStaticText(this, -1, "empty", wxPoint(10,5), wxSize(25, 10), 
 		     wxALIGN_RIGHT);
   WaveLabel->SetFont(wxFont(8, wxNORMAL, wxNORMAL, wxNORMAL));
   WaveLabel->SetForegroundColour(*wxWHITE);
@@ -220,7 +220,7 @@ BeatBoxChannel::BeatBoxChannel( wxWindow *parent, wxWindowID id,
   Voices = 8;
   PolyKnob = new CycleKnob(this, BC_Pol, 3, imgs_, 10, 1, 99, 8,
 			   wxPoint(4, 175), wxDefaultSize);
-  VoicesLabel = new wxStaticText(this, -1, wxT("8"), 
+  VoicesLabel = new wxStaticText(this, -1, "8", 
 				 wxPoint(25,180), wxSize(16,8), wxALIGN_RIGHT);
   VoicesLabel->SetFont(wxFont(8, wxBOLD, wxBOLD, wxBOLD));
   VoicesLabel->SetForegroundColour(*wxWHITE);
@@ -551,13 +551,13 @@ void BeatBoxChannel::OnSelectChannel(wxCommandEvent& WXUNUSED(e))
 
 void BeatBoxChannel::OnLoadSound(wxCommandEvent& WXUNUSED(e))
 {
-  wxString selfile = DRM31->OpenFileLoader(_("Loading sound file"), 0x0);
+  wxString selfile = DRM31->OpenFileLoader("Loading sound file", 0x0);
   if (!selfile.empty())
     {
       WaveFile *w;
       
       wxProgressDialog *Progress = 
-	new wxProgressDialog(_("Loading wave file"), _("Please wait..."), 
+	new wxProgressDialog("Loading wave file", "Please wait...", 
 			     100, this, wxPD_AUTO_HIDE | wxPD_CAN_ABORT
 			     | wxPD_REMAINING_TIME);
       Progress->Update(1);
@@ -694,7 +694,7 @@ void BeatBoxChannel::OnPolyphonyChange(wxCommandEvent& WXUNUSED(e))
 {
   unsigned int n = PolyKnob->GetValue();
   wxString s;
-  s.Printf(wxT("%d"), n);
+  s.Printf("%d", n);
   VoicesLabel->SetLabel(s);
   PatternMutex->Lock();
   Voices = n;
@@ -948,7 +948,7 @@ void BeatBoxChannel::UpdateGui()
   
   PolyKnob->SetValue(Voices);
   wxString s;
-  s.Printf(wxT("%d"), Voices);
+  s.Printf("%d", Voices);
   VoicesLabel->SetLabel(s);
   
   DeSelect();
@@ -972,77 +972,77 @@ void BeatBoxChannel::OnLeave(wxMouseEvent& event)
 void BeatBoxChannel::OnSelectHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Use this button to display and edit the tracker associated to this channel"));
+    DRM31->SendHelp("Use this button to display and edit the tracker associated to this channel");
 }
 
 void BeatBoxChannel::OnLoadHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Use this button to open the sound file browser"));
+    DRM31->SendHelp("Use this button to open the sound file browser");
 }
 
 void BeatBoxChannel::OnReverseHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Invert playing order of samples"));
+    DRM31->SendHelp("Invert playing order of samples");
 }
 
 void BeatBoxChannel::OnMuteHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Mute the channel"));
+    DRM31->SendHelp("Mute the channel");
 }
 
 void BeatBoxChannel::OnSoloHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Mute all other channels"));
+    DRM31->SendHelp("Mute all other channels");
 }
 
 void BeatBoxChannel::OnPlayHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Play the sound instantaneously"));
+    DRM31->SendHelp("Play the sound instantaneously");
 }
 
 void BeatBoxChannel::OnLevHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Set level of the channel"));
+    DRM31->SendHelp("Set level of the channel");
 }
 
 void BeatBoxChannel::OnPanHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Panoramic left - right"));
+    DRM31->SendHelp("Panoramic left - right");
 }
 
 void BeatBoxChannel::OnStaHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Set the starting point of the playing sound"));
+    DRM31->SendHelp("Set the starting point of the playing sound");
 }
 
 void BeatBoxChannel::OnEndHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Set the ending point of the playing sound"));
+    DRM31->SendHelp("Set the ending point of the playing sound");
 }
 
 void BeatBoxChannel::OnPitHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Set channel's pitch"));
+    DRM31->SendHelp("Set channel's pitch");
 }
 
 void BeatBoxChannel::OnVelHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Set channel's velocity"));
+    DRM31->SendHelp("Set channel's velocity");
 }
 
 void BeatBoxChannel::OnPolHelp(wxMouseEvent& event)
 {
   if (DRM31->HelpMode)
-    DRM31->SendHelp(_("Set the number of voices for this channel"));
+    DRM31->SendHelp("Set the number of voices for this channel");
 }

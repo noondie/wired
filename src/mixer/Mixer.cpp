@@ -15,7 +15,7 @@ using namespace			std;
 extern Mixer			*Mix;
 wxMutex				MixMutex(wxMUTEX_RECURSIVE);
 
-Mixer::Mixer(WiredDocument* docParent) : WiredDocument(wxT("Mixer"), docParent)
+Mixer::Mixer(WiredDocument* docParent) : WiredDocument("Mixer", docParent)
 {
   cout << "[MIXER] Mixer initialization" << endl;
   VolumeLeft = 1.f;
@@ -424,25 +424,25 @@ void			Mixer::Save()
   SaveElement		*savedElem;
 
   //VolumeLeft
-  savedElem = new SaveElement(wxT("volumeLeft"), this->VolumeLeft);
+  savedElem = new SaveElement("volumeLeft", this->VolumeLeft);
   saveDocData(savedElem);
 
   //VolumeRight
-  savedElem = new SaveElement(wxT("volumeRight"), this->VolumeRight);
+  savedElem = new SaveElement("volumeRight", this->VolumeRight);
   saveDocData(savedElem);
 
   //MuteL
   if (this->MuteL)
-    savedElem = new SaveElement(wxT("muteL"), 1);
+    savedElem = new SaveElement("muteL", 1);
   else
-    savedElem = new SaveElement(wxT("muteL"), 0);
+    savedElem = new SaveElement("muteL", 0);
   saveDocData(savedElem);
 
   //MuteR
   if (this->MuteR)
-    savedElem = new SaveElement(wxT("muteR"), 1);
+    savedElem = new SaveElement("muteR", 1);
   else
-    savedElem = new SaveElement(wxT("muteR"), 0);
+    savedElem = new SaveElement("muteR", 0);
   saveDocData(savedElem);
 
 }
@@ -454,18 +454,18 @@ void			Mixer::Load(SaveElementArray data)
 
   for (dataCompt = 0; dataCompt < data.GetCount(); dataCompt++)
     {
-      if (data[dataCompt]->getKey() == wxT("volumeLeft"))
+      if (data[dataCompt]->getKey() == "volumeLeft")
 	this->VolumeLeft = data[dataCompt]->getValueFloat();
-      else if (data[dataCompt]->getKey() == wxT("volumeRight"))
+      else if (data[dataCompt]->getKey() == "volumeRight")
 	this->VolumeRight = data[dataCompt]->getValueFloat();
-      else if (data[dataCompt]->getKey() == wxT("muteL"))
+      else if (data[dataCompt]->getKey() == "muteL")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    this->MuteL = false;
 	  else
 	    this->MuteL = true;
 	}
-      else if (data[dataCompt]->getKey() == wxT("muteR"))
+      else if (data[dataCompt]->getKey() == "muteR")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    this->MuteR = false;

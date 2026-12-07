@@ -14,7 +14,7 @@
 #include "AudioEngine.h"
 
 Transport::Transport(wxWindow *parent, const wxPoint &pos, const wxSize &size, long style, WiredDocument *docParent)
-  : wxPanel(parent, -1, pos, size, style), WiredDocument(wxT("Transport"), docParent)
+  : wxPanel(parent, -1, pos, size, style), WiredDocument("Transport", docParent)
 {
   SetBackgroundColour(CL_RULER_BACKGROUND);
   //wxColour(204, 199, 219));//*wxLIGHT_GREY);
@@ -26,42 +26,24 @@ Transport::Transport(wxWindow *parent, const wxPoint &pos, const wxSize &size, l
   wxImage tr_bg_loop(wxString(WiredSettings->DataDir + wxString(TRANSPORT_BACKGR_LOOP_IMG)), wxBITMAP_TYPE_PNG);
   TrLoopBmp = new wxBitmap(tr_bg_loop);
 
-  wxImage *play_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_PLAYUP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *play_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_PLAYDO_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *stop_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_STOPUP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *stop_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_STOPDO_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *rec_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_REC_UP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *rec_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_REC_DO_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *backward_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_BAC_DO_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *backward_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_BAC_UP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *forward_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_FOR_DO_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *forward_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_FOR_UP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *loop_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_LOOPDO_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *loop_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_LOOPUP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *up_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_UPUP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *up_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_UPDO_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *down_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_DOWNUP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *down_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_DOWNDO_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *click_up =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_METRO_UP_IMG)), wxBITMAP_TYPE_PNG);
-  wxImage *click_down =
-    new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_METRO_DO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* play_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_PLAYUP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* play_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_PLAYDO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* stop_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_STOPUP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* stop_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_STOPDO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* rec_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_REC_UP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* rec_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_REC_DO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* backward_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_BAC_DO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* backward_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_BAC_UP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* forward_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_FOR_DO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* forward_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_FOR_UP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* loop_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_LOOPDO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* loop_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_LOOPUP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* up_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_UPUP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* up_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_UPDO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* down_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_DOWNUP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* down_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_DOWNDO_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* click_up = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_METRO_UP_IMG)), wxBITMAP_TYPE_PNG);
+  wxImage* click_down = new wxImage(wxString(WiredSettings->DataDir + wxString(TRANSPORT_METRO_DO_IMG)), wxBITMAP_TYPE_PNG);
 
   PlayBtn =
     new DownButton(this, Transport_Play, wxPoint(138, 95), wxSize(41, 42), play_up, play_down);
@@ -88,49 +70,45 @@ Transport::Transport(wxWindow *parent, const wxPoint &pos, const wxSize &size, l
 			    down_up, down_down);
   wxString s;
 
-  s.Printf(wxT("%d"), Seq->BPM);
+  s.Printf("%d", Seq->BPM);
 
   BpmLabel = new TransparentStaticText(this, Transport_BpmClick, s, wxPoint(49, 20), wxSize(-1, 12));
   BpmLabel->SetFont(wxFont(11, wxDEFAULT, wxNORMAL, wxNORMAL));
 
   SetBpm(Seq->BPM);
-  SigNumUpBtn = new HoldButton(this, Transport_SigNumUp, wxPoint(42, 48), wxSize(11, 8),
-			       up_up, up_down);
-  SigNumDownBtn = new HoldButton(this, Transport_SigNumDown, wxPoint(42, 57), wxSize(11, 8),
-				 down_up, down_down);
-  SigDenUpBtn = new HoldButton(this, Transport_SigDenUp, wxPoint(95, 48), wxSize(11, 8),
-			       up_up, up_down);
-  SigDenDownBtn = new HoldButton(this, Transport_SigDenDown, wxPoint(95, 57), wxSize(11, 8),
-				 down_up, down_down);
+  SigNumUpBtn = new HoldButton(this, Transport_SigNumUp, wxPoint(42, 48), wxSize(11, 8), up_up, up_down);
+  SigNumDownBtn = new HoldButton(this, Transport_SigNumDown, wxPoint(42, 57), wxSize(11, 8), down_up, down_down);
+  SigDenUpBtn = new HoldButton(this, Transport_SigDenUp, wxPoint(95, 48), wxSize(11, 8), up_up, up_down);
+  SigDenDownBtn = new HoldButton(this, Transport_SigDenDown, wxPoint(95, 57), wxSize(11, 8), down_up, down_down);
 
-  SigNumLabel = new TransparentStaticText(this, -1, wxT("4"), wxPoint(59, 48), wxSize(-1, 12));
+  SigNumLabel = new TransparentStaticText(this, -1, "4", wxPoint(59, 48), wxSize(-1, 12));
   SigNumLabel->SetFont(wxFont(10, wxDEFAULT, wxNORMAL, wxNORMAL));
-  SigNumLabel->SetLabel(wxT("4"));
+  SigNumLabel->SetLabel("4");
 
-  SigDenLabel = new TransparentStaticText(this, -1, wxT("4"), wxPoint(81, 48), wxSize(-1, 12));
+  SigDenLabel = new TransparentStaticText(this, -1, "4", wxPoint(81, 48), wxSize(-1, 12));
   SigDenLabel->SetFont(wxFont(10, wxDEFAULT, wxNORMAL, wxNORMAL));
-  SigDenLabel->SetLabel(wxT("4"));
+  SigDenLabel->SetLabel("4");
 
   // Test VUMeter
-  wxImage *green = new wxImage(wxString(WiredSettings->DataDir + wxString(VUM_GREEN)), wxBITMAP_TYPE_PNG);
-  wxImage *orange = new wxImage(wxString(WiredSettings->DataDir + wxString(VUM_ORANGE)), wxBITMAP_TYPE_PNG);
-  wxImage *red = new wxImage(wxString(WiredSettings->DataDir + wxString(VUM_RED)), wxBITMAP_TYPE_PNG);
-  //vum = new VUMCtrl((wxWindow*)this, -1, 100, green, orange, red, wxPoint(70,78), wxSize(195,5), wxNO_BORDER);
+  wxImage green(wxString(WiredSettings->DataDir + wxString(VUM_GREEN)), wxBITMAP_TYPE_PNG);
+  wxImage orange(wxString(WiredSettings->DataDir + wxString(VUM_ORANGE)), wxBITMAP_TYPE_PNG);
+  wxImage red(wxString(WiredSettings->DataDir + wxString(VUM_RED)), wxBITMAP_TYPE_PNG);
+  //vum = new VUMCtrl((wxWindow*)this, -1, 100, &green, &orange, &red, wxPoint(70,78), wxSize(195,5), wxNO_BORDER);
   vum = new wxGauge((wxWindow*)this, -1, 100, wxPoint(70,78), wxSize(195,5));
 
   PlayBtn->SetBackgroundColour(wxColour(204, 199, 219));
   StopBtn->SetBackgroundColour(wxColour(204, 199, 219));
   RecordBtn->SetBackgroundColour(wxColour(204, 199, 219));
 
-  MesLabel = new TransparentStaticText(this, -1, wxT("1"), wxPoint(182, 34), wxSize(32, 32));
+  MesLabel = new TransparentStaticText(this, -1, "1", wxPoint(182, 34), wxSize(32, 32));
   MesLabel->SetFont(wxFont(12, wxDEFAULT, wxNORMAL, wxNORMAL));
   MesLabel->SetForegroundColour(*wxWHITE);
 
-  SigLabel = new TransparentStaticText(this, -1, wxT("1"), wxPoint(215, 34), wxSize(30, 32));
+  SigLabel = new TransparentStaticText(this, -1, "1", wxPoint(215, 34), wxSize(30, 32));
   SigLabel->SetFont(wxFont(12, wxDEFAULT, wxNORMAL, wxNORMAL));
   SigLabel->SetForegroundColour(*wxWHITE);
 
-  MilliSigLabel = new TransparentStaticText(this, -1, wxT("000"), wxPoint(237, 34), wxSize(32, 32));
+  MilliSigLabel = new TransparentStaticText(this, -1, "000", wxPoint(237, 34), wxSize(32, 32));
   MilliSigLabel->SetFont(wxFont(12, wxDEFAULT, wxNORMAL, wxNORMAL));
   MilliSigLabel->SetForegroundColour(*wxWHITE);
   Connect(wxID_ANY, wxEVT_IDLE, (wxObjectEventFunction) &Transport::OnIdle);
@@ -164,7 +142,7 @@ void				Transport::OnLoopHelp(wxMouseEvent &event)
       return;
   if (HelpWin->IsShown())
     {
-      wxString s(_("Turns On or Off Loop mode. If On, the sequencer will loop between the L and R marker in the sequencer."));
+      wxString s("Turns On or Off Loop mode. If On, the sequencer will loop between the L and R marker in the sequencer.");
       HelpWin->SetText(s);
     }
 }
@@ -175,7 +153,7 @@ void				Transport::OnClickHelp(wxMouseEvent &event)
       return;
   if (HelpWin->IsShown())
     {
-      wxString s(_("Turns On or Off Click mode. If On, a click will be played over each beat per bar."));
+      wxString s("Turns On or Off Click mode. If On, a click will be played over each beat per bar.");
       HelpWin->SetText(s);
     }
 }
@@ -208,7 +186,7 @@ void				Transport::OnRecord(wxCommandEvent &WXUNUSED(event))
 //       wxFileName f(CurrentSession->AudioDir.c_str());
 //       if (CurrentSession->AudioDir.empty() || (!f.DirExists()))
 // 	{
-// 	  wxDirDialog dir(this, _("Choose the Audio file directory"),
+// 	  wxDirDialog dir(this, "Choose the Audio file directory",
 // 			  wxFileName::GetCwd());
 // 	  if (dir.ShowModal() == wxID_OK)
 // 	    {
@@ -280,7 +258,8 @@ void				Transport::OnPaint(wxPaintEvent &WXUNUSED(event))
 
 void				Transport::SetPlayPosition(double pos)
 {
-  int				mes, sig, millisig, w;
+  int				mes, sig, millisig;
+  wxCoord			w;
   wxString			s;
 
   mes = (int)pos;
@@ -288,13 +267,13 @@ void				Transport::SetPlayPosition(double pos)
   millisig = (int)((pos - mes) * 1000.f);
   if (millisig < 0)
     millisig = 0;
-  s.Printf(wxT("%d"), mes);
-  GetTextExtent(s, &w, 0x0);
+  s.Printf("%d", mes);
+  GetTextExtent(s, &w, nullptr);
   MesLabel->SetPosition(wxPoint(196 - w, -1));
   MesLabel->SetLabel(s);
-  s.Printf(wxT("%d"), sig);
+  s.Printf("%d", sig);
   SigLabel->SetLabel(s);
-  s.Printf(wxT("%d"), millisig);
+  s.Printf("%d", millisig);
   MilliSigLabel->SetLabel(s);
 }
 
@@ -332,7 +311,7 @@ void				Transport::OnSigNumUp(wxCommandEvent &WXUNUSED(event))
 
 	Seq->SetSigNumerator(Seq->SigNumerator + 1);
       }
-      s.Printf(wxT("%d"), Seq->SigNumerator);
+      s.Printf("%d", Seq->SigNumerator);
       SigNumLabel->SetLabel(s);
       SeqPanel->AdjustHScrolling();
     }
@@ -348,7 +327,7 @@ void				Transport::OnSigNumDown(wxCommandEvent &WXUNUSED(event))
 
 	Seq->SetSigNumerator(Seq->SigNumerator - 1);
       }
-      s.Printf(wxT("%d"), Seq->SigNumerator);
+      s.Printf("%d", Seq->SigNumerator);
       SigNumLabel->SetLabel(s);
       SeqPanel->AdjustHScrolling();
     }
@@ -364,7 +343,7 @@ void				Transport::OnSigDenUp(wxCommandEvent &WXUNUSED(event))
 
 	Seq->SetSigDenominator(Seq->SigDenominator + 1);
       }
-      s.Printf(wxT("%d"), Seq->SigDenominator);
+      s.Printf("%d", Seq->SigDenominator);
       SigDenLabel->SetLabel(s);
       SeqPanel->AdjustHScrolling();
     }
@@ -380,7 +359,7 @@ void				Transport::OnSigDenDown(wxCommandEvent &WXUNUSED(event))
 
 	Seq->SetSigDenominator(Seq->SigDenominator - 1);
       }
-      s.Printf(wxT("%d"), Seq->SigDenominator);
+      s.Printf("%d", Seq->SigDenominator);
       SigDenLabel->SetLabel(s);
       SeqPanel->AdjustHScrolling();
     }
@@ -426,21 +405,21 @@ void				Transport::OnBpmEnter(wxCommandEvent &WXUNUSED(event))
 void				Transport::SetBpm(float bpm)
 {
   wxString s;
-  s.Printf(wxT("%.0f"), bpm);
+  s.Printf("%.0f", bpm);
   BpmLabel->SetLabel(s);
 }
 
 void				Transport::SetSigNumerator(int n)
 {
   wxString s;
-  s.Printf(wxT("%d"), n);
+  s.Printf("%d", n);
   SigNumLabel->SetLabel(s);
 }
 
 void				Transport::SetSigDenominator(int d)
 {
   wxString s;
-  s.Printf(wxT("%i"), d);
+  s.Printf("%i", d);
   SigDenLabel->SetLabel(s);
 }
 
@@ -497,3 +476,26 @@ BEGIN_EVENT_TABLE(Transport, wxPanel)
   EVT_PAINT(Transport::OnPaint)
   EVT_IDLE(Transport::OnIdle)
 END_EVENT_TABLE()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

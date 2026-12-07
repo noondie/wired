@@ -9,9 +9,9 @@ WiredXml::WiredXml()
 	_DocumentWriter = NULL;
 	_DocumentFile = NULL;
 	_DtdFile = NULL;
-	_DocumentFileName = wxT("");	
-	_DtdFileName = wxT("");
-	_DocumentWriterName = wxT("");
+	_DocumentFileName = "";	
+	_DtdFileName = "";
+	_DocumentWriterName = "";
 	//LIBXML_TEST_VERSION
 }
 
@@ -385,12 +385,12 @@ wxString		WiredXml::GetAttributeValue(int no)
   if(_DocumentFile != NULL && no <= GetAttributeCount())
     return (wxString((const char*)xmlTextReaderGetAttributeNo(_DocumentFile, no),
 		     wxConvUTF8));
-  return wxT("");
+  return "";
 }
 
 wxString		WiredXml::GetAttributeName(int no)
 {
-  wxString	ret = wxT("");
+  wxString	ret = "";
   if(_DocumentFile != NULL && no <= GetAttributeCount())
     {
       xmlTextReaderMoveToAttributeNo(_DocumentFile, no);

@@ -21,7 +21,7 @@
 #include <iostream>
 using namespace std;
 
-#define SINERAW		wxT("plugins/chorus/sinewave.raw")
+#define SINERAW		"plugins/chorus/sinewave.raw"
 
 class Chorus : public Effect
 {

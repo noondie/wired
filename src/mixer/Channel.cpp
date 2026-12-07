@@ -8,7 +8,7 @@
 using namespace std;
 
 Channel::Channel(bool stereo, bool visible, WiredDocument* docParent) :
-  WiredDocument(wxT("Channel"), docParent)
+  WiredDocument("Channel", docParent)
 {
   Stereo = stereo;
   VolumeLeft = 100.f;
@@ -39,7 +39,7 @@ Channel::~Channel()
 
 /*
 Channel		Channel::operator=(const Channel& right) :
-  WiredDocument(wxT("Channel"), right.docParent)
+  WiredDocument("Channel", right.docParent)
 {
   cerr << "WARNING : Soon, Wired will fail" << endl;
 
@@ -289,62 +289,62 @@ void			Channel::Save()
 
   //Stereo
   if (this->Stereo)
-    savedElem = new SaveElement(wxT("stereo"), 1);
+    savedElem = new SaveElement("stereo", 1);
   else
-    savedElem = new SaveElement(wxT("stereo"), 0);
+    savedElem = new SaveElement("stereo", 0);
   saveDocData(savedElem);
 
   //VolumeLeft
-  savedElem = new SaveElement(wxT("volumeLeft"), this->VolumeLeft);
+  savedElem = new SaveElement("volumeLeft", this->VolumeLeft);
   saveDocData(savedElem);
 
   //VolumeRight
-  savedElem = new SaveElement(wxT("volumeRight"), this->VolumeRight);
+  savedElem = new SaveElement("volumeRight", this->VolumeRight);
   saveDocData(savedElem);
 
   //MuteLeft
   if (this->MuteLeft)
-    savedElem = new SaveElement(wxT("muteLeft"), 1);
+    savedElem = new SaveElement("muteLeft", 1);
   else
-    savedElem = new SaveElement(wxT("muteLeft"), 0);
+    savedElem = new SaveElement("muteLeft", 0);
   saveDocData(savedElem);
 
   //MuteRight
   if (this->MuteRight)
-    savedElem = new SaveElement(wxT("MuteRight"), 1);
+    savedElem = new SaveElement("MuteRight", 1);
   else
-    savedElem = new SaveElement(wxT("MuteRight"), 0);
+    savedElem = new SaveElement("MuteRight", 0);
   saveDocData(savedElem);
 
   //InputNum
-  savedElem = new SaveElement(wxT("inputNum"), (int)this->InputNum);
+  savedElem = new SaveElement("inputNum", (int)this->InputNum);
   saveDocData(savedElem);
 
   //Label
-  savedElem = new SaveElement(wxT("label"), this->Label);
+  savedElem = new SaveElement("label", this->Label);
   saveDocData(savedElem);
 
   //Visible
-  savedElem = new SaveElement(wxT("visible"), this->Visible);
+  savedElem = new SaveElement("visible", this->Visible);
   saveDocData(savedElem);
 
   //Lrms
-  savedElem = new SaveElement(wxT("lrms"), this->Lrms);
+  savedElem = new SaveElement("lrms", this->Lrms);
   saveDocData(savedElem);
 
   //Rrms
-  savedElem = new SaveElement(wxT("rrms"), this->Rrms);
+  savedElem = new SaveElement("rrms", this->Rrms);
   saveDocData(savedElem);
 
   //CurBuf
-  savedElem = new SaveElement(wxT("curBuf"), this->CurBuf);
+  savedElem = new SaveElement("curBuf", this->CurBuf);
   saveDocData(savedElem);
 
   //Filled
   if (this->Filled)
-    savedElem = new SaveElement(wxT("filled"), 1);
+    savedElem = new SaveElement("filled", 1);
   else
-    savedElem = new SaveElement(wxT("filled"), 0);
+    savedElem = new SaveElement("filled", 0);
   saveDocData(savedElem);
 }
 
@@ -354,49 +354,49 @@ void			Channel::Load(SaveElementArray data)
 
   for (dataCompt = 0; dataCompt < data.GetCount(); dataCompt++)
     {
-      if (data[dataCompt]->getKey() == wxT("stereo"))
+      if (data[dataCompt]->getKey() == "stereo")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    this->Stereo = false;
 	  else
 	    this->Stereo = true;
 	}
-      else if (data[dataCompt]->getKey() == wxT("volumeLeft"))
+      else if (data[dataCompt]->getKey() == "volumeLeft")
 	this->VolumeLeft = data[dataCompt]->getValueFloat();
-      else if (data[dataCompt]->getKey() == wxT("volumeRight"))
+      else if (data[dataCompt]->getKey() == "volumeRight")
 	this->VolumeRight = data[dataCompt]->getValueFloat();
-      else if (data[dataCompt]->getKey() == wxT("muteLeft"))
+      else if (data[dataCompt]->getKey() == "muteLeft")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    this->MuteLeft = false;
 	  else
 	    this->MuteLeft = true;
 	}
-      else if (data[dataCompt]->getKey() == wxT("muteRight"))
+      else if (data[dataCompt]->getKey() == "muteRight")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    this->MuteRight = false;
 	  else
 	    this->MuteRight = true;
 	}
-      else if (data[dataCompt]->getKey() == wxT("inputNum"))
+      else if (data[dataCompt]->getKey() == "inputNum")
 	this->InputNum = (long)data[dataCompt]->getValueInt();
-      else if (data[dataCompt]->getKey() == wxT("label"))
+      else if (data[dataCompt]->getKey() == "label")
 	this->Label = data[dataCompt]->getValue();
-      else if (data[dataCompt]->getKey() == wxT("visible"))
+      else if (data[dataCompt]->getKey() == "visible")
 	{
 	   if (!data[dataCompt]->getValueInt())
 	    this->Visible = false;
 	  else
 	    this->Visible = true;
 	}
-      else if (data[dataCompt]->getKey() == wxT("lrms"))
+      else if (data[dataCompt]->getKey() == "lrms")
 	this->Lrms = data[dataCompt]->getValueFloat();
-      else if (data[dataCompt]->getKey() == wxT("rrms"))
+      else if (data[dataCompt]->getKey() == "rrms")
 	this->Rrms = data[dataCompt]->getValueFloat();
-      else if (data[dataCompt]->getKey() == wxT("curBuf"))
+      else if (data[dataCompt]->getKey() == "curBuf")
 	this->CurBuf = data[dataCompt]->getValueInt();
-      else if (data[dataCompt]->getKey() == wxT("filled"))
+      else if (data[dataCompt]->getKey() == "filled")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    this->Filled = false;

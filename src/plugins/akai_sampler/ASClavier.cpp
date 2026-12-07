@@ -21,7 +21,7 @@ ASClavier::ASClavier(wxWindow *parent, wxWindowID id, const wxPoint& pos,
   int		posY = BLACKASKEY_WIDTH * 3 / 2 - BLACKASKEY_WIDTH / 2;
   int		posYW = 0; 
   int		wkeyh = BLACKASKEY_WIDTH * 3 / 2;
-  wxString	gamme = _("CDEFGAB");
+  wxString	gamme = "CDEFGAB";
   int		oct = 0; //-2;
   int		note = 0;
   int		code = 24; //0;
@@ -32,7 +32,7 @@ ASClavier::ASClavier(wxWindow *parent, wxWindowID id, const wxPoint& pos,
   // creation des touches blanches
   for (int i = NB_WHITEASKEY; i > 0; i--)
   {
-    wxString notestr = wxT("");
+    wxString notestr = "";
     notestr += gamme.GetChar(note);
     notestr = notestr << oct;
     keys.push_back(new ASKey(this, -1, wxPoint(posYW, 
@@ -81,9 +81,9 @@ ASClavier::ASClavier(wxWindow *parent, wxWindowID id, const wxPoint& pos,
   int arf = 0;
   for (int i = NB_WHITEASKEY; i > 1; i--)
   {
-    wxString notestr = wxT("");
+    wxString notestr = "";
     notestr += gamme.GetChar(note);
-    notestr += wxT("#");
+    notestr += "#";
     notestr = notestr << oct;
     note++;
     if (note == 7)
@@ -134,7 +134,7 @@ void	ASClavier::OnPaint(wxPaintEvent &event)
   dc.SetFont(f);
   for (int i = NB_WHITEASKEY; i > 0; i = i - 7)
   {
-    wxString str = _("C");
+    wxString str = "C";
     str = str << j;
     dc.DrawText(str, posY + (BLACKASKEY_WIDTH * 3 / 2 - 6) / 2, s.GetHeight() - WHITEASKEY_HEIGHT - 10); 
     j++;
@@ -148,7 +148,7 @@ void	ASClavier::OnKeyDown(wxMouseEvent &event)
   {
     wxMouseEvent ev(wxEVT_LEFT_DOWN);
     ev.SetEventObject(event.GetEventObject());
-    GetParent()->GetParent()->ProcessEvent(ev);
+    GetParent()->GetParent()->GetEventHandler()->QueueEvent(ev.Clone());
   }
   else
   {
@@ -171,7 +171,7 @@ void	ASClavier::OnKeyUp(wxMouseEvent &event)
   {
     wxMouseEvent ev(wxEVT_LEFT_UP);
     ev.SetEventObject(event.GetEventObject());
-    GetParent()->GetParent()->ProcessEvent(ev);
+    GetParent()->GetParent()->GetEventHandler()->QueueEvent(ev.Clone());
   }
   else
   {

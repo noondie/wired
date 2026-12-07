@@ -149,7 +149,7 @@ class SaveElement
       if (_attributes.find(key) != _attributes.end())
 	return _attributes[key];
       else
-	return wxT("");
+	return "";
     }
 
   inline int		getAttributeInt(wxString key)

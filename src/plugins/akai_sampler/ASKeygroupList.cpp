@@ -36,7 +36,7 @@ ASamplerSample::ASamplerSample(class AkaiSampler *as, t_akaiSample *smpL, t_akai
     for (int i = 0; i < smpR->end; i++)
       data[smpL->size + i] = smpR->buffer[i];
     this->w = new WaveFile(data, smpL->end + smpR->end, 2, smpL->rate);
-    w->Filename = AkaiPrefix + wxString(smpL->name, *wxConvCurrent) + wxT("/") + wxString(smpR->name, *wxConvCurrent);
+    w->Filename = AkaiPrefix + wxString(smpL->name, *wxConvCurrent) + "/" + wxString(smpR->name, *wxConvCurrent);
     free(data);
     this->Position = smpL->start;
     this->loopstart = smpL->loop_start - smpL->loop_len;

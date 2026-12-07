@@ -30,10 +30,9 @@ EffectWahwah::EffectWahwah(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
   //cout << "WahWah - Construction" << endl;
   Init();
 
-  wxImage *tr_bg = 
-    new wxImage(GetDataDir() + wxString(IMG_WW_BG), 
+  wxImage tr_bg(GetDataDir() + wxString(IMG_WW_BG), 
 		wxBITMAP_TYPE_PNG);
-  TpBmp = new wxBitmap(*tr_bg);
+  TpBmp = new wxBitmap(tr_bg);
   SetSize(-1, -1, 400, 100);
   bmp = new wxBitmap(GetDataDir() + wxString(IMG_WW_BMP), 
 		     wxBITMAP_TYPE_BMP);
@@ -331,7 +330,7 @@ void		EffectWahwah::Save(WiredPluginData& Datas)
 extern "C"
 {
 
-  PlugInitInfo init()
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "Wah");
     info.Name = PLUGIN_NAME;
@@ -341,15 +340,16 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new EffectWahwah(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
     delete p;
   }
@@ -448,3 +448,4 @@ bool		Wahwah::ProcessSimpleMono(float *inbuffer, float *outbuffer, long len)
 
    return true;
 }
+

@@ -40,10 +40,10 @@
 //#endif
 
 #define INVALID_FD -1
-#define DTD_FILENAME wxT("WiredSession.dtd")
-#define XML_EXTENSION wxT(".xml")
-#define DTD_EXTENSION wxT(".dtd")
-#define TEMP_EXTENSION wxT("~")
+#define DTD_FILENAME "WiredSession.dtd"
+#define XML_EXTENSION ".xml"
+#define DTD_EXTENSION ".dtd"
+#define TEMP_EXTENSION "~"
 
 /**
  * Interface with the libxml.
@@ -106,7 +106,7 @@ class WiredXml
 	 * \param DocName Path to the file to create. If empty, a default temp file name will be used.
 	 * \return true on success, else false
 	 */
-	bool				CreateDocument(const wxString& DocName = wxT(""));
+	bool				CreateDocument(const wxString& DocName = "");
 
 	/** Starts a new element.
 	 * This is mainly a call to xmlTextWriterStartElement.

@@ -11,7 +11,7 @@ extern	Settings	*WiredSettings;
 using namespace std;
 
 SaveCenter::SaveCenter()
-  : WiredDocument(wxT("savecenter"), NULL, true)
+  : WiredDocument("savecenter", NULL, true)
 {
   _id_mark = 0;
   setSaved(false);
@@ -92,7 +92,7 @@ void	SaveCenter::SaveProject()
   if(!_projectPath.DirExists())
     _projectPath.Mkdir();
 
-  fileName << _projectPath.GetPath(wxPATH_GET_SEPARATOR | wxPATH_GET_VOLUME) << wxT("wired.xml");
+  fileName << _projectPath.GetPath(wxPATH_GET_SEPARATOR | wxPATH_GET_VOLUME) << "wired.xml";
 
   xmlFile->CreateDocument(fileName);
 
@@ -116,7 +116,7 @@ void	SaveCenter::SaveFile(WiredDocument *doc, wxString file, wxString path)
 {
   wxFileName	normalizedPath;
 
-  if (path == wxT(""))
+  if (path == "")
     path = file;
   else
     {
@@ -151,10 +151,10 @@ void	SaveCenter::SaveDocument(WiredDocument *currentNode, WiredXml *xmlFile)
   //write our SaveElements...
   //...start with our name...
   xmlFile->StartElement(WIRED_TAG_WIREDDOC);
-  xmlFile->WriteAttribute(wxT("name"), currentNode->getName());
+  xmlFile->WriteAttribute("name", currentNode->getName());
   tmp.Clear();
   tmp << currentNode->getId();
-  xmlFile->WriteAttribute(wxT("id"), tmp);
+  xmlFile->WriteAttribute("id", tmp);
 
   //Write references
   AddReferences(saveElements, xmlFile);
@@ -223,7 +223,7 @@ void	SaveCenter::AddReferences(SaveElementsHashMap &saveElements,
 	  absolutePath.MakeRelativeTo(getProjectPath().GetPath());
 
 	  cout << "[SAVECENTER] AddReferences() : adding reference to '" << absolutePath.GetFullPath().mb_str() << "'" << endl;
-	  ref->setPair(wxT("reference"), absolutePath.GetFullPath());
+	  ref->setPair("reference", absolutePath.GetFullPath());
 	  //and write it.
 	  WriteElement(ref, xmlFile);
 	}
@@ -270,12 +270,12 @@ wxFileName	SaveCenter::getPathFromRelativeTag(wxString tag)
    *  }
    *tag = tag.BeforeFirst('.');
    *ret.SetName(tag);
-   *ret.SetExt(wxT("xml"));
+   *ret.SetExt("xml");
    */
 
-  if (tag.Right(4) != wxString(wxT(".xml")))
+  if (tag.Right(4) != wxString(".xml"))
   {
-	tag += wxT(".xml");
+	tag += ".xml";
   }
   ret.Assign(tag);
   if (!ret.IsOk())
@@ -298,11 +298,11 @@ void		SaveCenter::WriteFile(wxString givenFileName,
  // EndsWith was created in >= 2.8 and
  // wxCHECK_VERSION test if we're >= 2.8.0
 #if wxCHECK_VERSION(2, 8, 0)
-      !givenFileName.EndsWith(wxT("/"))     &&
-      !givenFileName.EndsWith(wxT("\\")))
+      !givenFileName.EndsWith("/")     &&
+      !givenFileName.EndsWith("\\"))
 #else
-      givenFileName.Right(1) != wxString(wxT("/")) &&
-      givenFileName.Right(1) != wxString(wxT("\\")))
+      givenFileName.Right(1) != wxString("/") &&
+      givenFileName.Right(1) != wxString("\\"))
 #endif
       filename.Assign(givenFileName);
   else
@@ -373,7 +373,7 @@ void		SaveCenter::setProjectPath(wxFileName projectPath)
   _projectName = GetProjectNameFromProjectPath(_projectPath);
 
   _audioDir = _projectPath;
-  _audioDir.AppendDir(wxT("audio"));
+  _audioDir.AppendDir("audio");
 
   if(!_projectPath.DirExists())
     _projectPath.Mkdir();
@@ -514,7 +514,7 @@ void	SaveCenter::LoadProject()
   //open the file
   filename.Clear();
   filename << getProjectPath().GetPath(wxPATH_GET_VOLUME | wxPATH_GET_SEPARATOR);
-  filename << wxT("wired.xml");
+  filename << "wired.xml";
   xmlFile->OpenDocument(filename);
 
   std::cout << "[SaveCenter] Project file " << filename.mb_str() << std::endl;
@@ -535,8 +535,8 @@ void	SaveCenter::LoadProject()
 
 	      //we init a loadedDocument struct
 	      currDoc = new loadedDocument();
-	      currDoc->name = xmlFile->GetAttribute(wxT("name"));
-	      wxString(xmlFile->GetAttribute(wxT("id"))).ToLong(&tmp);
+	      currDoc->name = xmlFile->GetAttribute("name");
+	      wxString(xmlFile->GetAttribute("id")).ToLong(&tmp);
 	      currDoc->id = tmp;
 	      //and add it to the dataLoaded
 	      dataLoaded.Add(currDoc);
@@ -765,8 +765,8 @@ void		SaveCenter::DumpWiredDocumentSubTree(WiredDocument *currentNode,
 // return true if the "path" contain a wired.xml
 bool		SaveCenter::IsProject(wxFileName path)
 {
-  path.SetName(wxT("wired"));
-  path.SetExt(wxT("xml"));
+  path.SetName("wired");
+  path.SetExt("xml");
 
   return (path.FileExists());
 }

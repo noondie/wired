@@ -55,50 +55,50 @@ extern	MediaLibrary		*MediaLibraryPanel;
 #endif
 
 Wizard::Wizard()
-  : wxDialog(0x0, -1, _("Wired Wizard"), wxDefaultPosition, WIZ_WIN_SIZE,
-	  wxDEFAULT_DIALOG_STYLE, _("Wired Wizard")),
+  : wxDialog(0x0, -1, "Wired Wizard", wxDefaultPosition, WIZ_WIN_SIZE,
+	  wxDEFAULT_DIALOG_STYLE, "Wired Wizard"),
 	  b_NewProject(NULL),
 	  tc_ProjectName(NULL),
 	  tc_NewPath(NULL)
 {
   LOG;
-  chosenDir = wxT("");
+  chosenDir = "";
 
-  st_ProjectName	= new wxStaticText(this, -1, _("Project name :"),
+  st_ProjectName	= new wxStaticText(this, -1, "Project name :",
 	  WIZ_ST_NAME_POS, WIZ_ST_NAME_SIZE,
 	  wxALIGN_RIGHT);
 
-  tc_ProjectName	= new wxTextCtrl(this, Wizard_ProjectName, _("WiredProject"),
+  tc_ProjectName	= new wxTextCtrl(this, Wizard_ProjectName, "WiredProject",
 	  WIZ_TC_NAME_POS, WIZ_TC_PATH_SIZE, wxTE_PROCESS_ENTER);
 
-  st_NewPath		= new wxStaticText(this, -1, _("Path :"),
+  st_NewPath		= new wxStaticText(this, -1, "Path :",
 	  WIZ_ST_PATH_POS, WIZ_ST_PATH_SIZE,
 	  wxALIGN_RIGHT);
 
-  tc_NewPath		= new wxTextCtrl(this, Wizard_Path, wxGetCwd() + wxFileName::GetPathSeparator() + wxT("my_wired_projects"),
+  tc_NewPath		= new wxTextCtrl(this, Wizard_Path, wxGetCwd() + wxFileName::GetPathSeparator() + "my_wired_projects",
 	  WIZ_TC_PATH_POS, WIZ_TC_PATH_SIZE, wxTE_PROCESS_ENTER);
 
-  b_NewProject		= new wxButton(this, Wizard_NewBtn, _("New &Project"),
+  b_NewProject		= new wxButton(this, Wizard_NewBtn, "New &Project",
 	  WIZ_NEW_BTN_POS, WIZ_NEW_BTN_SIZE);
 
-  b_BrowseNew		= new wxButton(this, Wizard_Browse, _("&Browse"),
+  b_BrowseNew		= new wxButton(this, Wizard_Browse, "&Browse",
 	  WIZ_BROWSE_POS, WIZ_BTN_SIZE);
 
-  st_RecentTitle	= new wxStaticText(this, -1, _("Recent sessions :"),
+  st_RecentTitle	= new wxStaticText(this, -1, "Recent sessions :",
 	  wxPoint(WIZ_MARGIN, WIZ_RECENT_TITLE_POS_Y + WIZ_MARGIN),
 	  wxSize(WIZ_WIN_WIDTH / 2, WIZ_BTN_HEIGHT));
 
-  b_OK			= new wxButton(this, Wizard_OK, _("&OK"),
+  b_OK			= new wxButton(this, Wizard_OK, "&OK",
 	  wxPoint(WIZ_WIN_WIDTH - WIZ_BTN_WIDTH * 3 - WIZ_MARGIN * 3, WIZ_BOTTOM_Y),
 	  WIZ_BTN_SIZE);
 
-  b_Remove			= new wxButton(this, Wizard_Remove, _("&Remove"),
+  b_Remove			= new wxButton(this, Wizard_Remove, "&Remove",
 	  wxPoint(WIZ_WIN_WIDTH - WIZ_BTN_WIDTH * 2 - WIZ_MARGIN * 2, WIZ_BOTTOM_Y),
 	  WIZ_BTN_SIZE);
 
   b_Remove->Enable(false);
 
-  b_Exit			= new wxButton(this, Wizard_Exit, _("E&xit"),
+  b_Exit			= new wxButton(this, Wizard_Exit, "E&xit",
 	  wxPoint(WIZ_WIN_WIDTH - WIZ_BTN_WIDTH - WIZ_MARGIN, WIZ_BOTTOM_Y), WIZ_BTN_SIZE);
 
   lc_Recent = 0x0;
@@ -148,7 +148,7 @@ void	Wizard::UpdateList()
   else
   {
 	lc_Recent = 0x0;
-	st_Recent = new wxStaticText(this, -1, _("No recent sessions"),
+	st_Recent = new wxStaticText(this, -1, "No recent sessions",
 		wxPoint(WIZ_MARGIN, WIZ_LC_RECENT_Y + (WIZ_LC_RECENT_HEIGHT) / 2),
 		wxSize(WIZ_WIN_WIDTH - (WIZ_MARGIN*2), WIZ_LC_RECENT_HEIGHT),
 		wxALIGN_CENTER);
@@ -202,8 +202,8 @@ void	Wizard::NewProject()
   {
 	if (!dir.DirExists())
 	{
-	  dlg = new wxMessageDialog(this, _("Directory does not exist.\nCreate new one ?"),
-		  _("No such directory"), wxYES_NO | wxYES_DEFAULT);
+	  dlg = new wxMessageDialog(this, "Directory does not exist.\nCreate new one ?",
+		  "No such directory", wxYES_NO | wxYES_DEFAULT);
 	  if (dlg->ShowModal() == wxID_YES)
 	  {
 		if (wxFileName::Mkdir(dir.GetFullPath(), 0777, wxPATH_MKDIR_FULL))
@@ -214,7 +214,7 @@ void	Wizard::NewProject()
 		else
 		{
 		  delete dlg;
-		  dlg = new wxMessageDialog(this, _("Unable to create directory"), _("Sorry"),
+		  dlg = new wxMessageDialog(this, "Unable to create directory", "Sorry",
 			  wxICON_INFORMATION);
 		  dlg->ShowModal();
 		  delete dlg;
@@ -223,7 +223,7 @@ void	Wizard::NewProject()
 	}
 	else
 	{
-	  dlg = new wxMessageDialog(this, _("Access denied"), _("Sorry"), wxICON_INFORMATION);
+	  dlg = new wxMessageDialog(this, "Access denied", "Sorry", wxICON_INFORMATION);
 	  dlg->ShowModal();
 	  delete dlg;
 	}
@@ -250,11 +250,11 @@ void	Wizard::UpdateText()
   wired_xml.Clear();
   wired_xml << tc_NewPath->GetValue() << wxFileName::GetPathSeparator() \
 	<< tc_ProjectName->GetValue() << wxFileName::GetPathSeparator() \
-	<< wxT("wired.xml");
+	<< "wired.xml";
   if (wxFileName::FileExists(wired_xml))
-	b_NewProject->SetLabel(_("Load &Project"));
+	b_NewProject->SetLabel("Load &Project");
   else
-	b_NewProject->SetLabel(_("New &Project"));
+	b_NewProject->SetLabel("New &Project");
 }
 
 void	Wizard::OnBrowseClick(wxCommandEvent &event)
@@ -264,7 +264,7 @@ void	Wizard::OnBrowseClick(wxCommandEvent &event)
 
   wired_xml.Clear();
   wired_xml << selected_dir << wxFileName::GetPathSeparator() \
-	<< wxT("wired.xml");
+	<< "wired.xml";
   if (wxFileName::FileExists(wired_xml))
   {
 	wxFileName	dir(selected_dir);
@@ -287,7 +287,7 @@ void	Wizard::OnBrowseClick(wxCommandEvent &event)
 
 wxString		Wizard::ChooseSessionDir()
 {
-  wxDirDialog	dirDialog(NULL, _("Select a project folder"), wxGetCwd());
+  wxDirDialog	dirDialog(NULL, "Select a project folder", wxGetCwd());
   dirDialog.ShowModal();
   return (dirDialog.GetPath());
 }
@@ -342,7 +342,7 @@ void	Wizard::LoadProject()
   }
   else
   {
-	wxMessageDialog	dlg(this, _("No session selected"), _("Note"), wxICON_INFORMATION, wxDefaultPosition);
+	wxMessageDialog	dlg(this, "No session selected", "Note", wxICON_INFORMATION, wxDefaultPosition);
 	dlg.ShowModal();
   }
 }

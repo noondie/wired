@@ -5,6 +5,7 @@
 #include "PluginLoader.h"
 #include <config.h>
 
+#ifdef __WXGTK__
 PluginLoader::PluginLoader(WiredExternalPluginMgr *PlugMgr, int MenuItemId, PlugStartInfo &info)
 {
   IdMenuItem = MenuItemId;
@@ -33,9 +34,10 @@ void	PluginLoader::Init(WiredExternalPluginMgr *PlugMgr)
   else
     cerr << "[PLUGINLOADER] Can't create Plugin" << endl;
 }
+#endif
 
 PluginLoader::PluginLoader(wxString filename) : 
-  FileName(filename), handle(wxString(wxT(LIB_DIR)) + wxT("/") + filename)
+  FileName(filename), handle(wxString(wxT(LIB_DIR)) + "/" + filename)
 {
   External = false;
 
@@ -44,7 +46,7 @@ PluginLoader::PluginLoader(wxString filename) :
   if (!handle.IsLoaded())
     {
       cout << "[PLUGLOADER] Warning : " <<
-	wxString(wxString(wxT(LIB_DIR)) + wxT("/") + filename).mb_str()
+	wxString(wxString(wxT(LIB_DIR)) + "/" + filename).mb_str()
 	   << " can't be loaded" << endl;
       handle.Load(filename);
     }
@@ -110,19 +112,25 @@ Plugin *PluginLoader::CreateRack(PlugStartInfo &info)
 	if (External == false)
 	  return (create(&info));
 
+#ifdef __WXGTK__
 	if (ExternalPlug)
 	  ExternalPlug->SetInfo(&info);
 	
 	return (Plugin*) ExternalPlug;
+#else
+	return nullptr;
+#endif
 }
 
 void PluginLoader::Destroy(Plugin *todel)
 {
 	if (External == false)
 		destroy(todel);
+#ifdef __WXGTK__
 	else
 	{
 		PluginMgr->DestroyPlugin(ExternalPlug);
 		ExternalPlug = NULL;
 	}
+#endif
 }

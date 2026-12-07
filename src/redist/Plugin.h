@@ -27,13 +27,13 @@
 class Plugin;
 
 // called to check name, version,.. of plugin
-#define PLUG_INIT	wxT("init")
+#define PLUG_INIT	"init"
 
 // called to create one instance
-#define PLUG_CREATE	wxT("create")
+#define PLUG_CREATE	"create"
 
 // called to destroy one instance
-#define PLUG_DESTROY	wxT("destroy")
+#define PLUG_DESTROY	"destroy"
 
 // determine type of plugin
 enum ePlugType {
@@ -256,13 +256,13 @@ class Plugin: public wxWindow
   virtual void	 Update() {}
 
   /* Called when host needs to show the plugin's help */
-  virtual wxString GetHelpString() { return _("No help provided for this plugin"); }
+  virtual wxString GetHelpString() { return "No help provided for this plugin"; }
 
   /* Is the Help window being shown ? */
   virtual void SetHelpMode(bool On) { }
 
   /* Returns the default name for the plugin */
-  virtual wxString DefaultName() { return _("Rack"); }
+  virtual wxString DefaultName() { return "Rack"; }
 
   /* Returns a 32x16 bitmap used for displaying the connected to track plugin */
   virtual wxBitmap *GetBitmap() = 0;  

@@ -17,12 +17,14 @@
 #define INDEX_MENUITEM_UNDO	        2
 #define INDEX_MENUITEM_REDO		3
 // TODO : this should be created regarding to $PREFIX/etc/wired/wired_exts.conf
-#define WIRED_SUPPORTED_SNDFILES	wxT("Microsoft WAV format (*.wav)|*.wav|Apple/SGI AIFF format (*.aif)|*.aif|Sun/NeXT AU format (*.au; *.snd)|*.au;*.snd|Amiga IFF / SVX8 / SV16 format (*.svx)|*.svx|Ensoniq PARIS format (*.paf; *.fap)|*.paf;*.fap|Sphere NIST format (*.nist)|*.nist|Berkeley/IRCAM/CARL format (*.ircam; *.sf)|*.ircam;*.sf|Creative Labs VOC format (*.voc)|*.voc|Sonic Foundry's 64 bit RIFF/WAV format (*.w64)|*.w64|RAW PCM data format (*.raw)|*.raw|Matlab (tm) V4.2 / GNU Octave 2.0 format (*.mat4; *.mat)|*.mat4;*.mat|Matlab (tm) V5 / GNU Octave 2.1 format (*.mat5)|*.mat5|Portable Voice Format (*.pvf)|*.pvf|Fastracker 2 format (*.xi)|*.xi|All supported files|*.wav;*.aif;*.au;*.snd;*.svx;*.paf;*.fap;*.nist;*.ircam;*.sf;*.voc;*.w64;*.raw;*.mat;*.mat4;*.mat5;*.pvf;*.xi;*.*")
+#define WIRED_SUPPORTED_SNDFILES	"Microsoft WAV format (*.wav)|*.wav|Apple/SGI AIFF format (*.aif)|*.aif|Sun/NeXT AU format (*.au; *.snd)|*.au;*.snd|Amiga IFF / SVX8 / SV16 format (*.svx)|*.svx|Ensoniq PARIS format (*.paf; *.fap)|*.paf;*.fap|Sphere NIST format (*.nist)|*.nist|Berkeley/IRCAM/CARL format (*.ircam; *.sf)|*.ircam;*.sf|Creative Labs VOC format (*.voc)|*.voc|Sonic Foundry's 64 bit RIFF/WAV format (*.w64)|*.w64|RAW PCM data format (*.raw)|*.raw|Matlab (tm) V4.2 / GNU Octave 2.0 format (*.mat4; *.mat)|*.mat4;*.mat|Matlab (tm) V5 / GNU Octave 2.1 format (*.mat5)|*.mat5|Portable Voice Format (*.pvf)|*.pvf|Fastracker 2 format (*.xi)|*.xi|All supported files|*.wav;*.aif;*.au;*.snd;*.svx;*.paf;*.fap;*.nist;*.ircam;*.sf;*.voc;*.w64;*.raw;*.mat;*.mat4;*.mat5;*.pvf;*.xi;*.*"
 
-#define WIRED_SUPPORTED_CONFFILE	wxT("XML Patch (*.xml)|*.xml")
+#define WIRED_SUPPORTED_CONFFILE	"XML Patch (*.xml)|*.xml"
 
 #include "Plugin.h"
+#if !defined(__WXOSX__)
 #include "WiredVideo.h"
+#endif
 #include "FloatingFrame.h"
 #include "WiredDocument.h"
 
@@ -96,9 +98,11 @@ class					MainWindow: public wxFrame, public WiredDocument
 
   void			                OnShowDebug(wxCommandEvent &event);
 
+#if !defined(__WXOSX__)
   void					OnOpenVideo(wxCommandEvent &event);
   void					OnCloseVideo(wxCommandEvent &event);
   void					OnSeekVideo(wxCommandEvent &event);
+#endif
 
   void					OnKey(wxKeyEvent& event);
   void					OnSpaceKey();
@@ -166,8 +170,10 @@ class					MainWindow: public wxFrame, public WiredDocument
   void					CreateUndoRedoMenus(wxMenu *callingMenu);
   void					removeAllMenuItems(wxMenu *menu);
 
+#if !defined(__WXOSX__)
   /* Video Menu */
   void					InitVideoMenuItems();
+#endif
 
   void					InitFileConverter();
 
@@ -180,7 +186,9 @@ class					MainWindow: public wxFrame, public WiredDocument
   wxMenuBar				*MenuBar;
   wxMenu				*FileMenu;
   wxMenu				*EditMenu;
+#if !defined(__WXOSX__)
   wxMenu				*VideoMenu;
+#endif
   wxMenu				*UndoMenu;
   wxMenu				*RedoMenu;
   wxMenu				*HistoryMenu;
@@ -277,10 +285,12 @@ enum
   MainWin_IntHelp,
   MainWin_SwitchRack,
   MainWin_SwitchSeq,
+#if !defined(__WXOSX__)
   MainWin_VideoBeta,
   MainWin_OpenVideo,
   MainWin_CloseVideo,
   MainWin_SeekVideo,
+#endif
   MainWin_MediaLibraryBeta,
   MainWin_MediaLibraryShow,
   MainWin_MediaLibraryHide,

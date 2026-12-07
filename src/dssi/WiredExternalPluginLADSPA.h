@@ -24,8 +24,8 @@ using namespace std;
 #define	TYPE_PLUGINS_INSTR 4
 #define	TYPE_PLUGINS_EFFECT 8
 
-#define STR_DEFAULT_NAME wxT("LADSPA Plugin")
-#define STR_DEFAULT_HELP wxT("No help provided by this plugin")
+#define STR_DEFAULT_NAME "LADSPA Plugin"
+#define STR_DEFAULT_HELP "No help provided by this plugin"
 
 typedef struct			s_gui_port
 {

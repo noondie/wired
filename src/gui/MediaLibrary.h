@@ -16,29 +16,29 @@ class					VUMCtrl;
 class					MLTree;
 
 #define MEDIALIBRARY_IMG_SIZE		37
-#define MEDIALIBRARY_ADDUP_IMG		wxT("ihm/toolbar/add_up.png")
-#define MEDIALIBRARY_ADDDO_IMG		wxT("ihm/toolbar/add_up.png")
-#define MEDIALIBRARY_REMOVEUP_IMG	wxT("ihm/toolbar/del_up.png")
-#define MEDIALIBRARY_REMOVEDO_IMG	wxT("ihm/toolbar/del_up.png")
-#define MEDIALIBRARY_EDITUP_IMG		wxT("ihm/toolbar/edit_up.png")
-#define MEDIALIBRARY_EDITDO_IMG		wxT("ihm/toolbar/edit_up.png")
-#define MEDIALIBRARY_INSERTUP_IMG	wxT("ihm/toolbar/insert_up.png")
-#define MEDIALIBRARY_INSERTDO_IMG	wxT("ihm/toolbar/insert_up.png")
+#define MEDIALIBRARY_ADDUP_IMG		"ihm/toolbar/add_up.png"
+#define MEDIALIBRARY_ADDDO_IMG		"ihm/toolbar/add_up.png"
+#define MEDIALIBRARY_REMOVEUP_IMG	"ihm/toolbar/del_up.png"
+#define MEDIALIBRARY_REMOVEDO_IMG	"ihm/toolbar/del_up.png"
+#define MEDIALIBRARY_EDITUP_IMG		"ihm/toolbar/edit_up.png"
+#define MEDIALIBRARY_EDITDO_IMG		"ihm/toolbar/edit_up.png"
+#define MEDIALIBRARY_INSERTUP_IMG	"ihm/toolbar/insert_up.png"
+#define MEDIALIBRARY_INSERTDO_IMG	"ihm/toolbar/insert_up.png"
 
-#define MEDIALIBRARY_PREVIEWUP_IMG	wxT("ihm/toolbar/play.png")
-#define MEDIALIBRARY_PREVIEWDO_IMG	wxT("ihm/toolbar/stop.png")
-#define MEDIALIBRARY_COLLAPSEUP_IMG	wxT("ihm/toolbar/collapse_up.png")
-#define MEDIALIBRARY_COLLAPSEDO_IMG	wxT("ihm/toolbar/collapse_up.png")
+#define MEDIALIBRARY_PREVIEWUP_IMG	"ihm/toolbar/play.png"
+#define MEDIALIBRARY_PREVIEWDO_IMG	"ihm/toolbar/stop.png"
+#define MEDIALIBRARY_COLLAPSEUP_IMG	"ihm/toolbar/collapse_up.png"
+#define MEDIALIBRARY_COLLAPSEDO_IMG	"ihm/toolbar/collapse_up.png"
 
 #ifndef DEBUG_DISABLE_FILTERS
- #define MEDIALIBRARY_FILEAUDIOUP_IMG	wxT("ihm/toolbar/file_audio_up.png")
- #define MEDIALIBRARY_FILEAUDIODO_IMG	wxT("ihm/toolbar/file_audio_up.png")
- #define MEDIALIBRARY_FILEVIDEOUP_IMG	wxT("ihm/toolbar/file_mov_up.png")
- #define MEDIALIBRARY_FILEVIDEODO_IMG	wxT("ihm/toolbar/file_mov_up.png")
- #define MEDIALIBRARY_FILEMIDIUP_IMG	wxT("ihm/toolbar/file_midi_up.png")
- #define MEDIALIBRARY_FILEMIDIDO_IMG	wxT("ihm/toolbar/file_midi_up.png")
- #define MEDIALIBRARY_FILEFXUP_IMG	wxT("ihm/toolbar/file_fx_up.png")
- #define MEDIALIBRARY_FILEFXDO_IMG	wxT("ihm/toolbar/file_fx_up.png")
+ #define MEDIALIBRARY_FILEAUDIOUP_IMG	"ihm/toolbar/file_audio_up.png"
+ #define MEDIALIBRARY_FILEAUDIODO_IMG	"ihm/toolbar/file_audio_up.png"
+ #define MEDIALIBRARY_FILEVIDEOUP_IMG	"ihm/toolbar/file_mov_up.png"
+ #define MEDIALIBRARY_FILEVIDEODO_IMG	"ihm/toolbar/file_mov_up.png"
+ #define MEDIALIBRARY_FILEMIDIUP_IMG	"ihm/toolbar/file_midi_up.png"
+ #define MEDIALIBRARY_FILEMIDIDO_IMG	"ihm/toolbar/file_midi_up.png"
+ #define MEDIALIBRARY_FILEFXUP_IMG	"ihm/toolbar/file_fx_up.png"
+ #define MEDIALIBRARY_FILEFXDO_IMG	"ihm/toolbar/file_fx_up.png"
 #endif
 
 #define ML_BACKGROUND			wxColour(142, 142, 169)
@@ -46,7 +46,7 @@ class					MLTree;
 #define NB_SORTSELECT_CHOICES		(4)
 
 #ifndef DEBUG_1647295
- #define DEFAULT_SORTSELECT_VALUE	wxT("Sort by...")
+ #define DEFAULT_SORTSELECT_VALUE	"Sort by..."
 #endif
 
 /**

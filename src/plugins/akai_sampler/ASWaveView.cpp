@@ -67,11 +67,11 @@ void ASWaveView::SetDrawing(wxSize s)
   end = EndWavePos;
   // Coefficient d'amplitude
   coeff = size_y / 2;
-  // Création du buffer contenant les datas a dessiner
+  // Crï¿½ation du buffer contenant les datas a dessiner
   if (DrawData)
     delete [] DrawData;
   DrawData = new long[size_x];
-  // Coefficient d'incrémentation
+  // Coefficient d'incrï¿½mentation
   inc = (EndWavePos - StartWavePos) / size_x;
   if (UseSettings && WiredSettings->dbWaveRender)
   {
@@ -97,7 +97,7 @@ void ASWaveView::SetDrawing(wxSize s)
         DrawData[i] = (long)(val * coeff);
       }	  
     }
-    else // Wave loadeé en memoire
+    else // Wave loadeï¿½ en memoire
     {
       for (i = 0, pos = StartWavePos; (i < size_x) && (pos < end); i++)
       {
@@ -119,7 +119,7 @@ void ASWaveView::SetDrawing(wxSize s)
   else
     if (!UseSettings || !WiredSettings->QuickWaveRender)
     {
-      // Coefficient d'incrémentation
+      // Coefficient d'incrï¿½mentation
       if (!Data) // Wave sur disque
       {
 #define WAVEVIEW_TEMP_BUF_SIZE	4096
@@ -147,7 +147,7 @@ void ASWaveView::SetDrawing(wxSize s)
         delete TempBuf[1];
         delete TempBuf;
       }	  
-      else // Wave loadeé en memoire
+      else // Wave loadeï¿½ en memoire
       {
         for (i = 0, pos = StartWavePos; (i < size_x) && (pos < end); i++)
         {

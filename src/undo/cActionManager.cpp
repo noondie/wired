@@ -229,9 +229,9 @@ void	cActionManager::DumptActionList(const tActionList& actionList, const wxStri
 void	cActionManager::Dump()
 {
 	std::cout << "Dumping cActionManager : " << spSingleton << std::endl;
-	DumptActionList(mUndoList, wxT("mUndoList"));
+	DumptActionList(mUndoList, "mUndoList");
 	std::cout << "  int mUndoCount : " << mUndoCount << std::endl;
-	DumptActionList(mRedoList, wxT("mRedoList"));
+	DumptActionList(mRedoList, "mRedoList");
 	std::cout << "  int mRedoCount : " << mRedoCount << std::endl;
 	std::cout << "End Dumping cActionManager" << std::endl;
 }

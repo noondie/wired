@@ -7,7 +7,7 @@
 
 #include <wx/string.h>
 
-#define	HISTORY_LABEL_PARENT_INSTANCE_ACTION	wxT("ParentInstanceAction")
+#define	HISTORY_LABEL_PARENT_INSTANCE_ACTION	"ParentInstanceAction"
 
 // ----------------------------------------------------------------------------
 // Forward declaration

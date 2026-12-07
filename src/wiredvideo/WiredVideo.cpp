@@ -24,13 +24,13 @@ bool		WiredVideo::OpenFile()
   wxString	fileFormat;
   wxString	filePath;
 
-  fileFormat = wxString(VIDEO_FILE_FILTER) + wxT("|All Files (*.*)|*.*");
+  fileFormat = wxString(VIDEO_FILE_FILTER) + "|All Files (*.*)|*.*";
   dlg = new wxFileDialog(MainWin,
-			 wxString(wxT("[WIREDVIDEO] Loading video file"), *wxConvCurrent),
+			 wxString("[WIREDVIDEO] Loading video file", *wxConvCurrent),
 			 filePath,
-			 wxString(wxT(""), *wxConvCurrent),
+			 wxString("", *wxConvCurrent),
 			 fileFormat,
-			 wxOPEN);
+			 wxFD_OPEN);
 
   if (dlg->ShowModal() == wxID_OK)
     {
@@ -39,8 +39,8 @@ bool		WiredVideo::OpenFile()
 	{
 	  if ( Create( MainWin, wxID_ANY ) == false )
 	    {
-	      wxGetApp().AlertDialog(_("Wired Video"),
-				     _("Can't load the video player"));
+	      wxGetApp().AlertDialog("Wired Video",
+				     "Can't load the video player");
 	      return false;
 	    }
 	  _created = true;
@@ -48,8 +48,8 @@ bool		WiredVideo::OpenFile()
       // load the video file
       if ( Load( filePath ) == false )
 	{
-	  wxGetApp().AlertDialog(_("Wired Video"),
-				 _("Can't open the video file"));
+	  wxGetApp().AlertDialog("Wired Video",
+				 "Can't open the video file");
 	  return false;
 	}
       _fileName = filePath;

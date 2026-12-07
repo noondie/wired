@@ -33,10 +33,9 @@ ChorusPlugin::ChorusPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
   BufStart[1] = 0x0;
   Init();
 
-  wxImage *tr_bg = 
-    new wxImage(GetDataDir() + wxString(IMG_DL_BG), 
+  wxImage tr_bg(GetDataDir() + wxString(IMG_DL_BG), 
 		wxBITMAP_TYPE_PNG);
-  TpBmp = new wxBitmap(*tr_bg);
+  TpBmp = new wxBitmap(tr_bg);
   bmp = new wxBitmap(GetDataDir() + wxString(IMG_DL_BMP), 
 		     wxBITMAP_TYPE_BMP); 
   img_bg = new wxImage(GetDataDir() + wxString(IMG_DL_FADER_BG),
@@ -341,7 +340,7 @@ void ChorusPlugin::OnPaint(wxPaintEvent &event)
 extern "C"
 {
 
-  PlugInitInfo init()
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "CHOR");
     info.Name = PLUGIN_NAME;
@@ -351,16 +350,18 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
   
-  Plugin *create(PlugStartInfo *startinfo)
+}
+  
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new ChorusPlugin(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
     delete p;
   }
 }
+

@@ -10,13 +10,13 @@
 
 using namespace std;
 
-#define WIRED_DIRECTORY wxT(".wired/")
-#define WIRED_CONF	wxT("wired.conf")
-#define PLUG_CONF_FILE  wxT("wired_plugins.conf")
+#define WIRED_DIRECTORY ".wired/"
+#define WIRED_CONF	"wired.conf"
+#define PLUG_CONF_FILE  "wired_plugins.conf"
 
 #define DEFAULT_MAXUNDOREDODEPTH (20)
 
-#define WIRED_CONF_VERSION	wxT("1")
+#define WIRED_CONF_VERSION	"1"
 
 // TODO: add it in settings window
 // it can be in the conf file (max_recent in /Recent)

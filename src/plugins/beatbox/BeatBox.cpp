@@ -62,7 +62,7 @@ END_EVENT_TABLE()
 
 WiredBeatBox::WiredBeatBox(PlugStartInfo &startinfo, PlugInitInfo *initinfo,
 			   WiredDocument *parent) 
-  : Plugin(startinfo, initinfo), WiredDocument(wxT("beatbox"), startinfo.parent)
+  : Plugin(startinfo, initinfo), WiredDocument("beatbox", startinfo.parent)
 {
   cout << "[DRM31] Host is " << GetHostProductName().mb_str()
        << " version " << GetHostProductVersion().mb_str() << endl;
@@ -84,8 +84,8 @@ WiredBeatBox::WiredBeatBox(PlugStartInfo &startinfo, PlugInitInfo *initinfo,
   
   PopMenu = new wxMenu();
   
-  PopMenu->Append(BB_PatternCopy, _("Copy pattern"));
-  PopMenu->Append(BB_PatternPaste, _("Paste pattern"));
+  PopMenu->Append(BB_PatternCopy, "Copy pattern");
+  PopMenu->Append(BB_PatternPaste, "Paste pattern");
   
   Connect(BB_PatternCopy, wxEVT_COMMAND_MENU_SELECTED,
 	  (wxObjectEventFunction)(wxEventFunction)(wxCommandEventFunction)
@@ -119,13 +119,10 @@ WiredBeatBox::WiredBeatBox(PlugStartInfo &startinfo, PlugInitInfo *initinfo,
 
   /* Bitmaps */
   SetBackgroundColour(wxColour(200, 200, 200));
-  wxImage* img_bg = 
-    new wxImage(wxString(GetDataDir() + wxString(BEATBOX_BG)), 
+  wxImage img_bg(wxString(GetDataDir() + wxString(BEATBOX_BG)), 
 		wxBITMAP_TYPE_PNG);  
-  if (img_bg)
-    BgBmp = new wxBitmap(*img_bg);
-  
-  delete img_bg;
+  if (img_bg.IsOk())
+    BgBmp = new wxBitmap(img_bg);
   
   Imgs = new wxImage*[MAX_BITMAPS];
   Imgs[ID_UNCLICKED] = 
@@ -178,8 +175,8 @@ WiredBeatBox::WiredBeatBox(PlugStartInfo &startinfo, PlugInitInfo *initinfo,
   SetBackgroundColour(wxColour(200, 200, 200));
   
   /* Optional view button */
-  wxImage *opt_img_up = new wxImage(wxString(GetDataDir() + wxString(SHOWOPT_UP)), wxBITMAP_TYPE_PNG);
-  wxImage *opt_img_dn = new wxImage(wxString(GetDataDir() + wxString(SHOWOPT_DOWN)), wxBITMAP_TYPE_PNG);
+  wxImage* opt_img_up = new wxImage(wxString(GetDataDir() + wxString(SHOWOPT_UP)), wxBITMAP_TYPE_PNG);
+  wxImage* opt_img_dn = new wxImage(wxString(GetDataDir() + wxString(SHOWOPT_DOWN)), wxBITMAP_TYPE_PNG);
   
   if (opt_img_up && opt_img_dn)
     OptViewBtn = new DownButton(this, BB_ShowOpt, wxPoint(769, 322), 
@@ -223,7 +220,7 @@ WiredBeatBox::WiredBeatBox(PlugStartInfo &startinfo, PlugInitInfo *initinfo,
 		     tmp_img, tmp_img2, true);
   
   PatchLabel =
-    new wxStaticText(this, -1, wxT("p31kit"), wxPoint(24,190), wxSize(30, 10), 
+    new wxStaticText(this, -1, "p31kit", wxPoint(24,190), wxSize(30, 10), 
 		     wxALIGN_RIGHT);
   
   PatchLabel->SetFont(wxFont(8, wxDEFAULT, wxNORMAL, wxNORMAL));
@@ -232,7 +229,7 @@ WiredBeatBox::WiredBeatBox(PlugStartInfo &startinfo, PlugInitInfo *initinfo,
   
   /* Signature params */
   
-  StepsLabel = new wxStaticText(this, -1, wxT("16"), wxPoint(674, 360), 
+  StepsLabel = new wxStaticText(this, -1, "16", wxPoint(674, 360), 
 				wxSize(18,15), wxALIGN_RIGHT);
   StepsLabel->SetFont(wxFont(12, wxBOLD, wxBOLD, wxBOLD));
   StepsLabel->SetForegroundColour(*wxWHITE);
@@ -561,81 +558,81 @@ WiredBeatBox::WiredBeatBox(PlugStartInfo &startinfo, PlugInitInfo *initinfo,
   gl_BBId++; //beatbox counter
   _customFileName = customFN_orig.BeforeLast('.');
   ext = customFN_orig.AfterLast('.');
-  _customFileName << gl_BBId << wxT(".") << ext;
+  _customFileName << gl_BBId << "." << ext;
   while (wxFileName::FileExists(_customFileName))
   {
 	gl_BBId++;
 	_customFileName = customFN_orig.BeforeLast('.');
-	_customFileName << gl_BBId << wxT(".") << ext;
+	_customFileName << gl_BBId << "." << ext;
   } 
 }
 
 void WiredBeatBox::OnChannelHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("One of the 11 channels available, each channel can load a soundfile and can contain up to 40 different rythms providing fine tunings for them"));
+    SendHelp("One of the 11 channels available, each channel can load a soundfile and can contain up to 40 different rythms providing fine tunings for them");
 }
 
 void WiredBeatBox::OnPlayHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("This is the auto play button, when enabled, DRM31 will play selected pattern synchronously with Wired's Sequencer"));
+    SendHelp("This is the auto play button, when enabled, DRM31 will play selected pattern synchronously with Wired's Sequencer");
 }
 
 void WiredBeatBox::OnPatternHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("This is a tracker edition control, it can be clicked in 5 different places to obtain different velocities, right click returns to unclicked state"));
+    SendHelp("This is a tracker edition control, it can be clicked in 5 different places to obtain different velocities, right click returns to unclicked state");
 }
 
 void WiredBeatBox::OnHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("This is Wired's Beat Box plugin (DRM31). It brings you 11 channels to make up to 40 complex and realistic drum sequences within the traditional tracker or the optional sequencer view attached"));
+    SendHelp("This is Wired's Beat Box plugin (DRM31). It brings you 11 channels to make up to 40 complex and realistic drum sequences within the traditional tracker or the optional sequencer view attached");
 }
 
 void WiredBeatBox::OnMasterLevHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("This knob sets the master level output of the DRM31 plugin"));
+    SendHelp("This knob sets the master level output of the DRM31 plugin");
 }
 
 void WiredBeatBox::OnPositionHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("These buttons control the position of the 16 strokes represented below"));
+    SendHelp("These buttons control the position of the 16 strokes represented below");
 }
 
 void WiredBeatBox::OnSignatureHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("These buttons control the signature of the current rythm, note that the greater the denominator is, the faster the rythm will play"));
+    SendHelp("These buttons control the signature of the current rythm, note that the greater the denominator is, the faster the rythm will play");
 }
 
 void WiredBeatBox::OnStepsHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("Set the number of steps for the current rythm"));
+    SendHelp("Set the number of steps for the current rythm");
 }
 void WiredBeatBox::OnBankHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("The bank control allows you to choose one of the 5 banks proposed, each bank contains 8 rythms"));
+    SendHelp("The bank control allows you to choose one of the 5 banks proposed, each bank contains 8 rythms");
 }
 void WiredBeatBox::OnEditHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("This button switches the plugin to edit mode, when activated, you can edit other rythms on an other bank while playing the old selected rythm"));
+    SendHelp("This button switches the plugin to edit mode, when activated, you can edit other rythms on an other bank while playing the old selected rythm");
 }
 void WiredBeatBox::OnPatternsSelectionHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("These buttons represent 8 different rythms"));
+    SendHelp("These buttons represent 8 different rythms");
 }
 void WiredBeatBox::OnSaveLoadHelp(wxMouseEvent& WXUNUSED(event))
 {
   if (HelpMode)
-    SendHelp(_("These buttons are used if you want to import or export a patch apart from the session"));
+    SendHelp("These buttons are used if you want to import or export a patch apart from the session");
 }
 
 
@@ -1511,7 +1508,7 @@ inline void WiredBeatBox::UpdateSteps(unsigned int bank, unsigned int track)
 {
   StepsKnob->SetValue(Steps[bank][track]);
   wxString s;
-  s.Printf(wxT("%d"), Steps[bank][track]);
+  s.Printf("%d", Steps[bank][track]);
   StepsLabel->SetLabel(s);
   
   for (int i = 0; i < 5; i++)
@@ -1719,10 +1716,10 @@ void WiredBeatBox::ShowOpt(wxCommandEvent& WXUNUSED(e))
 void WiredBeatBox::OnSavePatch(wxCommandEvent& WXUNUSED(e))
 {
   vector<wxString> exts;
-  exts.push_back(_("xml\tDRM-31 xml patch file (*.xml)"));
+  exts.push_back("xml\tDRM-31 xml patch file (*.xml)");
   cout << "OnSavePatch(): begin" << endl;
   
-  wxString selfile = SaveFileLoader(_("Save Patch"), &exts);
+  wxString selfile = SaveFileLoader("Save Patch", &exts);
   if (!selfile.empty())
   {
 	SaveXmlPatch(selfile);
@@ -1755,7 +1752,7 @@ void WiredBeatBox::LoadXmlPatch(wxString selfile)
 	  Channels[chan]->Reset();
 
 	wxProgressDialog *Progress = 
-	  new wxProgressDialog(_("Loading patch file"), _("Please wait..."), 
+	  new wxProgressDialog("Loading patch file", "Please wait...", 
 		  100, this, wxPD_AUTO_HIDE | wxPD_CAN_ABORT
 		  | wxPD_REMAINING_TIME);
 	Progress->Update(1);
@@ -1790,10 +1787,10 @@ void WiredBeatBox::LoadXmlPatch(wxString selfile)
 void WiredBeatBox::OnLoadPatch(wxCommandEvent& WXUNUSED(e))
 {
   vector<wxString> exts;
-  //exts.push_back(_("drm\tDRM-31 patch file (*.drm)"));
-  exts.push_back(_("xml\tDRM-31 patch file (*.xml)"));
+  //exts.push_back("drm\tDRM-31 patch file (*.drm)");
+  exts.push_back("xml\tDRM-31 patch file (*.xml)");
 
-  wxString selfile = OpenFileLoader(_("Load Patch"), &exts);
+  wxString selfile = OpenFileLoader("Load Patch", &exts);
 
   /*
    *wxFileName wxFN = wxFileName(selfile);
@@ -1842,9 +1839,9 @@ void	WiredBeatBox::LoadPatch(wxString filename)
 
   for(dataIt = 0; dataIt < data.GetCount(); dataIt++)
   {
-	if(data[dataIt]->getKey() == wxT("AutoPlay"))
+	if(data[dataIt]->getKey() == "AutoPlay")
 	{
-	  if(data[dataIt]->getValue() == wxT("yes"))
+	  if(data[dataIt]->getValue() == "yes")
 	  {
 		cout << "[DRM31] setting AutoPlay" << endl;
 		DoPlay();
@@ -1855,19 +1852,19 @@ void	WiredBeatBox::LoadPatch(wxString filename)
 		DoStop();
 	  }
 	}
-	if(data[dataIt]->getKey() == wxT("MidiVolume"))
+	if(data[dataIt]->getKey() == "MidiVolume")
 	{
 	  StringToIntArray(data[dataIt]->getValue(), MidiVolume);
 	}
 	else
 	{
-	  if(data[dataIt]->getKey() == wxT("MidiSteps"))
+	  if(data[dataIt]->getKey() == "MidiSteps")
 	  {
 		StringToIntArray(data[dataIt]->getValue(), MidiSteps);
 	  }
 	  else
 	  {
-		if(data[dataIt]->getKey() == wxT("MasterLevel"))
+		if(data[dataIt]->getKey() == "MasterLevel")
 		{
 		  MLevel = data[dataIt]->getValueFloat();
 		  std::cerr << "[DRM31] MLevel = " << MLevel << std::endl;
@@ -1876,13 +1873,13 @@ void	WiredBeatBox::LoadPatch(wxString filename)
 		}
 		else
 		{
-		  if(data[dataIt]->getKey() == wxT("channel"))
+		  if(data[dataIt]->getKey() == "channel")
 		  {
 			LoadChannel(data[dataIt]);
 		  }
 		  else
 		  {
-			if(data[dataIt]->getKey().Matches(wxT("bank")))
+			if(data[dataIt]->getKey().Matches("bank"))
 			{
 			  LoadBank(data[dataIt]);
 			}
@@ -1915,7 +1912,7 @@ void	WiredBeatBox::LoadChannel(SaveElement *channelData)
   int		vect[3];
   float paramVal;
   
-  i = channelData->getAttributeInt(wxT("id"));  
+  i = channelData->getAttributeInt("id");  
 
   s.clear();
   s = channelData->getValue();
@@ -1923,7 +1920,7 @@ void	WiredBeatBox::LoadChannel(SaveElement *channelData)
   s.Trim();
   s.Trim(false);
 
-  if(s != wxT(""))
+  if(s != "")
   {
     WaveFile *w = new WaveFile(s);
     Channels[i]->SetWaveFile(w);
@@ -1933,7 +1930,7 @@ void	WiredBeatBox::LoadChannel(SaveElement *channelData)
     {
       
       s.clear();
-      s << wxT("param_") << j;
+      s << "param_" << j;
       paramVal = channelData->getAttributeFloat(s);
 
       if(j == LEV)
@@ -1950,12 +1947,12 @@ void	WiredBeatBox::LoadChannel(SaveElement *channelData)
 	Channels[i]->SetEnd((int)floor(paramVal * 100.0f));
     }
 
-  Channels[i]->Muted = channelData->getAttributeInt(wxT("mute"));
-  Channels[i]->IsSolo = channelData->getAttributeInt(wxT("solo"));
-  Channels[i]->Reversed = channelData->getAttributeInt(wxT("reverse"));
+  Channels[i]->Muted = channelData->getAttributeInt("mute");
+  Channels[i]->IsSolo = channelData->getAttributeInt("solo");
+  Channels[i]->Reversed = channelData->getAttributeInt("reverse");
   
   s.clear();
-  s = channelData->getAttribute(wxT("voices"));
+  s = channelData->getAttribute("voices");
   s.ToULong((unsigned long *) &(Channels[i]->Voices));
 
   Channels[i]->UpdateGui();
@@ -1968,7 +1965,7 @@ void	WiredBeatBox::LoadBank(SaveElement *bankData)
   SaveElementArray	patterns;
 
   bankData->getKey().AfterLast('_').ToLong(&b);
-  b = bankData->getAttributeInt(wxT("id"));
+  b = bankData->getAttributeInt("id");
 
   patterns = bankData->getChildren();
 
@@ -1987,12 +1984,12 @@ void	WiredBeatBox::LoadPattern(SaveElement *patternData, int bank)
   double		notePos;
   unsigned int		noteState;
 
-  p = patternData->getAttributeInt(wxT("id"));
+  p = patternData->getAttributeInt("id");
 
-  SigIndex[bank][p] = patternData->getAttributeInt(wxT("SigIndex"));
+  SigIndex[bank][p] = patternData->getAttributeInt("SigIndex");
   SignatureDen[bank][p] = SigDen[SigIndex[bank][p]];
   Signature[bank][p] = Signatures[SigIndex[bank][p]];
-  Steps[bank][p] = patternData->getAttributeInt(wxT("Steps"));
+  Steps[bank][p] = patternData->getAttributeInt("Steps");
 
   channels = patternData->getChildren();
   for (int i = 0; i < channels.GetCount(); i++)
@@ -2002,14 +1999,14 @@ void	WiredBeatBox::LoadPattern(SaveElement *patternData, int bank)
       for(int j = 0; j < notes.GetCount(); j++)
 	{
 	  note = notes[j];
-	  note->getAttribute(wxT("state")).ToULong((unsigned long *)&noteState);
-	  notePos = note->getAttributeDouble(wxT("position"));
+	  note->getAttribute("state").ToULong((unsigned long *)&noteState);
+	  notePos = note->getAttributeDouble("position");
 	  beatnote = new BeatNote(i, notePos, noteState, 0.0);
 
 	  for(int param = 0; param < NB_PARAMS; param++)
 	      beatnote->Params[param] = 
-		note->getAttributeFloat(wxString(wxT("param_")) << param);
-	  beatnote->Reversed = note->getAttributeInt(wxT("reversed"));
+		note->getAttributeFloat(wxString("param_") << param);
+	  beatnote->Reversed = note->getAttributeInt("reversed");
 	  
 	  AddBeatNote(beatnote, Channels[i], (unsigned int)bank, (unsigned int)p);
 	}
@@ -2039,7 +2036,7 @@ wxString	WiredBeatBox::IntArrayToString(int *vect)
 {
   wxString ret;
 
-  ret << vect[0] << wxT(" ") << vect[1] << wxT(" ") << vect[2];
+  ret << vect[0] << " " << vect[1] << " " << vect[2];
 
   return ret;
 }
@@ -2048,14 +2045,14 @@ void	WiredBeatBox::Save()
 {
   wxString	filename;
 
-  if (_customFileName != wxString(wxT("")))
+  if (_customFileName != wxString(""))
   {
 	filename = _customFileName;
   }
   else
 	filename = BEATBOX_SAVE_PATCH;
-  if (filename.Right(4) != wxString(wxT(".xml")))
-	filename += wxT(".xml");
+  if (filename.Right(4) != wxString(".xml"))
+	filename += ".xml";
   SaveXmlPatch(filename);
 }
 
@@ -2080,56 +2077,56 @@ void WiredBeatBox::SaveXmlPatch(wxString filename)
 
   //saving midi params
   //MidiVolume
-  saveElem = new SaveElement(wxT("MidiVolume"), IntArrayToString(MidiVolume));
+  saveElem = new SaveElement("MidiVolume", IntArrayToString(MidiVolume));
   saveDocData(saveElem, filename);
 
   //MidiSteps
-  saveElem = new SaveElement(wxT("MidiSteps"), IntArrayToString(MidiSteps));
+  saveElem = new SaveElement("MidiSteps", IntArrayToString(MidiSteps));
   saveDocData(saveElem, filename);
 
   //MasterLevel
-  saveElem = new SaveElement(wxT("MasterLevel"), MLevel);
+  saveElem = new SaveElement("MasterLevel", MLevel);
   saveDocData(saveElem, filename);
 
   //Channels  
   for(int i = 0; i < NB_CHAN; i++)
   {
 	saveElem = new SaveElement();
-	saveElem->setKey(wxT("channel"));
-	saveElem->addAttribute(wxT("id"), i);
+	saveElem->setKey("channel");
+	saveElem->addAttribute("id", i);
 
 	if(Channels[i]->Wave)
 	  saveElem->setValue(Channels[i]->Wave->Filename);
 
-	saveElem->addAttribute(wxT("MidiVolume"), 
+	saveElem->addAttribute("MidiVolume", 
 		IntArrayToString(Channels[i]->MidiVolume));
-	saveElem->addAttribute(wxT("MidiVel"), 
+	saveElem->addAttribute("MidiVel", 
 		IntArrayToString(Channels[i]->MidiVel));
-	saveElem->addAttribute(wxT("MidiPitch"), 
+	saveElem->addAttribute("MidiPitch", 
 		IntArrayToString(Channels[i]->MidiPitch));
-	saveElem->addAttribute(wxT("MidiPan"), 
+	saveElem->addAttribute("MidiPan", 
 		IntArrayToString(Channels[i]->MidiPan));
-	saveElem->addAttribute(wxT("MidiStart"), 
+	saveElem->addAttribute("MidiStart", 
 		IntArrayToString(Channels[i]->MidiStart));
-	saveElem->addAttribute(wxT("MidiEnd"), 
+	saveElem->addAttribute("MidiEnd", 
 		IntArrayToString(Channels[i]->MidiEnd));
 	//params
 	for(int j = 0; j < NB_PARAMS; j++)
 	{
 	  s.clear();
 	  s << Channels[i]->Params[j];
-	  saveElem->addAttribute(wxString(wxT("param_")) << j, s);
+	  saveElem->addAttribute(wxString("param_") << j, s);
 	}
 
 	//muted, solo, reverse
-	saveElem->addAttribute(wxT("mute"), Channels[i]->Muted);
-	saveElem->addAttribute(wxT("solo"), Channels[i]->IsSolo);
-	saveElem->addAttribute(wxT("reverse"), Channels[i]->Reversed);
+	saveElem->addAttribute("mute", Channels[i]->Muted);
+	saveElem->addAttribute("solo", Channels[i]->IsSolo);
+	saveElem->addAttribute("reverse", Channels[i]->Reversed);
 
 	//Voices
 	s.clear();
 	s << Channels[i]->Voices;
-	saveElem->addAttribute(wxT("voices"), s);
+	saveElem->addAttribute("voices", s);
 	saveDocData(saveElem, filename);
   }
 
@@ -2137,23 +2134,23 @@ void WiredBeatBox::SaveXmlPatch(wxString filename)
   for (int b = 0; b < 5; b++)
   {
 	bank = new SaveElement();
-	bank->setKey(wxT("bank"));
-	bank->addAttribute(wxT("id"), b);
+	bank->setKey("bank");
+	bank->addAttribute("id", b);
 	for (int p = 0; p < 8; p++)
 	{
 	  pattern = new SaveElement();
 	  bank->addChildren(pattern);
-	  pattern->setKey(wxT("pattern"));
-	  pattern->addAttribute(wxT("id"), p);
-	  pattern->addAttribute(wxT("SigIndex"), SigIndex[b][p]);
-	  pattern->addAttribute(wxT("Steps"), Steps[b][p]);
+	  pattern->setKey("pattern");
+	  pattern->addAttribute("id", p);
+	  pattern->addAttribute("SigIndex", SigIndex[b][p]);
+	  pattern->addAttribute("Steps", Steps[b][p]);
 
 	  //notes
 	  for(int c = 0; c < NB_CHAN; c++)
 	  {
 		channel = new SaveElement();
 		pattern->addChildren(channel);
-		channel->setKey(wxString(wxT("channel_")) << c);	      
+		channel->setKey(wxString("channel_") << c);	      
 		int n = 0;
 		for(list<BeatNote*>::iterator bn = Channels[c]->Rythms[b][p].begin();
 			bn != Channels[c]->Rythms[b][p].end();
@@ -2161,16 +2158,16 @@ void WiredBeatBox::SaveXmlPatch(wxString filename)
 		{		  
 		  note = new SaveElement();
 		  channel->addChildren(note);
-		  note->setKey(wxString(wxT("note_")) << n);
+		  note->setKey(wxString("note_") << n);
 		  s.clear();
 		  s << (*bn)->State;
-		  note->addAttribute(wxT("state"), s);
+		  note->addAttribute("state", s);
 		  s.clear();
 		  s << (*bn)->Position;
-		  note->addAttribute(wxT("position"), (*bn)->Position);
-		  note->addAttribute(wxT("reversed"), (*bn)->Reversed);
+		  note->addAttribute("position", (*bn)->Position);
+		  note->addAttribute("reversed", (*bn)->Reversed);
 		  for(int p = 0; p < NB_PARAMS; p++)
-			note->addAttribute(wxString(wxT("param_")) << p,
+			note->addAttribute(wxString("param_") << p,
 				(*bn)->Params[p]);
 
 		  n++;
@@ -2180,7 +2177,7 @@ void WiredBeatBox::SaveXmlPatch(wxString filename)
 	saveDocData(bank, filename);
   }
   // playing state
-  saveElem = new SaveElement(wxT("AutoPlay"), AutoPlay ? wxT("yes") : wxT("no"));
+  saveElem = new SaveElement("AutoPlay", AutoPlay ? "yes" : "no");
   saveDocData(saveElem, filename);
 #ifdef __DEBUG__
   cout << "[DRM31] SaveXmlPatch(): file to write : '" << filename.mb_str() << "'" << endl;
@@ -2193,7 +2190,7 @@ void	WiredBeatBox::Load(SaveElementArray data)
   int	i;
 
   for( i = 0 ; i < data.GetCount() ; i++ )
-	if (data[i]->getKey() == wxT("reference"))
+	if (data[i]->getKey() == "reference")
 	  _customFileName = data[i]->getValue();
   if(wxFileName::FileExists(_customFileName))
 	LoadXmlPatch(_customFileName);
@@ -2467,7 +2464,7 @@ void WiredBeatBox::OnStepsChange(wxCommandEvent& WXUNUSED(event))
     steps = 1;
   
   wxString s;
-  s.Printf(wxT("%d"), steps);
+  s.Printf("%d", steps);
   StepsLabel->SetLabel(s);
   
   /*
@@ -2817,7 +2814,8 @@ void	WiredBeatBox::OnRightDown(wxMouseEvent& event)
 
 extern "C"
 {
-  PlugInitInfo init()
+
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "WBBE");
     info.Name = PLUGIN_NAME;
@@ -2827,16 +2825,19 @@ extern "C"
     info.Version = 1;
     info.UniqueExternalId = 123;
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new WiredBeatBox(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
     delete p;
   }
 }
+
+

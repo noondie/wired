@@ -16,9 +16,9 @@ extern const struct s_combo_choice		ComboChoices[NB_COMBO_CHOICES + 1];
 EditMidi::EditMidi(wxWindow *parent, wxWindowID id, const wxPoint &pos, const wxSize &size, long style)
   :  wxPanel(parent, id, pos, size, style)
 {
-  cbControlChangeChoices[0] = wxT("Velocity");
+  cbControlChangeChoices[0] = "Velocity";
   for (unsigned int i = 1; i < 129; i++)
-    cbControlChangeChoices[i] = wxString(wxT("CC ")) << (i - 1);
+    cbControlChangeChoices[i] = wxString("CC ") << (i - 1);
 
   toolbar = NULL;
   // barre pour couper en deux la fenetre
@@ -26,23 +26,23 @@ EditMidi::EditMidi(wxWindow *parent, wxWindowID id, const wxPoint &pos, const wx
 
   detached = false;
   // fenetre du haut
-  top = new wxWindow(splitter, -1, wxPoint(0, 0), wxSize(size.GetWidth(), size.GetHeight() - SBS - BOTTOM_HEIGHT), wxTHICK_FRAME);
+  top = new wxWindow(splitter, -1, wxPoint(0, 0), wxSize(size.GetWidth(), size.GetHeight() - SBS - BOTTOM_HEIGHT), 0);
   // fenetre du bas
-  bottom = new wxWindow(splitter, -1, wxPoint(0, 0), wxSize(size.GetWidth(), BOTTOM_HEIGHT), wxTHICK_FRAME);
+  bottom = new wxWindow(splitter, -1, wxPoint(0, 0), wxSize(size.GetWidth(), BOTTOM_HEIGHT), 0);
 
   // coupe la fenetre en 2 dans le sens horizontal
   splitter->SplitHorizontally(top, bottom, size.GetHeight() - SBS);
   //splitter->SetMinimumPaneSize(MIDI_RULER_HEIGHT * 3);
 
-  // fenetre en bas à gauche (sous le clavier)
+  // fenetre en bas ï¿½ gauche (sous le clavier)
   swbg = new wxScrolledWindow(bottom, -1, wxPoint(0, 0), wxSize(CLAVIER_WIDTH, BOTTOM_HEIGHT), wxSIMPLE_BORDER);
   swbg->SetScrollRate(SBPASH, SBPASV);
 
-  cbControlChange = new wxComboBox(swbg, ID_CB_CONTROLCHANGE, wxT("Velocity"), wxDefaultPosition, wxDefaultSize, 129, cbControlChangeChoices, wxCB_READONLY);
+  cbControlChange = new wxComboBox(swbg, ID_CB_CONTROLCHANGE, "Velocity", wxDefaultPosition, wxDefaultSize, 129, cbControlChangeChoices, wxCB_READONLY);
 
-  // fenetre en bas à droite (midiattr)
+  // fenetre en bas ï¿½ droite (midiattr)
   swbd = new wxScrolledWindow(bottom, -1, wxPoint(CLAVIER_WIDTH, 0),
-			      wxSize(size.GetWidth() - SBS - CLAVIER_WIDTH, BOTTOM_HEIGHT), wxTHICK_FRAME);
+			      wxSize(size.GetWidth() - SBS - CLAVIER_WIDTH, BOTTOM_HEIGHT), wxBORDER_SIMPLE);
   swbd->SetScrollRate(SBPASH, SBPASV);
 
   // MidiAttr
@@ -61,11 +61,11 @@ EditMidi::EditMidi(wxWindow *parent, wxWindowID id, const wxPoint &pos, const wx
 										    - SBS - MIDI_RULER_HEIGHT - BOTTOM_HEIGHT), wxSB_VERTICAL);
   sbv->SetScrollbar(0, 1, 100, 1);
 
-  // fenetre en haut à gauche (clavier)
+  // fenetre en haut ï¿½ gauche (clavier)
   swg = new wxScrolledWindow(top, -1, wxPoint(0, MIDI_RULER_HEIGHT),
 			     wxSize(CLAVIER_WIDTH,
 				    size.GetHeight() - SBS - MIDI_RULER_HEIGHT),
-			     wxTHICK_FRAME);
+			     wxBORDER_SIMPLE);
   swg->SetScrollRate(SBPASH, SBPASV);
 
   // clavier
@@ -73,10 +73,10 @@ EditMidi::EditMidi(wxWindow *parent, wxWindowID id, const wxPoint &pos, const wx
 			wxSize(CLAVIER_WIDTH, CLAVIER_HEIGHT),
 			wxSIMPLE_BORDER, this);
 
-  // fenetre en haut à droite (midipart)
+  // fenetre en haut ï¿½ droite (midipart)
   swd = new wxScrolledWindow(top, -1, wxPoint(CLAVIER_WIDTH, MIDI_RULER_HEIGHT),
 			     wxSize(size.GetWidth() - CLAVIER_WIDTH - SBS,
-				    size.GetHeight() - SBS - MIDI_RULER_HEIGHT), wxTHICK_FRAME);
+				    size.GetHeight() - SBS - MIDI_RULER_HEIGHT), wxBORDER_SIMPLE);
   swd->SetScrollRate(SBPASH, SBPASV);
 
   // fenetre tt en haut (ruler midi)
@@ -282,18 +282,18 @@ void					EditMidi::OnDetach(wxFrame *f)
 
   toolbar = new wxToolBar(f, ID_TOOLBAR_EDITMIDI, wxPoint(-1, -1), wxSize(-1, -1), wxTB_FLAT | wxTB_DOCKABLE);
   toolbar->SetToolBitmapSize(wxSize(37,37));
-  toolbar->AddRadioTool(ID_TOOL_MOVE_MIDIPART, _("Move"), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/hand_up.png"))), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/hand_down.png"))), wxBITMAP_TYPE_PNG), _("Move"), _("Moves notes"), NULL);
-  toolbar->AddRadioTool(ID_TOOL_EDIT_MIDIPART, _("Edit"), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/draw_up.png"))), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/draw_down.png"))), wxBITMAP_TYPE_PNG), _("Edit"), _("Resizes notes"), NULL);
-  toolbar->AddRadioTool(ID_TOOL_DEL_MIDIPART, _("Del"), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/erase_up.png"))), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/erase_down.png"))), wxBITMAP_TYPE_PNG), _("Del"), _("Deletes notes"), NULL);
+  toolbar->AddRadioTool(ID_TOOL_MOVE_MIDIPART, "Move", wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/hand_up.png")), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/hand_down.png")), wxBITMAP_TYPE_PNG), "Move", "Moves notes", NULL);
+  toolbar->AddRadioTool(ID_TOOL_EDIT_MIDIPART, "Edit", wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/draw_up.png")), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/draw_down.png")), wxBITMAP_TYPE_PNG), "Edit", "Resizes notes", NULL);
+  toolbar->AddRadioTool(ID_TOOL_DEL_MIDIPART, "Del", wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/erase_up.png")), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/erase_down.png")), wxBITMAP_TYPE_PNG), "Del", "Deletes notes", NULL);
   toolbar->AddSeparator();
-  toolbar->AddCheckTool(ID_TOOL_MAGNET_H, _("MagnetH"), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/magn_up.png"))), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/magn_down.png"))), wxBITMAP_TYPE_PNG), _("Magnetize"), _("Magnetize"), NULL);
+  toolbar->AddCheckTool(ID_TOOL_MAGNET_H, "MagnetH", wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/magn_up.png")), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/magn_down.png")), wxBITMAP_TYPE_PNG), "Magnetize", "Magnetize", NULL);
   for (long c = 0; c < NB_COMBO_CHOICES; c++)
     combo_choices[c] = ComboChoices[c].s;
   MagnetQuant = new wxComboBox(toolbar, ID_TOOL_MAGNET_COMBO, DEFAULT_MAGNETISM_COMBO_VALUE,
 			       wxPoint(-1, -1), wxSize(72, -1), 9, combo_choices, wxCB_READONLY);
   toolbar->AddControl(MagnetQuant);
   toolbar->AddSeparator();
-  toolbar->AddCheckTool(ID_TOOL_MAGNET_V, _("MagnetV"), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/magnv_up.png"))), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + wxT("ihm/toolbar/magnv_down.png"))), wxBITMAP_TYPE_PNG), _("MagnetizeV"), _("MagnetizeV"), NULL);
+  toolbar->AddCheckTool(ID_TOOL_MAGNET_V, "MagnetV", wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/magnv_up.png")), wxBITMAP_TYPE_PNG), wxBitmap(wxString(wxString(WiredSettings->DataDir + "ihm/toolbar/magnv_down.png")), wxBITMAP_TYPE_PNG), "MagnetizeV", "MagnetizeV", NULL);
   mp->ToggleVerticalMagnetism(!toolbar->GetToolEnabled(ID_TOOL_MAGNET_V));
   toolbar->ToggleTool(ID_TOOL_MAGNET_V, true);
   toolbar->AddSeparator();

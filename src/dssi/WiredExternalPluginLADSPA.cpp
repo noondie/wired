@@ -478,58 +478,58 @@ wxString    			WiredLADSPAInstance::GetHelpString()
 		wxString						HelpMsg;
 		list<t_ladspa_port>::iterator	Iter;
 		
-		HelpMsg = _("This is a LADSPA or DSSI Plugin, named '");
+		HelpMsg = "This is a LADSPA or DSSI Plugin, named '";
 		HelpMsg += wxString(_Descriptor->Name, *wxConvCurrent);
-		HelpMsg += wxT("'");
+		HelpMsg += "'";
 		if (_Descriptor->Maker)
 		{
-			HelpMsg += _("<BR>Maker is : ");
+			HelpMsg += "<BR>Maker is : ";
 			HelpMsg += wxString(_Descriptor->Maker, *wxConvCurrent);
 		}
 		if (_Descriptor->Copyright)
 		{
-			HelpMsg += _("<BR>Copyright : ");
+			HelpMsg += "<BR>Copyright : ";
 			HelpMsg += wxString(_Descriptor->Copyright, *wxConvCurrent);
 		}
-		HelpMsg += _("<BR>This plugin is currently ");
+		HelpMsg += "<BR>This plugin is currently ";
 		if (_Bypass == true)
-			HelpMsg += _("disabled.<BR>");
+			HelpMsg += "disabled.<BR>";
 		else
-			HelpMsg += _("enabled.<BR>");
+			HelpMsg += "enabled.<BR>";
 		if (_InputAudioPluginsPorts.size() > 0)
 		{
-			HelpMsg += _("Audio Inputs are : ");
+			HelpMsg += "Audio Inputs are : ";
 			for (Iter = _InputAudioPluginsPorts.begin(); Iter != _InputAudioPluginsPorts.end(); Iter++)
 			{
 				HelpMsg += Iter->Name;
-				HelpMsg += _("<BR>");
+				HelpMsg += "<BR>";
 			}
 		}
 		if (_InputDataPluginsPorts.size() > 0)
 		{
-			HelpMsg += _("Data Inputs are : ");
+			HelpMsg += "Data Inputs are : ";
 			for (Iter = _InputDataPluginsPorts.begin(); Iter != _InputDataPluginsPorts.end(); Iter++)
 			{
 				HelpMsg += Iter->Name;
-				HelpMsg += _("<BR>");
+				HelpMsg += "<BR>";
 			}
 		}
 		if (_OutputAudioPluginsPorts.size() > 0)
 		{
-			HelpMsg += _("Audio Outputs are : ");
+			HelpMsg += "Audio Outputs are : ";
 			for (Iter = _OutputAudioPluginsPorts.begin(); Iter != _OutputAudioPluginsPorts.end(); Iter++)
 			{
 				HelpMsg += Iter->Name;
-				HelpMsg += wxT("<BR>");
+				HelpMsg += "<BR>";
 			}
 		}
 		if (_OutputDataPluginsPorts.size() > 0)
 		{			
-			HelpMsg += _("Data Outputs are : ");
+			HelpMsg += "Data Outputs are : ";
 			for (Iter = _OutputDataPluginsPorts.begin(); Iter != _OutputDataPluginsPorts.end(); Iter++)
 			{
 				HelpMsg += Iter->Name;
-				HelpMsg += wxT("<BR>");
+				HelpMsg += "<BR>";
 			}
 		}
 		return (HelpMsg);

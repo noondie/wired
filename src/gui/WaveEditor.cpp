@@ -22,7 +22,7 @@
 #include        <wx/choicdlg.h>
 #include        "SequencerGui.h"
 
-#define UNFINISHED(); wxMessageDialog msg(this, _("Unfinished capability"), wxT("Wired"), wxOK | wxCENTRE); msg.ShowModal(); return;
+#define UNFINISHED(); wxMessageDialog msg(this, "Unfinished capability", "Wired", wxOK | wxCENTRE); msg.ShowModal(); return;
 
 using namespace std;
 
@@ -43,17 +43,17 @@ WaveEditor::WaveEditor(wxWindow *parent, wxWindowID id, const wxPoint& pos, cons
   PopMenu = new wxMenu();
   SubMenuEffect = new wxMenu();
 
-  SubMenuEffect->Append(ID_SUBMENU_GAIN_WAVEEDITOR, _("Gain..."));
-  SubMenuEffect->Append(ID_SUBMENU_NORMA_WAVEEDITOR, _("Normalize.."));
+  SubMenuEffect->Append(ID_SUBMENU_GAIN_WAVEEDITOR, "Gain...");
+  SubMenuEffect->Append(ID_SUBMENU_NORMA_WAVEEDITOR, "Normalize..");
 
-  PopMenu->Append(ID_TOOL_CUT_WAVE, _("Cut"));
-  PopMenu->Append(ID_TOOL_COPY_WAVE, _("Copy"));
-  PopMenu->Append(ID_TOOL_PASTE_WAVE, _("Paste"));
-  PopMenu->Append(ID_TOOL_DEL_WAVE, _("Delete"));
+  PopMenu->Append(ID_TOOL_CUT_WAVE, "Cut");
+  PopMenu->Append(ID_TOOL_COPY_WAVE, "Copy");
+  PopMenu->Append(ID_TOOL_PASTE_WAVE, "Paste");
+  PopMenu->Append(ID_TOOL_DEL_WAVE, "Delete");
   PopMenu->AppendSeparator();
-  PopMenu->Append(ID_TOOL_SELECT_WAVE, _("Select All"));
+  PopMenu->Append(ID_TOOL_SELECT_WAVE, "Select All");
   PopMenu->AppendSeparator();
-  PopMenu->Append(ID_SEBMENU_EFFECTS_WAVEEDITOR, _("Effects"), SubMenuEffect);
+  PopMenu->Append(ID_SEBMENU_EFFECTS_WAVEEDITOR, "Effects", SubMenuEffect);
 
 
   Connect(ID_SUBMENU_GAIN_WAVEEDITOR, wxEVT_COMMAND_MENU_SELECTED,
@@ -260,19 +260,19 @@ void					WaveEditor::OnZoom(wxComboBox *combobox)
   wxSize 					s = GetSize();
 
   item = combobox->GetStringSelection();
-  if ( item == wxT("1/25"))
+  if ( item == "1/25")
     PAINT_WIDTH = zoomx / 25;
   //zoomy = 2;
-  if ( item == wxT("1/50"))
+  if ( item == "1/50")
     PAINT_WIDTH = zoomx / 50;
   //zoomy = 3;
-  if ( item == wxT("1/75"))
+  if ( item == "1/75")
     PAINT_WIDTH = zoomx / 75;
   //zoomy = 4;
-  if ( item == wxT("1/100"))
+  if ( item == "1/100")
     PAINT_WIDTH = zoomx / 100;
   //zoomy = 5;
-  if ( item == _("ZOOM"))
+  if ( item == "ZOOM")
     PAINT_WIDTH = zoomx;
   //zoomy = 1;
 
@@ -317,7 +317,7 @@ void					WaveEditor::OnCut(wxCommandEvent &event)
 
   if ( Wave->GetOpenMode() != WaveFile::rwrite )
   {
-     wxMessageDialog msg(this, _("File opened in read only mode"), wxT("Wired"),
+     wxMessageDialog msg(this, "File opened in read only mode", "Wired",
  		  wxOK | wxCENTRE);
     int res = msg.ShowModal();
     if (res == wxOK)
@@ -353,7 +353,7 @@ void					WaveEditor::OnPaste(wxCommandEvent &event)
 
  if ( Wave->GetOpenMode() != WaveFile::rwrite )
   {
-     wxMessageDialog msg(this, _("File opened in read only mode"), wxT("Wired"),
+     wxMessageDialog msg(this, "File opened in read only mode", "Wired",
  		  wxOK | wxCENTRE);
     int res = msg.ShowModal();
     if (res == wxOK)
@@ -388,7 +388,7 @@ void					WaveEditor::OnDelete(wxCommandEvent &event)
 
   if ( Wave->GetOpenMode() != WaveFile::rwrite )
   {
-     wxMessageDialog msg(this, _("File opened in read only mode"), wxT("Wired"),
+     wxMessageDialog msg(this, "File opened in read only mode", "Wired",
  		  wxOK | wxCENTRE);
     int res = msg.ShowModal();
     if (res == wxOK)
@@ -454,7 +454,7 @@ void					WaveEditor::OnGain(wxCommandEvent &event)
 
   if ( Wave->GetOpenMode() != WaveFile::rwrite )
   {
-     wxMessageDialog msg(this, _("File opened in read only mode"), wxT("Wired"),
+     wxMessageDialog msg(this, "File opened in read only mode", "Wired",
  		  wxOK | wxCENTRE);
     int res = msg.ShowModal();
     if (res == wxOK)
@@ -462,7 +462,7 @@ void					WaveEditor::OnGain(wxCommandEvent &event)
   }
   else
   {
-	wxTextEntryDialog *dlg = new wxTextEntryDialog(this, _("Enter gain "), _("Please enter text"), wxT("1"),
+	wxTextEntryDialog *dlg = new wxTextEntryDialog(this, "Enter gain ", "Please enter text", "1",
 			wxOK | wxCANCEL, wxPoint(-1, -1));
 	text = dlg->GetValue();
 	int res = dlg->ShowModal();
@@ -475,18 +475,18 @@ void					WaveEditor::OnGain(wxCommandEvent &event)
 	WaveFile *input;
 	WaveFile *output;
 	if (input)
-	  wxRemoveFile(wxT("/tmp/tmp2.wav"));
+	  wxRemoveFile("/tmp/tmp2.wav");
 	if (output)
-	  wxRemoveFile(wxT("/tmp/tmp3.wav"));
+	  wxRemoveFile("/tmp/tmp3.wav");
 	if (Wave->GetNumberOfChannels() == 1)
 	{
-	input = new WaveFile(wxT("/tmp/tmp2.wav"), false, WaveFile::rwrite, 1);
-	output= new WaveFile(wxT("/tmp/tmp3.wav"), false, WaveFile::rwrite, 1);
+	input = new WaveFile("/tmp/tmp2.wav", false, WaveFile::rwrite, 1);
+	output= new WaveFile("/tmp/tmp3.wav", false, WaveFile::rwrite, 1);
 	}
 	else
 	{
-	  input = new WaveFile(wxT("/tmp/tmp2.wav"), false, WaveFile::rwrite);
-	  output = new WaveFile(wxT("/tmp/tmp3.wav"), false, WaveFile::rwrite);
+	  input = new WaveFile("/tmp/tmp2.wav", false, WaveFile::rwrite);
+	  output = new WaveFile("/tmp/tmp3.wav", false, WaveFile::rwrite);
 	}
 	float * rw_buffer = new float [Wave->GetNumberOfChannels() * WAVE_TEMP_SIZE];
 
@@ -513,8 +513,8 @@ void					WaveEditor::OnGain(wxCommandEvent &event)
 	  Wave->WriteFloatF(rw_buffer, nb_read);
 	  nb_read = output->ReadFloatF(rw_buffer);
 	}
-    wxRemoveFile(wxT("/tmp/tmp2.wav"));
-    wxRemoveFile(wxT("/tmp/tmp3.wav"));
+    wxRemoveFile("/tmp/tmp2.wav");
+    wxRemoveFile("/tmp/tmp3.wav");
   }
   mSelectedRegion.width = 0;
   SetDrawing();
@@ -540,7 +540,7 @@ void					WaveEditor::OnNormalize(wxCommandEvent &event)
   width = savew = mSelectedRegion.width*inc;
   if ( Wave->GetOpenMode() != WaveFile::rwrite )
   {
-     wxMessageDialog msg(this, _("File opened in read only mode"), wxT("Wired"),
+     wxMessageDialog msg(this, "File opened in read only mode", "Wired",
  		  wxOK | wxCENTRE);
     int res = msg.ShowModal();
     if (res == wxOK)
@@ -548,7 +548,7 @@ void					WaveEditor::OnNormalize(wxCommandEvent &event)
   }
   else
   {
-	wxTextEntryDialog *dlg = new wxTextEntryDialog(this, _("Enter normalize level "), _("Please enter text"), wxT("1"),
+	wxTextEntryDialog *dlg = new wxTextEntryDialog(this, "Enter normalize level ", "Please enter text", "1",
 			wxOK | wxCANCEL, wxPoint(-1, -1));
 	text = dlg->GetValue();
 	int res = dlg->ShowModal();
@@ -562,18 +562,18 @@ void					WaveEditor::OnNormalize(wxCommandEvent &event)
 	WaveFile *output;
 
 	if (input)
-	  wxRemoveFile(wxT("/tmp/tmp2.wav"));
+	  wxRemoveFile("/tmp/tmp2.wav");
 	if (output)
-	  wxRemoveFile(wxT("/tmp/tmp3.wav"));
+	  wxRemoveFile("/tmp/tmp3.wav");
 	if (Wave->GetNumberOfChannels() == 1)
 	{
-	  input = new WaveFile(wxT("/tmp/tmp2.wav"), false, WaveFile::rwrite, 1);
-	  output = new WaveFile(wxT("/tmp/tmp3.wav"), false, WaveFile::rwrite, 1);
+	  input = new WaveFile("/tmp/tmp2.wav", false, WaveFile::rwrite, 1);
+	  output = new WaveFile("/tmp/tmp3.wav", false, WaveFile::rwrite, 1);
 	}
 	else
 	{
-	  input = new WaveFile(wxT("/tmp/tmp2.wav"), false, WaveFile::rwrite);
-	  output = new WaveFile(wxT("/tmp/tmp3.wav"), false, WaveFile::rwrite);
+	  input = new WaveFile("/tmp/tmp2.wav", false, WaveFile::rwrite);
+	  output = new WaveFile("/tmp/tmp3.wav", false, WaveFile::rwrite);
 	}
 
 	float * rw_buffer = new float [Wave->GetNumberOfChannels() * WAVE_TEMP_SIZE];
@@ -603,8 +603,8 @@ void					WaveEditor::OnNormalize(wxCommandEvent &event)
 	  Wave->WriteFloatF(rw_buffer, nb_read);
 	  nb_read = output->ReadFloatF(rw_buffer);
 	}
-	wxRemoveFile(wxT("/tmp/tmp2.wav"));
-	wxRemoveFile(wxT("/tmp/tmp3.wav"));
+	wxRemoveFile("/tmp/tmp2.wav");
+	wxRemoveFile("/tmp/tmp3.wav");
   }
   SetDrawing();
   SeqPanel->UpdateAudioPatterns(Wave);

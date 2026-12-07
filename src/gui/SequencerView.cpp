@@ -18,7 +18,7 @@ extern SequencerGui			*SeqPanel;
 SequencerView::SequencerView(SequencerGui *parent, const wxPoint &pos,
 			     const wxSize &size)
   : wxWindow(parent, -1, pos, size, wxSUNKEN_BORDER),
-    WiredDocument(wxT("SequencerView"), parent)
+    WiredDocument("SequencerView", parent)
 {
   XScroll = 0;
   YScroll = 0;
@@ -304,7 +304,7 @@ void					SequencerView::OnHelp(wxMouseEvent &event)
       return;
   if (HelpWin->IsShown())
     {
-      wxString s(_("This is the Wired sequencer. You can add here Audio or MIDI tracks, which can be output to plugins. Use the toolbar above to choose one of the sequencer editing tools."));
+      wxString s("This is the Wired sequencer. You can add here Audio or MIDI tracks, which can be output to plugins. Use the toolbar above to choose one of the sequencer editing tools.");
       HelpWin->SetText(s);
     }
 }
@@ -440,10 +440,10 @@ void					SequencerView::DrawTrackLines(wxDC &dc)
 
 void				SequencerView::Save()
 {
-  saveDocData(new SaveElement(wxT("TotalWidth"), (int)TotalWidth));
-  saveDocData(new SaveElement(wxT("TotalHeight"), (int)TotalHeight));
-  saveDocData(new SaveElement(wxT("XScroll"), (int)XScroll));
-  saveDocData(new SaveElement(wxT("YScroll"), (int)YScroll));
+  saveDocData(new SaveElement("TotalWidth", (int)TotalWidth));
+  saveDocData(new SaveElement("TotalHeight", (int)TotalHeight));
+  saveDocData(new SaveElement("XScroll", (int)XScroll));
+  saveDocData(new SaveElement("YScroll", (int)YScroll));
 }
 
 void				SequencerView::Load(SaveElementArray data)
@@ -452,13 +452,13 @@ void				SequencerView::Load(SaveElementArray data)
 
   for (i = 0; i < data.GetCount(); i++)
     {
-      if (data[i]->getKey() == wxT("TotalWidth"))
+      if (data[i]->getKey() == "TotalWidth")
 	TotalWidth = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("TotalHeight"))
+      else if (data[i]->getKey() == "TotalHeight")
 	TotalHeight = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("XScroll"))
+      else if (data[i]->getKey() == "XScroll")
 	XScroll = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("YScroll"))
+      else if (data[i]->getKey() == "YScroll")
 	YScroll = data[i]->getValueInt();
     }
 }

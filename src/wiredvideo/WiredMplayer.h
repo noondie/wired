@@ -15,7 +15,7 @@
 #include	<stdio.h>
 #include    <wx/wx.h>
 
-#define		MPLAYER_LAUNCH_STRING	wxT("mplayer -slave -quiet ")
+#define		MPLAYER_LAUNCH_STRING	"mplayer -slave -quiet "
 #define		TRASH_OUT							"/dev/null"
 #define		SHELL									"sh"
 #define		SHELL_PARAM						"-c"

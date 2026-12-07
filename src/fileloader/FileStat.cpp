@@ -71,7 +71,7 @@ void            FileStat::LoadMajorTypes()
 
 wxString        FileStat::GetBitNess()
 {
-    wxString    Result(_("Sub format unknown"));
+    wxString    Result("Sub format unknown");
     if (_FileInfo.frames > 0)
     {
         int     Format =  _FileInfo.format & SF_FORMAT_SUBMASK;
@@ -85,7 +85,7 @@ wxString        FileStat::GetBitNess()
 
 wxString        FileStat::GetFormat()
 {
-    wxString    Result(_("Format unknown"));
+    wxString    Result("Format unknown");
     if (_FileInfo.frames > 0)
     {
       int     Format =  _FileInfo.format & SF_FORMAT_TYPEMASK;

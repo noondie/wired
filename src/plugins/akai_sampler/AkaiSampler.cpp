@@ -38,7 +38,7 @@ END_EVENT_TABLE()
 
   AkaiSampler::AkaiSampler(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
     : Plugin(startinfo, initinfo), PolyphonyCount(8), Volume(100.f), AkaiProgram(0x0),
-      WiredDocument(wxT("AkaySampler"), startinfo.parent)
+      WiredDocument("AkaySampler", startinfo.parent)
 {
 
   if (startinfo.saveCenter)
@@ -54,15 +54,15 @@ END_EVENT_TABLE()
   if (sp_bg)
   {
     BgBmp = new wxBitmap(*sp_bg);
-    delete sp_bg;
+    if (sp_bg) delete sp_bg;
   }
 
   bmp = new wxBitmap(wxString(GetDataDir() + wxString(IMG_SP_BMP)), wxBITMAP_TYPE_BMP);  
 
   PlugPanel = new ASPlugPanel(this, wxPoint(149, 8), wxSize(642, 120),//GetSize().GetWidth() - 150, GetSize().GetHeight() - ASCLAVIER_HEIGHT - 5), 
-            wxTHICK_FRAME , this);
+            wxBORDER_SIMPLE , this);
 
-  Samples = new ASSampleList(this, _("Samples"));
+  Samples = new ASSampleList(this, "Samples");
 
   clavier = new ASClavier(this, -1, wxPoint(23, 142), //GetSize().GetWidth() - ASCLAVIER_WIDTH, GetSize().GetHeight() - ASCLAVIER_HEIGHT),
           wxSize(ASCLAVIER_WIDTH, ASCLAVIER_HEIGHT),
@@ -79,12 +79,12 @@ END_EVENT_TABLE()
   fader_bg = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_FADER_BG)),wxBITMAP_TYPE_PNG);
   fader_fg = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_FADER_FG)),wxBITMAP_TYPE_PNG);
 
-  wxImage *sample_up = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_SAMPLE_UP)), wxBITMAP_TYPE_PNG);
-  wxImage *sample_down = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_SAMPLE_DOWN)), wxBITMAP_TYPE_PNG);
-  wxImage *kg_up = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_KGROUP_UP)), wxBITMAP_TYPE_PNG);
-  wxImage *kg_down = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_KGROUP_DOWN)), wxBITMAP_TYPE_PNG);
-  wxImage *effect_up = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_EFFECT_UP)), wxBITMAP_TYPE_PNG);
-  wxImage *effect_down = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_EFFECT_DOWN)), wxBITMAP_TYPE_PNG);
+  wxImage* sample_up = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_SAMPLE_UP)), wxBITMAP_TYPE_PNG);
+  wxImage* sample_down = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_SAMPLE_DOWN)), wxBITMAP_TYPE_PNG);
+  wxImage* kg_up = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_KGROUP_UP)), wxBITMAP_TYPE_PNG);
+  wxImage* kg_down = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_KGROUP_DOWN)), wxBITMAP_TYPE_PNG);
+  wxImage* effect_up = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_EFFECT_UP)), wxBITMAP_TYPE_PNG);
+  wxImage* effect_down = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_EFFECT_DOWN)), wxBITMAP_TYPE_PNG);
 
   OpenBtn = new DownButton(this, Sampler_Open,
       wxPoint(63, 10), wxSize(27, 30), open_up, open_down, true);
@@ -101,7 +101,7 @@ END_EVENT_TABLE()
 
   wxString s;
 
-  s.Printf(wxT("%d"), PolyphonyCount);
+  s.Printf("%d", PolyphonyCount);
   PolyCountLabel = new wxStaticText(this, -1, s, wxPoint(76, 100), wxSize(-1, 12));
   PolyCountLabel->SetFont(wxFont(10, wxDEFAULT, wxNORMAL, wxNORMAL));
   PolyCountLabel->SetLabel(s);
@@ -118,15 +118,15 @@ END_EVENT_TABLE()
   delete imgs[0];
   delete imgs[1];
   delete imgs[2];
-  delete imgs;
+  if (imgs) delete imgs;
 
-  wxImage *img_led_off = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_LED_OFF)), wxBITMAP_TYPE_PNG);
-  if (img_led_off)
-    LedOff = new wxBitmap(*img_led_off);
+  wxImage img_led_off(wxString(GetDataDir() + wxString(IMG_SP_LED_OFF)), wxBITMAP_TYPE_PNG);
+  if (img_led_off.IsOk())
+    LedOff = new wxBitmap(img_led_off);
 
-  wxImage *img_led_on = new wxImage(wxString(GetDataDir() + wxString(IMG_SP_LED_ON)), wxBITMAP_TYPE_PNG);
-  if (img_led_on)
-    LedOn = new wxBitmap(*img_led_on);
+  wxImage img_led_on(wxString(GetDataDir() + wxString(IMG_SP_LED_ON)), wxBITMAP_TYPE_PNG);
+  if (img_led_on.IsOk())
+    LedOn = new wxBitmap(img_led_on);
 
   MidiInBmp = new wxStaticBitmap(this, -1, *LedOff, wxPoint(2, 180));
 
@@ -150,26 +150,26 @@ END_EVENT_TABLE()
   gl_WSId++; //WiredSampler counter
   _customFileName = customFN_orig.BeforeLast('.');
   ext = customFN_orig.AfterLast('.');
-  _customFileName << gl_WSId << wxT(".") << ext;
+  _customFileName << gl_WSId << "." << ext;
   while (wxFileName::FileExists(_customFileName))
   {
 	gl_WSId++;
 	_customFileName = customFN_orig.BeforeLast('.');
-	_customFileName << gl_WSId << wxT(".") << ext;
+	_customFileName << gl_WSId << "." << ext;
   } 
 }
 
 AkaiSampler::~AkaiSampler()
 {
-  delete BgBmp;
-  delete bmp;
+  if (BgBmp) delete BgBmp;
+  if (bmp) delete bmp;
   Keygroups.clear();
-  delete open_up;
-  delete open_down;
-  delete save_up;
-  delete save_down;
-  delete fader_bg;
-  delete fader_fg;
+  if (open_up) delete open_up;
+  if (open_down) delete open_down;
+  if (save_up) delete save_up;
+  if (save_down) delete save_down;
+  if (fader_bg) delete fader_bg;
+  if (fader_fg) delete fader_fg;
 
 }
 
@@ -214,14 +214,14 @@ void AkaiSampler::LoadProgram()
     {
       wxString name = wxString(group->zone_sample[0]->name, *wxConvCurrent);
       if (group->zone_sample[1])
-        name << wxT("/") << wxString(group->zone_sample[1]->name, *wxConvCurrent);
+        name << "/" << wxString(group->zone_sample[1]->name, *wxConvCurrent);
       ASamplerSample *ass = new ASamplerSample(this, group->zone_sample[0], group->zone_sample[1], AkaiPrefix);
       Samples->List->AddEntry(name, (void *)ass);
       ASamplerKeygroup *askg = new ASamplerKeygroup(this, group->lowkey, group->highkey);
       Keygroups.push_back(askg);
       ass->SetKeygroup(askg);
       askg->SetSample(ass);
-      ASPlugin *p = new ASLoop(this, ASLoop::GetFXName() + _(" #0 for ") + wxString(group->zone_sample[0]->name, *wxConvCurrent));
+      ASPlugin *p = new ASLoop(this, ASLoop::GetFXName() + " #0 for " + wxString(group->zone_sample[0]->name, *wxConvCurrent));
       p->SetSample(ass);
       ass->AddEffect(p);
       PlugPanel->AddPlug(p);
@@ -472,9 +472,9 @@ void AkaiSampler::Update()
 void AkaiSampler::OnOpenFile(wxCommandEvent &event)
 {
   vector<wxString> exts;
-  exts.push_back(_("xml\tWiredSampler xml patch file (*.xml)"));
+  exts.push_back("xml\tWiredSampler xml patch file (*.xml)");
   
-  wxString selfile = OpenFileLoader(_("Load Patch"), &exts);
+  wxString selfile = OpenFileLoader("Load Patch", &exts);
   if (!selfile.empty())
     {
       LoadPatch(selfile);
@@ -498,9 +498,9 @@ void	AkaiSampler::LoadPatch(wxString filename)
 
   for(dataIt = 0; dataIt < data.GetCount(); dataIt++)
   {
-	if(data[dataIt]->getKey() == wxT("samples"))
+	if(data[dataIt]->getKey() == "samples")
 	  LoadSamples(data[dataIt]);
-	else if(data[dataIt]->getKey() == wxT("keygroups"))
+	else if(data[dataIt]->getKey() == "keygroups")
 	  LoadKeygroups(data[dataIt]);
   }
 }
@@ -528,16 +528,16 @@ void	AkaiSampler::LoadSamples(SaveElement *data)
   for(dataIt = 0; dataIt < samplesData.GetCount(); dataIt++)
   {
 	filename = samplesData[dataIt]->getValue();
-	name = samplesData[dataIt]->getAttribute(wxT("name"));
-	loop_count = samplesData[dataIt]->getAttributeInt(wxT("loop_count"));
+	name = samplesData[dataIt]->getAttribute("name");
+	loop_count = samplesData[dataIt]->getAttributeInt("loop_count");
 	s.clear();
-	s = samplesData[dataIt]->getAttribute(wxT("loop_start"));
+	s = samplesData[dataIt]->getAttribute("loop_start");
 	s.ToLong(&loop_start);
 	s.clear();
-	s = samplesData[dataIt]->getAttribute(wxT("loop_end"));
+	s = samplesData[dataIt]->getAttribute("loop_end");
 	s.ToLong(&loop_end);
 	s.clear();
-	s = samplesData[dataIt]->getAttribute(wxT("id"));
+	s = samplesData[dataIt]->getAttribute("id");
 	s.ToULong(&id);
 	std::cerr << "data loaded : id " << id << " name " << name.mb_str() << std::endl;
 	std::cerr << "loop_start " << loop_start << " loop_end " << loop_end << std::endl;
@@ -578,13 +578,13 @@ void	AkaiSampler::LoadKeygroups(SaveElement *data)
   
   for(dataIt = 0; dataIt < keygroupsData.GetCount(); dataIt++)
     {
-      lo = keygroupsData[dataIt]->getAttributeInt(wxT("lokey"));
-      hi = keygroupsData[dataIt]->getAttributeInt(wxT("hikey"));
+      lo = keygroupsData[dataIt]->getAttributeInt("lokey");
+      hi = keygroupsData[dataIt]->getAttributeInt("hikey");
       s.clear();
-      s = keygroupsData[dataIt]->getAttribute(wxT("id"));
+      s = keygroupsData[dataIt]->getAttribute("id");
       s.ToULong(&id);
       s.clear();
-      s = keygroupsData[dataIt]->getAttribute(wxT("sample_id"));
+      s = keygroupsData[dataIt]->getAttribute("sample_id");
       s.ToULong(&sampleId);
 
       std::cerr << "data loaded : lo = " << lo << " hi = " << hi << std::endl;
@@ -614,7 +614,7 @@ void	AkaiSampler::Load(SaveElementArray data)
   int	i;
 
   for( i = 0 ; i < data.GetCount() ; i++ )
-	if (data[i]->getKey() == wxT("reference"))
+	if (data[i]->getKey() == "reference")
 	  _customFileName = data[i]->getValue();
   if(wxFileName::FileExists(_customFileName))
 	LoadPatch(_customFileName);
@@ -628,10 +628,10 @@ void AkaiSampler::OnSaveFile(wxCommandEvent &event)
   wxFileName		filename;
   wxString			str_filename;
   
-  exts.push_back(_("xml\tWiredSampler xml patch file (*.xml)"));
-  wxString selfile = SaveFileLoader(_("Save Patch"), &exts);
-  if (selfile.Right(4) != wxString(wxT(".xml")) || selfile.Right(4) != wxString(wxT(".XML")))
-	selfile += wxT(".xml");
+  exts.push_back("xml\tWiredSampler xml patch file (*.xml)");
+  wxString selfile = SaveFileLoader("Save Patch", &exts);
+  if (selfile.Right(4) != wxString(".xml") || selfile.Right(4) != wxString(".XML"))
+	selfile += ".xml";
   filename.Assign(selfile);
   if (filename.IsOk())
   {
@@ -640,7 +640,7 @@ void AkaiSampler::OnSaveFile(wxCommandEvent &event)
 	_customFileName = selfile;
 	cout << "[WIREDSAMPLER] Calling savecenter to write the file" << endl;
 	saveCenter->SaveOneDocument(this, _customFileName);
-	//SavePatch(wxString(GetName()) << wxT("/patch"), selfile);      
+	//SavePatch(wxString(GetName()) << "/patch", selfile);      
   }
   else
     cout << "[WiredSampler] could not open save file" << endl;
@@ -674,7 +674,7 @@ void	AkaiSampler::SaveSamples(wxString filename)
   
   wxString	s;
 
-  samplesData->setKey(wxT("samples"));
+  samplesData->setKey("samples");
 
   SamplesListEntries = Samples->List->GetEntries();
   
@@ -686,27 +686,27 @@ void	AkaiSampler::SaveSamples(wxString filename)
 
     sample = (ASamplerSample *)(*SamplesListIt)->GetEntry();
 
-    sampleData->setKey(wxT("sample"));
+    sampleData->setKey("sample");
     sampleData->setValue(sample->GetSample()->Filename);
 
     s.clear();
     s << sample->GetID();
-    sampleData->addAttribute(wxT("id"), s);
+    sampleData->addAttribute("id", s);
 
-    sampleData->addAttribute(wxT("name"), 
+    sampleData->addAttribute("name", 
 			     (*SamplesListIt)->GetName());
 
     s.clear();
     s << sample->GetLoopStart();
-    sampleData->addAttribute(wxT("loop_start"), s);
+    sampleData->addAttribute("loop_start", s);
 
     s.clear();
     s << sample->GetLoopCount();
-    sampleData->addAttribute(wxT("loop_count"), s);
+    sampleData->addAttribute("loop_count", s);
 
     s.clear();
     s << sample->GetLoopEnd();
-    sampleData->addAttribute(wxT("loop_end"), s);
+    sampleData->addAttribute("loop_end", s);
 
     effects = sample->GetEffects();
     for (effectsIt = effects.begin(); 
@@ -714,10 +714,10 @@ void	AkaiSampler::SaveSamples(wxString filename)
 	 effectsIt++)
     {
       effectData = new SaveElement();
-      effectData->setKey(wxT("effect"));
-      effectData->addAttribute(wxT("type"),
+      effectData->setKey("effect");
+      effectData->addAttribute("type",
 			       (*effectsIt)->GetType());
-      effectData->addAttribute(wxT("name"),
+      effectData->addAttribute("name",
 			       (*effectsIt)->Name);
 
       //first we have to implement SavePatch() in every plugin
@@ -739,7 +739,7 @@ void	AkaiSampler::SaveKeygroups(wxString filename)
   wxString		s;
 
   keygroupsData = new SaveElement();
-  keygroupsData->setKey(wxT("keygroups"));
+  keygroupsData->setKey("keygroups");
 
 
   for (keygroupsIt = Keygroups.begin(); 
@@ -748,14 +748,14 @@ void	AkaiSampler::SaveKeygroups(wxString filename)
   {
     keygroupData = new SaveElement();
 
-    keygroupData->setKey(wxT("keygroup"));
+    keygroupData->setKey("keygroup");
 
     s.clear();
     s << (*keygroupsIt)->GetID();
-    keygroupData->addAttribute(wxT("id"), s);
-    keygroupData->addAttribute(wxT("lokey"), 
+    keygroupData->addAttribute("id", s);
+    keygroupData->addAttribute("lokey", 
 			       (*keygroupsIt)->GetLowKey());
-    keygroupData->addAttribute(wxT("hikey"), 
+    keygroupData->addAttribute("hikey", 
 			       (*keygroupsIt)->GetHighKey());
     
     sample = (*keygroupsIt)->GetSample();
@@ -763,7 +763,7 @@ void	AkaiSampler::SaveKeygroups(wxString filename)
       {
 	s.clear();
 	s << sample->GetID();
-	keygroupData->addAttribute(wxT("sample_id"), s);
+	keygroupData->addAttribute("sample_id", s);
       }
     keygroupsData->addChildren(keygroupData);
   }
@@ -790,7 +790,7 @@ void AkaiSampler::OnPolyphony(wxCommandEvent &event)
 
     PolyphonyCount = PolyKnob->GetValue();;
     Workshop.SetPolyphony(PolyphonyCount);
-    s.Printf(wxT("%d"), PolyphonyCount);
+    s.Printf("%d", PolyphonyCount);
     PolyCountLabel->SetLabel(s);
 
     Mutex.Unlock();
@@ -819,7 +819,7 @@ void AkaiSampler::OnKgroupButton(wxCommandEvent &event)
     ASamplerKeygroup *askg = ass->GetKeygroup();
     if (!aske)
     {
-      aske = new ASKeygroupEditor(this, wxString(_("Keygroup editor for ")) + e->GetName());
+      aske = new ASKeygroupEditor(this, wxString("Keygroup editor for ") + e->GetName());
       aske->SetSample(ass);
       ass->SetKgEditor(aske);
       PlugPanel->AddPlug(aske);
@@ -854,9 +854,9 @@ void AkaiSampler::OnAddEffect(wxCommandEvent &event)
           if ((*i)->GetType() == EFFECTSNAMES[0])
             count++;
         s << EFFECTSNAMES[0];
-        s << wxT(" #");
+        s << " #";
         s << count;
-        s << _(" for ") ;
+        s << " for " ;
         s << e->GetName();
         p = new ASEnvel(this, s);
         break;
@@ -866,9 +866,9 @@ void AkaiSampler::OnAddEffect(wxCommandEvent &event)
           if ((*i)->GetType() == EFFECTSNAMES[1])
             count++;
         s << EFFECTSNAMES[1];
-        s << wxT(" #");
+        s << " #";
         s << count;
-        s << _(" for ") ;
+        s << " for " ;
         s << e->GetName();
         p = new ASLoop(this, s);
         break;
@@ -929,7 +929,7 @@ void AkaiSampler::OnEffectButton(wxCommandEvent &event)
           (wxCommandEventFunction)&AkaiSampler::OnAddEffect);
     }
     int num = NB_EFFECTS + 1;
-    menu->Append(num++, _("New effect"), newplug);
+    menu->Append(num++, "New effect", newplug);
     for (vector<ASPlugin *>::iterator i = p.begin(); i != p.end(); i++)
     {
       menu->Append(num, (*i)->Name);
@@ -946,7 +946,8 @@ void AkaiSampler::OnEffectButton(wxCommandEvent &event)
 
 extern "C"
 {
-  PlugInitInfo init()
+
+  static PlugInitInfo init()
   {
     WIRED_MAKE_STR(info.UniqueId, "PLWS");
     info.Name = PLUGIN_NAME;
@@ -956,16 +957,25 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new AkaiSampler(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
-    delete p;
+    if (p) delete p;
   }
 }
+
+
+
+
+
+
+
+

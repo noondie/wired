@@ -20,8 +20,8 @@ using std::vector;
 // the name of the default midi filename (without extension)
 // NOTE: a number will be added to avoid colision
 // no . allowed !
-#define  DEFAULT_MIDI_NAME	wxT("track")
-#define  DEFAULT_MIDI_PATH	wxT("audio")
+#define  DEFAULT_MIDI_NAME	"track"
+#define  DEFAULT_MIDI_PATH	"audio"
 
 // default ppqn (when =1)
 #define  DEFAULT_MIDI_PPQN 1234

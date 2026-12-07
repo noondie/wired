@@ -21,14 +21,14 @@ ChannelGui::ChannelGui(Channel* channel, wxImage* img_bg, wxImage* img_fg,
 		       wxWindow* parent, wxWindowID id,
 		       const wxPoint& pos, const wxSize& size,
 		       const wxString& label, WiredDocument* docParent)
-  : wxPanel(parent, id, pos, size), WiredDocument(wxT("ChannelGui"), docParent)
+  : wxPanel(parent, id, pos, size), WiredDocument("ChannelGui", docParent)
 {
   ConnectedSeqTrack = 0x0;
   Label = NULL;
   SetBackgroundColour(*wxBLACK);//CL_RULER_BACKGROUND);
 
-  wxImage	bg(wxString(WiredSettings->DataDir + wxString(BG)), wxBITMAP_TYPE_PNG);
-  MixerBmp = new wxBitmap(bg);
+  wxImage* bg = new wxImage(wxString(WiredSettings->DataDir + wxString(BG)), wxBITMAP_TYPE_PNG);
+  MixerBmp = new wxBitmap(*bg);
 
   Chan = channel;
   ImgFaderBg = img_bg;
@@ -77,11 +77,11 @@ ChannelGui::ChannelGui(Channel* channel, wxImage* img_bg, wxImage* img_fg,
 
 ChannelGui::~ChannelGui()
 {
-  delete MixerBmp;
-  delete hp_up;
-  delete hp_dn;
-  delete lock_up;
-  delete lock_dn;
+  if (MixerBmp) delete MixerBmp;
+  if (hp_up) delete hp_up;
+  if (hp_dn) delete hp_dn;
+  if (lock_up) delete lock_up;
+  if (lock_dn) delete lock_dn;
 }
 
 void				ChannelGui::OnPaint(wxPaintEvent& WXUNUSED(event))
@@ -294,38 +294,38 @@ void				ChannelGui::Load(SaveElementArray data)
       std::cerr << "ChannelGui->value = " << data[dataCompt]->getValue().mb_str() << std::endl;
 #endif
 
-      if (data[dataCompt]->getKey() == wxT("stereo"))
+      if (data[dataCompt]->getKey() == "stereo")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    SetStereo(false);
 	  else
 	    SetStereo(true);
 	}
-      else if (data[dataCompt]->getKey() == wxT("volumeLeft"))
+      else if (data[dataCompt]->getKey() == "volumeLeft")
 	{
 	  FaderLeft->SetValue((int)(data[dataCompt]->getValueFloat() * 100));
 	  //	  VolumeLeft->SetLabel(data[dataCompt]->getValueFloat());
 	}
-      else if (data[dataCompt]->getKey() == wxT("volumeRight"))
+      else if (data[dataCompt]->getKey() == "volumeRight")
 	{
 	  FaderRight->SetValue((int)(data[dataCompt]->getValueFloat() * 100));
 	  //	  VolumeRight->SetLabel(data[dataCompt]->getValueFloat());
 	}
-      else if (data[dataCompt]->getKey() == wxT("muteLeftButton"))
+      else if (data[dataCompt]->getKey() == "muteLeftButton")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    SetMuteLeftButton(false);
 	  else
 	    SetMuteLeftButton(true);
 	}
-      else if (data[dataCompt]->getKey() == wxT("muteRightButton"))
+      else if (data[dataCompt]->getKey() == "muteRightButton")
 	{
 	  if (!data[dataCompt]->getValueInt())
 	    SetMuteRightButton(false);
 	  else
 	    SetMuteRightButton(true);
 	}
-      else if (data[dataCompt]->getKey() == wxT("lockButton"))
+      else if (data[dataCompt]->getKey() == "lockButton")
 	{
 	  if (!data[dataCompt]->getValueInt()) {
 	    Lock = false;
@@ -336,7 +336,7 @@ void				ChannelGui::Load(SaveElementArray data)
 	    SetLockButton(true);
 	  }
 	}
-      else if (data[dataCompt]->getKey() == wxT("label"))
+      else if (data[dataCompt]->getKey() == "label")
 	{
 	  this->SetLabel(data[dataCompt]->getValue());
 	}
@@ -349,45 +349,45 @@ void 	ChannelGui::Save()
   SaveElement	*savedElem;
 
   if (Stereo)
-    savedElem = new SaveElement(wxT("stereo"), wxT("1"));
+    savedElem = new SaveElement("stereo", "1");
   else
-    savedElem = new SaveElement(wxT("stereo"), wxT("0"));
+    savedElem = new SaveElement("stereo", "0");
   saveDocData(savedElem);
 
   //VolumeLeft
-  savedElem = new SaveElement(wxT("volumeLeft"), FaderLeft->GetValue() / 100);
+  savedElem = new SaveElement("volumeLeft", FaderLeft->GetValue() / 100);
   //FaderLeft->SetValue((int)(data[dataCompt]->getValueFloat() * 100));
-  //  savedElem = new SaveElement(wxT("volumeLeft"), VolumeLeft->GetLabel());
+  //  savedElem = new SaveElement("volumeLeft", VolumeLeft->GetLabel());
   saveDocData(savedElem);
 
   //VolumeRight
-  savedElem = new SaveElement(wxT("volumeRight"), FaderRight->GetValue() / 100);
-  // savedElem = new SaveElement(wxT("volumeRight"), VolumeRight->GetLabel());
+  savedElem = new SaveElement("volumeRight", FaderRight->GetValue() / 100);
+  // savedElem = new SaveElement("volumeRight", VolumeRight->GetLabel());
   saveDocData(savedElem);
 
   //MuteLeft
   if (MuteLeftButton->GetOn())
-    savedElem = new SaveElement(wxT("muteLeftButton"), wxT("1"));
+    savedElem = new SaveElement("muteLeftButton", "1");
   else
-    savedElem = new SaveElement(wxT("muteLeftButton"), wxT("0"));
+    savedElem = new SaveElement("muteLeftButton", "0");
   saveDocData(savedElem);
 
   //MuteRight
   if (MuteRightButton->GetOn())
-    savedElem = new SaveElement(wxT("muteRightButton"), wxT("1"));
+    savedElem = new SaveElement("muteRightButton", "1");
   else
-    savedElem = new SaveElement(wxT("muteRightButton"), wxT("0"));
+    savedElem = new SaveElement("muteRightButton", "0");
   saveDocData(savedElem);
 
   //Lock
   if (LockButton->GetOn())
-    savedElem = new SaveElement(wxT("lockButton"), wxT("1"));
+    savedElem = new SaveElement("lockButton", "1");
   else
-    savedElem = new SaveElement(wxT("lockButton"), wxT("0"));
+    savedElem = new SaveElement("lockButton", "0");
   saveDocData(savedElem);
 
   //Label
-  savedElem = new SaveElement(wxT("label"), Label->GetLabel());
+  savedElem = new SaveElement("label", Label->GetLabel());
   saveDocData(savedElem);
 
 }
@@ -397,7 +397,7 @@ MasterChannelGui::MasterChannelGui(Channel* channel, wxImage* img_bg,
 				   wxImage* img_fg, wxWindow* parent,
 				   wxWindowID id, const wxPoint& pos,
 				   const wxSize& size, WiredDocument* parentDoc)
-  : ChannelGui(channel, img_bg, img_fg, parent, id, pos, size, _("MASTER"), parentDoc)
+  : ChannelGui(channel, img_bg, img_fg, parent, id, pos, size, "MASTER", parentDoc)
 {
   //  Label = new wxStaticText(this, -1, "MASTER", wxPoint(20, 0));
 }

@@ -35,13 +35,13 @@ SynthPlugin::SynthPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
   cout << "[SYNTH] Host is " << GetHostProductName()
        << " version " << GetHostProductVersion() << endl;
 
-  png_tmp = new wxImage(wxT("data/synth.png"), wxBITMAP_TYPE_PNG);
-  BgBmp = new wxBitmap(png_tmp);
+  png_tmp = new wxImage("data/synth.png", wxBITMAP_TYPE_PNG);
+  BgBmp = new wxBitmap(*png_tmp);
 
-  fader_bg = new wxImage(wxT("data/Fader_bg.png"),wxBITMAP_TYPE_PNG);
-  fader_fg = new wxImage(wxT("data/fader_fg.png"),wxBITMAP_TYPE_PNG);
-  knob_bg = new wxImage(wxT("data/knob_bg.png"),wxBITMAP_TYPE_PNG);
-  knob_fg = new wxImage(wxT("data/knob_fg.png"),wxBITMAP_TYPE_PNG);
+  fader_bg = new wxImage("data/Fader_bg.png",wxBITMAP_TYPE_PNG);
+  fader_fg = new wxImage("data/fader_fg.png",wxBITMAP_TYPE_PNG);
+  knob_bg = new wxImage("data/knob_bg.png",wxBITMAP_TYPE_PNG);
+  knob_fg = new wxImage("data/knob_fg.png",wxBITMAP_TYPE_PNG);
 
   // FIXME add a volume fader
   Osc1Phase = new KnobCtrl(this, Synth_Osc1_Phase, knob_bg, knob_fg, 0, 127, 63, 1,
@@ -417,7 +417,7 @@ void SynthPlugin::OnLfo2Delay(wxScrollEvent &event)
 extern "C"
 {
 
-  PlugInitInfo init()
+  static PlugInitInfo init()
   {
     WIRED_MAKE_STR(info.UniqueId, "SY31");
     info.Name = PLUGIN_NAME;
@@ -427,14 +427,15 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     return new SynthPlugin(*startinfo, &info);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
     delete p;
   }

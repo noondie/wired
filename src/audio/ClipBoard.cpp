@@ -17,7 +17,7 @@ cClipBoard::~cClipBoard()
 {
 	if(spSingleton)
 	  delete spSingleton;
-  wxRemoveFile(wxT("/tmp/tmp.wav"));
+  wxRemoveFile("/tmp/tmp.wav");
 }
 
 
@@ -86,7 +86,7 @@ void cClipBoard::Cut (WaveFile& wave, int from, int size_of_cut)
 
   // Verifying the appropriate mode (read/write)
   if (wave.GetOpenMode() != rwrite)
-    throw cException (wxT("File opened in read only mode"));
+    throw cException ("File opened in read only mode");
 
   sizec = size_of_cut;
 
@@ -135,10 +135,10 @@ void cClipBoard::Paste (WaveFile& wave, int to)
 
 
   if ( wave.GetOpenMode() != rwrite )
-    throw cException (wxT("File opened in read only mode"));
+    throw cException ("File opened in read only mode");
 
   if ( GetNumberOfFrames() <= 0 )
-    throw cException (wxT("Paste : Nothing to paste"));
+    throw cException ("Paste : Nothing to paste");
 
   size_paste = sizec;
   // cout << "[cClipBoard] - Paste : " << GetNumberOfFrames() << " frames to paste" << endl;
@@ -147,7 +147,7 @@ void cClipBoard::Paste (WaveFile& wave, int to)
   float		*rw_buffer = new float [wave.GetNumberOfChannels() * WAVE_TEMP_SIZE];
 
   // Creating a temp file
-  WaveFile	temp(wxT("/tmp/tmp1.wav"), false, rwrite);
+  WaveFile	temp("/tmp/tmp1.wav", false, rwrite);
 
   // Copying the right frames of the insert position in the temp file
   int		frames_nbr = 0;
@@ -195,7 +195,7 @@ void cClipBoard::Paste (WaveFile& wave, int to)
   // Updating wave's header
   sf_command (wave.GetFilePtr(), SFC_UPDATE_HEADER_NOW, NULL, SF_FALSE) ;
 
-  wxRemoveFile(wxT("/tmp/tmp1.wav"));
+  wxRemoveFile("/tmp/tmp1.wav");
   delete[] rw_buffer;
 }
 
@@ -210,7 +210,7 @@ void cClipBoard::Delete (WaveFile& wave, int from, int size_of_cut)
 
   // Verifying the appropriate mode (read/write)
   if (wave.GetOpenMode() != rwrite)
-    throw cException (wxT("File opened in read only mode"));
+    throw cException ("File opened in read only mode");
 
   // Buffer which receives datas to copy
   float		*rw_buffer = new float [wave.GetNumberOfChannels() * WAVE_TEMP_SIZE];

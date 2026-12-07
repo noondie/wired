@@ -29,7 +29,9 @@
 #include "Mixer.h"
 #include "MidiThread.h"
 #include "PluginLoader.h"
+#ifdef __WXGTK__
 #include "WiredExternalPluginMgr.h"
+#endif
 #include "FileConversion.h"
 #include <config.h>
 #include "Threads.h"
@@ -48,11 +50,11 @@ extern SaveCenter *saveCenter;
 #ifndef DEBUG_1647295
 const struct s_combo_choice		SortSelectChoices[NB_SORTSELECT_CHOICES + 1] =
 {
-  { wxT("filename")	,	1	},
-  { wxT("filetype")	,	2	},
-  { wxT("filesize")	,	4	},
-  { wxT("Modified")	,	8	},
-  { wxT("")	      	,	4242	}
+  { "filename"	,	1	},
+  { "filetype"	,	2	},
+  { "filesize"	,	4	},
+  { "Modified"	,	8	},
+  { ""	      	,	4242	}
 };
 #endif
 
@@ -74,25 +76,25 @@ MediaLibrary::MediaLibrary(wxWindow *parent, const wxPoint &pos, const wxSize &s
 
   TopToolbar = new wxToolBar(this, -1, wxDefaultPosition, wxDefaultSize, wxTB_FLAT);
   TopToolbar->SetToolBitmapSize(wxSize(MEDIALIBRARY_IMG_SIZE,MEDIALIBRARY_IMG_SIZE));
-  TopToolbar->AddTool(MediaLibrary_Add, _("Add"),
+  TopToolbar->AddTool(MediaLibrary_Add, "Add",
 		      wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_ADDUP_IMG)), wxBITMAP_TYPE_PNG),
 		      wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_ADDDO_IMG)), wxBITMAP_TYPE_PNG),
-		      wxITEM_NORMAL, _("Add a file"), _("Add a file"), NULL);
+		      wxITEM_NORMAL, "Add a file", "Add a file", NULL);
 
-  TopToolbar->AddTool(MediaLibrary_Remove, _("Remove"),
+  TopToolbar->AddTool(MediaLibrary_Remove, "Remove",
 		      wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_REMOVEUP_IMG)), wxBITMAP_TYPE_PNG),
 		      wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_REMOVEDO_IMG)), wxBITMAP_TYPE_PNG),
-		      wxITEM_NORMAL, _("Remove file"), _("Remove file"), NULL);
+		      wxITEM_NORMAL, "Remove file", "Remove file", NULL);
 
-  TopToolbar->AddTool(MediaLibrary_TreeCollapse, _("Expand/Collapse"),
+  TopToolbar->AddTool(MediaLibrary_TreeCollapse, "Expand/Collapse",
 		      wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_COLLAPSEUP_IMG)), wxBITMAP_TYPE_PNG),
 		      wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_COLLAPSEDO_IMG)), wxBITMAP_TYPE_PNG),
-		      wxITEM_NORMAL, _("Expand/Collapse all"), _("Expand or Collapse all tree branches"), NULL);
+		      wxITEM_NORMAL, "Expand/Collapse all", "Expand or Collapse all tree branches", NULL);
 
-  TopToolbar->AddTool(MediaLibrary_Insert, _("Insert"),
+  TopToolbar->AddTool(MediaLibrary_Insert, "Insert",
 		      wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_INSERTUP_IMG)), wxBITMAP_TYPE_PNG),
 		      wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_INSERTDO_IMG)), wxBITMAP_TYPE_PNG),
-		      wxITEM_NORMAL, _("Insert file"), _("Insert file in a new track"), NULL);
+		      wxITEM_NORMAL, "Insert file", "Insert file in a new track", NULL);
 
   TopToolbar->Realize();
 
@@ -100,30 +102,30 @@ MediaLibrary::MediaLibrary(wxWindow *parent, const wxPoint &pos, const wxSize &s
   BottomToolbar = new wxToolBar(this, -1, wxPoint(-1, this->GetSize().y - 50), wxSize(1000, 46), wxTB_3DBUTTONS);
   /*
 <<<<<<< .working
-  BottomToolbar->AddTool(MediaLibrary_Start_Preview, _("Start Preview"),
+  BottomToolbar->AddTool(MediaLibrary_Start_Preview, "Start Preview",
 			 wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_PREVIEWUP_IMG)), wxBITMAP_TYPE_PNG),
 			 wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_PREVIEWDO_IMG)), wxBITMAP_TYPE_PNG),
-			 wxITEM_NORMAL, _("Preview file"), _("Preview a file"), NULL);
+			 wxITEM_NORMAL, "Preview file", "Preview a file", NULL);
 
-  BottomToolbar->AddTool(MediaLibrary_Stop_Preview, _("Stop Preview"),
+  BottomToolbar->AddTool(MediaLibrary_Stop_Preview, "Stop Preview",
 			 wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_PREVIEWDO_IMG)), wxBITMAP_TYPE_PNG),
 			 wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_PREVIEWDO_IMG)), wxBITMAP_TYPE_PNG),
-			 wxITEM_NORMAL, _("Stop Preview"), _("Stop Preview"), NULL);
+			 wxITEM_NORMAL, "Stop Preview", "Stop Preview", NULL);
 =======
   */
 #else
   BottomToolbar = new wxToolBar(this, -1, wxDefaultPosition, wxDefaultSize, wxTB_FLAT);
 #endif
   BottomToolbar->SetToolBitmapSize(wxSize(MEDIALIBRARY_IMG_SIZE,MEDIALIBRARY_IMG_SIZE));
-  BottomToolbar->AddTool(MediaLibrary_Start_Preview, _("Start Preview"),
+  BottomToolbar->AddTool(MediaLibrary_Start_Preview, "Start Preview",
 			 wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_PREVIEWUP_IMG)), wxBITMAP_TYPE_PNG),
 			 wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_PREVIEWDO_IMG)), wxBITMAP_TYPE_PNG),
-			 wxITEM_NORMAL, _("Preview file"), _("Preview a file"), NULL);
+			 wxITEM_NORMAL, "Preview file", "Preview a file", NULL);
 
-  BottomToolbar->AddTool(MediaLibrary_Stop_Preview, _("Stop Preview"),
+  BottomToolbar->AddTool(MediaLibrary_Stop_Preview, "Stop Preview",
 			 wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_PREVIEWDO_IMG)), wxBITMAP_TYPE_PNG),
 			 wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_PREVIEWDO_IMG)), wxBITMAP_TYPE_PNG),
-			 wxITEM_NORMAL, _("Stop Preview"), _("Stop Preview"), NULL);
+			 wxITEM_NORMAL, "Stop Preview", "Stop Preview", NULL);
 
 #ifndef DEBUG_1647295
   //>>>>>>> .merge-right.r1376
@@ -143,25 +145,25 @@ MediaLibrary::MediaLibrary(wxWindow *parent, const wxPoint &pos, const wxSize &s
 
 #ifndef DEBUG_DISABLE_FILTERS
   FiltersToolbar = new wxToolBar(this, -1, wxDefaultPosition, wxDefaultSize, wxTB_3DBUTTONS);
-  FiltersToolbar->AddCheckTool(MediaLibrary_FilterAudio, _("FAudio"),
+  FiltersToolbar->AddCheckTool(MediaLibrary_FilterAudio, "FAudio",
 			       wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_FILEAUDIOUP_IMG)), wxBITMAP_TYPE_PNG),
 			       wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_FILEAUDIODO_IMG)), wxBITMAP_TYPE_PNG),
-			       _("Show/Hide Audio files"), _("Show or hide audio files from the Media Library"), NULL);
+			       "Show/Hide Audio files", "Show or hide audio files from the Media Library", NULL);
 
-  FiltersToolbar->AddCheckTool(MediaLibrary_FilterMIDI, _("FMIDI"),
+  FiltersToolbar->AddCheckTool(MediaLibrary_FilterMIDI, "FMIDI",
 			       wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_FILEMIDIUP_IMG)), wxBITMAP_TYPE_PNG),
 			       wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_FILEMIDIDO_IMG)), wxBITMAP_TYPE_PNG),
-			       _("Show/Hide MIDI files"), _("Show or hide MIDI files from the Media Library"), NULL);
+			       "Show/Hide MIDI files", "Show or hide MIDI files from the Media Library", NULL);
 
-  FiltersToolbar->AddCheckTool(MediaLibrary_FilterVideo, _("FVideo"),
+  FiltersToolbar->AddCheckTool(MediaLibrary_FilterVideo, "FVideo",
 			       wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_FILEVIDEOUP_IMG)), wxBITMAP_TYPE_PNG),
 			       wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_FILEVIDEODO_IMG)), wxBITMAP_TYPE_PNG),
-			       _("Show/Hide Video files"), _("Show or hide video files from the Media Library"), NULL);
+			       "Show/Hide Video files", "Show or hide video files from the Media Library", NULL);
 
-  FiltersToolbar->AddCheckTool(MediaLibrary_FilterEffects, _("FEffects"),
+  FiltersToolbar->AddCheckTool(MediaLibrary_FilterEffects, "FEffects",
 			       wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_FILEFXUP_IMG)), wxBITMAP_TYPE_PNG),
 			       wxBitmap(wxString(WiredSettings->DataDir + wxString(MEDIALIBRARY_FILEFXDO_IMG)), wxBITMAP_TYPE_PNG),
-			       _("Show/Hide Effects Files"), _("Show or hide effects from the Media Library"), NULL);
+			       "Show/Hide Effects Files", "Show or hide effects from the Media Library", NULL);
 
   FiltersToolbar->ToggleTool(MediaLibrary_FilterAudio, 3);
   FiltersToolbar->ToggleTool(MediaLibrary_FilterMIDI, 3);
@@ -245,7 +247,7 @@ void				MediaLibrary::SetDocked()
 
 void MediaLibrary::OnAdd(wxCommandEvent &WXUNUSED(event))
 {
-    wxFileDialog dlg(this, _("Loading sound file"), wxT(""), wxT(""), WIRED_SUPPORTED_SNDFILES, wxMULTIPLE);
+    wxFileDialog dlg(this, "Loading sound file", "", "", WIRED_SUPPORTED_SNDFILES, wxFD_MULTIPLE);
     if (dlg.ShowModal() == wxID_OK)
     {
         wxArrayString paths;
@@ -294,7 +296,7 @@ void				MediaLibrary::OnEdit(wxCommandEvent &WXUNUSED(event))
   item = MLTreeView->GetSelection();
   infos = MLTreeView->GetTreeItemStructFromId(item);
   // Test the selfile content HERE
-  if (item == MLTreeView->GetRootItem() || selfile == wxT("")  || infos._extension == wxT(""))
+  if (item == MLTreeView->GetRootItem() || selfile == ""  || infos._extension == "")
     return ;
   MidiMutex.Lock();
   MidiDeviceMutex.Lock();
@@ -317,7 +319,7 @@ void				MediaLibrary::OnInsert(wxCommandEvent &WXUNUSED(event))
   selfile = MLTreeView->getSelection(1);
   item = MLTreeView->GetSelection();
   infos = MLTreeView->GetTreeItemStructFromId(item);
-  if (item == MLTreeView->GetRootItem() || selfile == wxT("")  || infos._extension == wxT(""))
+  if (item == MLTreeView->GetRootItem() || selfile == ""  || infos._extension == "")
     return ;
   // Test the selfile content HERE
   //  cout << "[MEDIALIBRARY] Insert File (OnInsert)" << selfile << endl;

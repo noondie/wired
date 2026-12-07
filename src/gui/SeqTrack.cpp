@@ -30,7 +30,7 @@ SeqTrack::SeqTrack(long index, wxWindow *winParent,
 		   trackType type = eAudioTrack,
 		   WiredDocument* docParent = NULL)
   : wxControl(winParent, -1, pos, size),
-    WiredDocument(wxT("SeqTrack"), docParent)
+    WiredDocument("SeqTrack", docParent)
 {
   wxString	str;
 
@@ -52,10 +52,10 @@ SeqTrack::SeqTrack(long index, wxWindow *winParent,
   switch (Type)
   {
     case eAudioTrack:
-        str.Printf(_("Audio %d"), ++AudioTrackCount);
+        str.Printf("Audio %d", ++AudioTrackCount);
         break;
     case eMidiTrack:
-        str.Printf(wxT("MIDI %d"), ++MidiTrackCount);
+        str.Printf("MIDI %d", ++MidiTrackCount);
         break;
   }
   Text = new wxTextCtrl(this, SeqTrack_OnNameChange, str, wxPoint(6, 8),
@@ -68,10 +68,10 @@ SeqTrack::SeqTrack(long index, wxWindow *winParent,
   switch (Type)
   {
     case eAudioTrack:
-        trackTypeImage = new wxImage(wxString(WiredSettings->DataDir + _("ihm/seqtrack/tracktype-wave.png")), wxBITMAP_TYPE_PNG);
+        trackTypeImage = new wxImage(wxString(WiredSettings->DataDir + "ihm/seqtrack/tracktype-wave.png"), wxBITMAP_TYPE_PNG);
         break;
     case eMidiTrack:
-        trackTypeImage = new wxImage(wxString(WiredSettings->DataDir + _("ihm/seqtrack/tracktype-midi.png")), wxBITMAP_TYPE_PNG);
+        trackTypeImage = new wxImage(wxString(WiredSettings->DataDir + "ihm/seqtrack/tracktype-midi.png"), wxBITMAP_TYPE_PNG);
         break;
   }
 
@@ -91,7 +91,7 @@ SeqTrack::SeqTrack(long index, wxWindow *winParent,
 			  rec_up, rec_down);
   MuteBtn = new DownButton(this, SeqTrack_Mute, wxPoint(34, 30), wxSize(25, 16),
 			   mute_up, mute_down);
-  Image = new ChoiceButton(this, SeqTrack_ConnectTo, wxPoint(62, 30), wxSize(25, 16), wxT(""));
+  Image = new ChoiceButton(this, SeqTrack_ConnectTo, wxPoint(62, 30), wxSize(25, 16), "");
 
   // add pixmap for unassigned track and for "can assign track"
   wxImage*		assign;
@@ -163,7 +163,7 @@ void					SeqTrack::OnConnectToHelp(wxMouseEvent &event)
       return;
   if (HelpWin->IsShown())
     {
-      wxString s(_("Click on this button to show the list of instruments and effects you can connect your track to."));
+      wxString s("Click on this button to show the list of instruments and effects you can connect your track to.");
       HelpWin->SetText(s);
     }
 }
@@ -174,7 +174,7 @@ void					SeqTrack::OnDeviceHelp(wxMouseEvent &event)
       return;
   if (HelpWin->IsShown())
     {
-      wxString s(_("Click on this box to select the device you would like to record from."));
+      wxString s("Click on this box to select the device you would like to record from.");
       HelpWin->SetText(s);
     }
 }
@@ -187,13 +187,13 @@ void					SeqTrack::FillChoices()
   vector<wxString>::iterator		strIt;
 
   DeviceBox->Clear();
-  DeviceBox->Append(wxString(_("None")));
+  DeviceBox->Append(wxString("None"));
   DeviceBox->SetSelection(0);
   if (Type == eAudioTrack)
     {
       for (i = WiredSettings->InputChannels.begin(); i != WiredSettings->InputChannels.end(); i++)
 	{
-	  s.Printf(_("Input %d"), ((*i) + 1));
+	  s.Printf("Input %d", ((*i) + 1));
 	  DeviceBox->Append(s);
 	}
     }
@@ -203,7 +203,7 @@ void					SeqTrack::FillChoices()
 	{
 	  s.clear();
 	  s << (*strIt);
-	  //	  s.Printf(_("Midi In %d"), (int)((*i) + 1));
+	  //	  s.Printf("Midi In %d", (int)((*i) + 1));
 	  DeviceBox->Append(s);
 	}
     }
@@ -226,7 +226,7 @@ void					SeqTrack::RebuildConnectList()
     }
 
   // always put "None" selection
-  menu->Append(NONE_SELECTED_ID, _("None"));
+  menu->Append(NONE_SELECTED_ID, "None");
   Connect(NONE_SELECTED_ID, wxEVT_COMMAND_MENU_SELECTED,
 	  (wxObjectEventFunction)(wxEventFunction)
 	  (wxCommandEventFunction)&SeqTrack::OnConnectSelected);
@@ -530,13 +530,13 @@ void					SeqTrack::SetDeviceId(long devid)
 // WiredDocument implementation
 void					SeqTrack::Save()
 {
-  saveDocData(new SaveElement(wxT("TrackName"), Text->GetValue()));
-  saveDocData(new SaveElement(wxT("VuValue"), VuValue));
-  saveDocData(new SaveElement(wxT("Record"), Record));
-  saveDocData(new SaveElement(wxT("Mute"), Mute));
-  saveDocData(new SaveElement(wxT("Selected"), Selected));
+  saveDocData(new SaveElement("TrackName", Text->GetValue()));
+  saveDocData(new SaveElement("VuValue", VuValue));
+  saveDocData(new SaveElement("Record", Record));
+  saveDocData(new SaveElement("Mute", Mute));
+  saveDocData(new SaveElement("Selected", Selected));
   if(Connected)
-    saveDocData(new SaveElement(wxT("PluginsNameConnected"), Connected->Name));
+    saveDocData(new SaveElement("PluginsNameConnected", Connected->Name));
 }
 
 void					SeqTrack::Load(SaveElementArray data)
@@ -545,16 +545,16 @@ void					SeqTrack::Load(SaveElementArray data)
 
   for (i = 0; i < data.GetCount(); i++)
   {
-	if (data[i]->getKey() == wxT("TrackName")) SetName(data[i]->getValue());
-	else if (data[i]->getKey() == wxT("VuValue")) SetVuValue(data[i]->getValueInt());
-	else if (data[i]->getKey() == wxT("Record")) SetRecording(data[i]->getValueInt());
-	else if (data[i]->getKey() == wxT("Mute")) SetMute(data[i]->getValueInt());
-	else if (data[i]->getKey() == wxT("Selected"))
+	if (data[i]->getKey() == "TrackName") SetName(data[i]->getValue());
+	else if (data[i]->getKey() == "VuValue") SetVuValue(data[i]->getValueInt());
+	else if (data[i]->getKey() == "Record") SetRecording(data[i]->getValueInt());
+	else if (data[i]->getKey() == "Mute") SetMute(data[i]->getValueInt());
+	else if (data[i]->getKey() == "Selected")
 	{
 	  if (data[i]->getValueInt() == true)
 		SelectTrack();
 	}
-	else if (data[i]->getKey() == wxT("PluginsNameConnected"))
+	else if (data[i]->getKey() == "PluginsNameConnected")
 	  ConnectTo(RackPanel->FindPlugin(data[i]->getValue()));
   }
 }

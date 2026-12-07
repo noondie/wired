@@ -25,8 +25,8 @@
 #define VIEW_FGCOLOR	*wxWHITE
 #define VIEW_BARCOLOR	*wxBLUE
 
-#define MAGN_UP		wxT("plugins/beatbox/magn_up.png")
-#define MAGN_DOWN	wxT("plugins/beatbox/magn_down.png")
+#define MAGN_UP		"plugins/beatbox/magn_up.png"
+#define MAGN_DOWN	"plugins/beatbox/magn_down.png"
 
 class WiredBeatBox;
 class BeatBoxChannel;
@@ -45,12 +45,12 @@ class BeatTrack// : public wxWindow
   //DECLARE_EVENT_TABLE()
 };
 
-class Ruler : public wxWindow
+class BeatBoxRuler : public wxWindow
 {
  public:
-  Ruler(wxWindow *parent, wxWindowID id, 
+  BeatBoxRuler(wxWindow *parent, wxWindowID id, 
 	const wxPoint &pos, const wxSize &size, BeatBoxView* view_ptr);
-  ~Ruler();
+  ~BeatBoxRuler();
   void OnPaint(wxPaintEvent& event);
  protected:
   BeatBoxView* ViewPtr;
@@ -173,7 +173,7 @@ class BeatBoxView : public wxPanel
   void			AdjustHScrolling(void);
   void			AdjustVScrolling(void);
   
-  Ruler*		RulerView;
+  BeatBoxRuler*		RulerView;
   BeatBoxTrackView*	TrackView;
   BeatBoxScrollView*	BeatView;
   wxScrollBar*		HScrollBar;

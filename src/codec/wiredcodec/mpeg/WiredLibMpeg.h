@@ -7,7 +7,7 @@
 #include	<iostream>
 #include	<dlfcn.h>
 #include	"libmpeg3.h"
-#include	"WiredApiCodec.h"
+#include	"../WiredApiCodec.h"
 
 #define		MPEG3_EXTENTION			"mp3\tMPEG-1 layer III (*.mp3)"
 #define		MPEG2_EXTENTION			"mp2\tMPEG-1 layer II (*.mp2)"

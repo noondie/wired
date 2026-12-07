@@ -4,7 +4,7 @@
 #ifndef __WiredLibVorbis_H__
 #define __WiredLibVorbis_H__
 
-#include	"WiredApiCodec.h"
+#include	"../WiredApiCodec.h"
 
 #include	<iostream>
 #include	<dlfcn.h>
@@ -13,7 +13,7 @@
 #include	<math.h>
 #include	"vorbisfile.h"
 
-#define		VORBIS_EXTENTION	_("ogg\tVorbis Ogg (*.ogg)")
+#define		VORBIS_EXTENTION	"ogg\tVorbis Ogg (*.ogg)"
 #define		SO_NAME			"libvorbisfile.so"
 #define		VORBIS_FCC_LENGHT	3
 #define		VORBIS_FCC_LABEL	"Ogg"

@@ -13,14 +13,14 @@
 
 extern MediaLibrary	*MediaLibraryPanel;
 
-#define EXT_FILE          wxT("wired_exts.conf")
-#define SAVE_TREE_FILE    wxT("MediaLibrary/MLTree.xml")
-#define LOCAL_TREE_FILE   wxT("LocalTree.xml")
-#define PROJECT_NODE      _("Project")
-#define LOCAL_NODE        _("Local")
-#define PROJECT_NODE_NAME _("Project Files")
-#define LOCAL_NODE_NAME   _("Local Files")
-//#define NEW_DIRECTORY_NAME	_("New Directory")
+#define EXT_FILE          "wired_exts.conf"
+#define SAVE_TREE_FILE    "MediaLibrary/MLTree.xml"
+#define LOCAL_TREE_FILE   "LocalTree.xml"
+#define PROJECT_NODE      "Project"
+#define LOCAL_NODE        "Local"
+#define PROJECT_NODE_NAME "Project Files"
+#define LOCAL_NODE_NAME   "Local Files"
+//#define NEW_DIRECTORY_NAME	"New Directory"
 /**
  * The size of ML icon (square)
  */
@@ -35,7 +35,7 @@ struct s_nodeInfo
     wxString _extension;
     wxString _length;
 
-    s_nodeInfo(const wxString &label = wxT(""), const wxString &extension = wxT(""), const wxString &length = wxT(""))
+    s_nodeInfo(const wxString &label = "", const wxString &extension = "", const wxString &length = "")
         : _label(label), _extension(extension), _length(length) {}
 
     s_nodeInfo(const wxString &label, const wxString &extension, const wxFileOffset &length)

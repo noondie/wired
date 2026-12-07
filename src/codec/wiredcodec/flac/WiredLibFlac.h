@@ -4,7 +4,7 @@
 #ifndef __WiredLibFlac_H__
 #define __WiredLibFlac_H__
 
-#include	"WiredApiCodec.h"
+#include	"../WiredApiCodec.h"
 
 #include <wx/wxprec.h>
 #ifndef WX_PRECOMP

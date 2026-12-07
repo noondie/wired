@@ -3,14 +3,11 @@
 
 #include  <wx/wx.h>
 #include  <wx/dialog.h>
+#include  <wx/listbase.h>
+#include  <wx/listctrl.h>
 #include  <vector>
 #include  <wx/filename.h>
 #include  <wx/string.h>
-
-#ifdef _WIN32
-#include  <wx/listbase.h>
-#include  <wx/listctrl.h>
-#endif
 
 class	Wizard : public wxDialog
 {
@@ -72,7 +69,7 @@ class	Wizard : public wxDialog
 	/**
 	 * Opens a 'directory dialog'
 	 * \return wxString the directory selected
-	 * else it return wxT("")
+	 * else it return ""
 	 */
 	wxString			ChooseSessionDir();
 

@@ -92,7 +92,7 @@ void					WaveEditorDrawer::SetDrawing(wxSize s, long xsrc)
   
   // Coefficient d'amplitude
   coeff = (size_y / 2);
-  // Coefficient d'incrémentation
+  // Coefficient d'incrï¿½mentation
   inc = (long) ceill(len / size_x);  
   
   if (inc == 0) inc = 1;
@@ -131,7 +131,7 @@ void					WaveEditorDrawer::SetDrawing(wxSize s, long xsrc)
 	      DrawData[i] = (long)(val * coeff);
 	    }	  
 	}
-      else // Wave loadeé en memoire
+      else // Wave loadeï¿½ en memoire
 	{
 	  for (i = 0, pos = pos_deb; (i < size_x) && (pos < pos_fin); i++)
 	    {
@@ -182,7 +182,7 @@ void					WaveEditorDrawer::SetDrawing(wxSize s, long xsrc)
 	    delete TempBuf[1];
 	    delete TempBuf;
 	  }	  
-	else // Wave loadeé en memoire
+	else // Wave loadeï¿½ en memoire
 	  {
 	  
 	    for (i = 0, pos = pos_deb; (i < size_x) && (pos < pos_fin); i++)
@@ -230,7 +230,7 @@ void					WaveEditorDrawer::RedrawBitmap(wxSize s)
   long					coeff;
 
   coeff = (s.y / 2);
-  // Création de la bitmap
+  // Crï¿½ation de la bitmap
   if (Bmp)
     delete Bmp;
   Bmp = new wxBitmap(s.x, s.y);

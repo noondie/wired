@@ -106,18 +106,20 @@ void				WiredTool::Detach()
 }
 
 OptionPanel::OptionPanel(wxWindow *parent, const wxPoint &pos, const wxSize &size, long style, WiredDocument* docParent)
-  : wxPanel(parent, -1, pos, size, style), WiredDocument(wxT("OptionPanel"), docParent)
+  : wxPanel(parent, -1, pos, size, style), WiredDocument("OptionPanel", docParent)
 {
   Title      = NULL;
   MixerPanel = NULL;
   MixerTool  = NULL;
   HelpWin    = NULL;
+#if !defined(__WXOSX__)
   HelpTool   = NULL;
+#endif
   SetBackgroundColour(CL_RULER_BACKGROUND);//wxColour(204, 199, 219));//*wxLIGHT_GREY);
   ToolbarPanel = new wxPanel(this, -1, wxPoint(0, 0), wxSize(GetSize().x, OPT_TOOLBAR_HEIGHT),
 			     wxSIMPLE_BORDER);
   ToolbarPanel->SetBackgroundColour(CL_OPTION_TOOLBAR);
-  Title = new wxStaticText(ToolbarPanel, -1, _("Midi pattern"), wxPoint(4, 0),
+  Title = new wxStaticText(ToolbarPanel, -1, "Midi pattern", wxPoint(4, 0),
 			   wxSize(-1, OPT_TOOLBAR_HEIGHT));
   //Title->SetFont(wxFont(12, wxDEFAULT, wxNORMAL, wxNORMAL));
   Title->SetForegroundColour(*wxWHITE);
@@ -148,16 +150,22 @@ OptionPanel::OptionPanel(wxWindow *parent, const wxPoint &pos, const wxSize &siz
   // Creation Mixer
   MixerPanel = new MixerGui(this, wxPoint(0, OPT_TOOLBAR_HEIGHT),
 			    wxSize(GetSize().GetWidth(), GetSize().GetHeight() - OPT_TOOLBAR_HEIGHT), (WiredDocument*)this);
-  MixerTool = new WiredTool(_("Wired Mixer"), ID_TOOL_MIXER_OPTIONPANEL, MixerPanel);
+  MixerTool = new WiredTool("Wired Mixer", ID_TOOL_MIXER_OPTIONPANEL, MixerPanel);
 
+#if !defined(__WXOSX__)
   HelpWin = new HelpPanel(this, wxPoint(0, OPT_TOOLBAR_HEIGHT),
 			  wxSize(GetSize().GetWidth(), GetSize().GetHeight() - OPT_TOOLBAR_HEIGHT));
-  HelpTool = new WiredTool(_("Wired Help"), ID_TOOL_HELP_OPTIONPANEL, HelpWin);
+  HelpTool = new WiredTool("Wired Help", ID_TOOL_HELP_OPTIONPANEL, HelpWin);
   ToolsList.push_back(MixerTool);
   ToolsList.push_back(HelpTool);
 
   // default tool is HelpTool
   ShowTool(HelpTool);
+#else
+  ToolsList.push_back(MixerTool);
+  // default tool is MixerTool on macOS (no Help panel)
+  ShowTool(MixerTool);
+#endif
 }
 
 OptionPanel::~OptionPanel()
@@ -370,7 +378,7 @@ void				OptionPanel::ShowLastTool()
 	ShowTool(*i);
 	return;
       }
-  SetTitle(_("No Tool"));
+  SetTitle("No Tool");
   CurrentTool = 0x0;
 }
 
@@ -386,7 +394,9 @@ void				OptionPanel::DeleteTools()
     }
   ToolsList.clear();
   ToolsList.push_back(MixerTool);
+#if !defined(__WXOSX__)
   ToolsList.push_back(HelpTool);
+#endif
   ShowTool(MixerTool);
 }
 
@@ -418,18 +428,18 @@ void				OptionPanel::ClosePlug(Plugin *p)
 void				OptionPanel::Save()
 {
   //Title
-  saveDocData(new SaveElement(wxT("title"), this->Title->GetLabel()));
+  saveDocData(new SaveElement("title", this->Title->GetLabel()));
 
   //ListToolBtn
-  saveDocData(new SaveElement(wxT("listToolBtn"), this->ListToolBtn->GetOn()));
+  saveDocData(new SaveElement("listToolBtn", this->ListToolBtn->GetOn()));
 
   //DetachToolBtn
-  saveDocData(new SaveElement(wxT("detachToolBtn"), this->DetachToolBtn->GetOn()));
+  saveDocData(new SaveElement("detachToolBtn", this->DetachToolBtn->GetOn()));
 
   //CloseToolBtn
-  saveDocData(new SaveElement(wxT("closeToolBtn"), this->CloseToolBtn->GetOn()));
+  saveDocData(new SaveElement("closeToolBtn", this->CloseToolBtn->GetOn()));
 
-  saveDocData(new SaveElement(wxT("CurrentTool"), CurrentTool->GetName()));
+  saveDocData(new SaveElement("CurrentTool", CurrentTool->GetName()));
 
   //ToolsList
   //vector of wiredTools
@@ -442,32 +452,32 @@ void				OptionPanel::Load(SaveElementArray data)
 
   for (dataCompt = 0; dataCompt < data.GetCount(); dataCompt++)
     {
-      if (data[dataCompt]->getKey() == wxT("title"))
+      if (data[dataCompt]->getKey() == "title")
 	{
 	  this->SetTitle(data[dataCompt]->getValue());
 	}
-      else if (data[dataCompt]->getKey() == wxT("listToolBtn"))
+      else if (data[dataCompt]->getKey() == "listToolBtn")
 	{
 	  if (data[dataCompt]->getValueInt())
 	    this->SetListToolBtn(true);
 	  else
 	    this->SetListToolBtn(false);
 	}
-      else if (data[dataCompt]->getKey() == wxT("detachToolBtn"))
+      else if (data[dataCompt]->getKey() == "detachToolBtn")
 	{
 	  if (data[dataCompt]->getValueInt())
 	    this->SetDetachToolBtn(true);
 	  else
 	    this->SetDetachToolBtn(false);
 	}
-      else if (data[dataCompt]->getKey() == wxT("closeToolBtn"))
+      else if (data[dataCompt]->getKey() == "closeToolBtn")
 	{
 	  if (data[dataCompt]->getValueInt())
 	    this->SetCloseToolBtn(true);
 	  else
 	    this->SetCloseToolBtn(false);
 	}
-      else if (data[dataCompt]->getKey() == wxT("CurrentTool"))
+      else if (data[dataCompt]->getKey() == "CurrentTool")
 	{
 	  vector<WiredTool *>::iterator	it;
 

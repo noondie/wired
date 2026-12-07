@@ -29,18 +29,19 @@ FilterPlugin::FilterPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
 {
   Init();
 
-  wxImage *tr_bg = 
-    new wxImage(GetDataDir() + wxString(IMG_FL_BG), 
+  wxImage tr_bg(GetDataDir() + wxString(IMG_FL_BG), 
 		wxBITMAP_TYPE_PNG);
-  TpBmp = new wxBitmap(tr_bg);
-  delete tr_bg;
+  if (tr_bg.IsOk())
+    TpBmp = new wxBitmap(tr_bg);
+  else
+    TpBmp = nullptr;
   bmp = new wxBitmap(GetDataDir() + wxString(IMG_FL_BMP), 
 		     wxBITMAP_TYPE_BMP); 
   liquid_on = new wxImage(GetDataDir() + wxString(IMG_LIQUID_ON),
 			  wxBITMAP_TYPE_PNG);
   liquid_off = new wxImage(GetDataDir() + wxString(IMG_LIQUID_OFF), 
 			   wxBITMAP_TYPE_PNG);
-  Liquid = new StaticBitmap(this, -1, wxBitmap(liquid_on), wxPoint(22, 25));
+  Liquid = new StaticBitmap(this, -1, wxBitmap(*liquid_on), wxPoint(22, 25));
 
   bypass_on = new wxImage(GetDataDir() + wxString(IMG_BYPASS_ON),
 			  wxBITMAP_TYPE_PNG);
@@ -127,7 +128,7 @@ FilterPlugin::FilterPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
   delete imgs[1];
   delete imgs[2];
   delete imgs[3];
-  delete imgs;
+  if (imgs) delete imgs;
   
   SetBackgroundColour(wxColour(237, 237, 237));
 
@@ -155,24 +156,24 @@ FilterPlugin::FilterPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
 
 FilterPlugin::~FilterPlugin()
 {
-  delete bmp;
-  delete TpBmp;
-  delete img_bg;
-  delete img_fg;
-  delete bypass_on;
-  delete bypass_off;
-  delete liquid_on;
-  delete liquid_off;
-  delete hp_on;
-  delete hp_off;  
-  delete lp_on;
-  delete lp_off;  
-  delete bp_on;
-  delete bp_off;  
-  delete notch_on;
-  delete notch_off; 
-  delete notchbar_on;
-  delete notchbar_off; 
+  if (bmp) if (bmp) delete bmp;
+  if (TpBmp) if (TpBmp) delete TpBmp;
+  if (img_bg) if (img_bg) delete img_bg;
+  if (img_fg) if (img_fg) delete img_fg;
+  if (bypass_on) if (bypass_on) delete bypass_on;
+  if (bypass_off) if (bypass_off) delete bypass_off;
+  if (liquid_on) if (liquid_on) delete liquid_on;
+  if (liquid_off) if (liquid_off) delete liquid_off;
+  if (hp_on) if (hp_on) delete hp_on;
+  if (hp_off) if (hp_off) delete hp_off;  
+  if (lp_on) if (lp_on) delete lp_on;
+  if (lp_off) if (lp_off) delete lp_off;  
+  if (bp_on) if (bp_on) delete bp_on;
+  if (bp_off) if (bp_off) delete bp_off;  
+  if (notch_on) if (notch_on) delete notch_on;
+  if (notch_off) if (notch_off) delete notch_off; 
+  if (notchbar_on) if (notchbar_on) delete notchbar_on;
+  if (notchbar_off) if (notchbar_off) delete notchbar_off; 
 }
 
 void FilterPlugin::Init()
@@ -559,12 +560,12 @@ void FilterPlugin::Update()
       if (Bypass)
 	{
 	  BypassBtn->SetOn();
-	  Liquid->SetBitmap(wxBitmap(liquid_off));
+	  Liquid->SetBitmap(wxBitmap(*liquid_off));
 	}
       else
 	{
 	  BypassBtn->SetOff();
-	  Liquid->SetBitmap(wxBitmap(liquid_on));
+	  Liquid->SetBitmap(wxBitmap(*liquid_on));
 	}
       UpdateBypass = false;
     }
@@ -706,7 +707,7 @@ void FilterPlugin::OnBypassController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void FilterPlugin::OnCutoffController(wxMouseEvent &event)
@@ -724,7 +725,7 @@ void FilterPlugin::OnCutoffController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void FilterPlugin::OnResController(wxMouseEvent &event)
@@ -742,7 +743,7 @@ void FilterPlugin::OnResController(wxMouseEvent &event)
 
       Mutex.Unlock();
     }
-  delete midi_data;
+  if (midi_data) delete midi_data;
 }
 
 void FilterPlugin::OnBypass(wxCommandEvent &e)
@@ -751,9 +752,9 @@ void FilterPlugin::OnBypass(wxCommandEvent &e)
 
   Bypass = BypassBtn->GetOn();
   if (Bypass)
-    Liquid->SetBitmap(wxBitmap(liquid_off));
+    Liquid->SetBitmap(wxBitmap(*liquid_off));
   else
-    Liquid->SetBitmap(wxBitmap(liquid_on));	      
+    Liquid->SetBitmap(wxBitmap(*liquid_on));	      
 
   Mutex.Unlock();
 }
@@ -859,7 +860,7 @@ void FilterPlugin::OnPaint(wxPaintEvent &event)
 extern "C"
 {
 
-  PlugInitInfo init()
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "FILT");
     info.Name = PLUGIN_NAME;
@@ -869,17 +870,19 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new FilterPlugin(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
-    delete p;
+    if (p) delete p;
   }
 
 }
+

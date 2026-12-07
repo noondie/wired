@@ -88,9 +88,9 @@ void			WiredExternalPluginMgr::LoadPluginsFromPath(const wxString& Dirs, int Typ
 		    {
 				//TODO bring back LADSPA / DSSI Load.
 				if (Type == TYPE_PLUGINS_DSSI)
-					LoadPlugins(wxString(*Iter) + wxString(wxT("/")) + (wxString)filename);
+					LoadPlugins(wxString(*Iter) + wxString("/") + (wxString)filename);
 				else if (Type == TYPE_PLUGINS_LADSPA)
-					LoadPlugins(wxString(*Iter) + wxString(wxT("/")) + (wxString)filename);
+					LoadPlugins(wxString(*Iter) + wxString("/") + (wxString)filename);
 		        cont = CurrentDir.GetNext(&filename);
 		    }
 		}
@@ -173,7 +173,7 @@ list<wxString>		WiredExternalPluginMgr::GetSortedPluginsList(const wxString& Sep
 		for (IterDescriptor = CurrentPluginList.begin(); IterDescriptor != CurrentPluginList.end(); IterDescriptor++)
 		{
 			StrResult = wxString(IterDescriptor->second + Separator);
-			wxSnprintf(buf, 1024, wxT("%d"), IterDescriptor->first);
+			wxSnprintf(buf, 1024, "%d", IterDescriptor->first);
 			Result.insert(Result.end(), StrResult + wxString(buf, *wxConvCurrent));
 		}
 	}

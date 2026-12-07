@@ -265,10 +265,10 @@ void					Pattern::OnMotion(wxMouseEvent &e)
 
 void					Pattern::DrawName(wxPaintDC &dc, const wxSize &s)
 {
-  long					x;
-  long					y;
-  long					w;
-  long					h;
+  wxCoord					x;
+  wxCoord					y;
+  wxCoord					w;
+  wxCoord					h;
 
   dc.SetPen(PenColor);
   dc.SetBrush(CL_PATTERN_NAME_BRUSH);
@@ -297,25 +297,25 @@ void				Pattern::Save()
 {
   SaveElement*			saved;
 
-  saveDocData(new SaveElement(wxT("Name"), Name));
-  saveDocData(new SaveElement(wxT("TrackIndex"), (int)TrackIndex));
-  saveDocData(new SaveElement(wxT("Position"), Position));
-  saveDocData(new SaveElement(wxT("EndPosition"), EndPosition));
-  saveDocData(new SaveElement(wxT("Length"), Length));
-  saveDocData(new SaveElement(wxT("StateMask"), (int)StateMask));
+  saveDocData(new SaveElement("Name", Name));
+  saveDocData(new SaveElement("TrackIndex", (int)TrackIndex));
+  saveDocData(new SaveElement("Position", Position));
+  saveDocData(new SaveElement("EndPosition", EndPosition));
+  saveDocData(new SaveElement("Length", Length));
+  saveDocData(new SaveElement("StateMask", (int)StateMask));
 
   saved = new SaveElement();
-  saved->setKey(wxT("PenColor"));
-  saved->addAttribute(wxT("red"), (int)PenColor.Red());
-  saved->addAttribute(wxT("green"), (int)PenColor.Green());
-  saved->addAttribute(wxT("blue"), (int)PenColor.Blue());
+  saved->setKey("PenColor");
+  saved->addAttribute("red", (int)PenColor.Red());
+  saved->addAttribute("green", (int)PenColor.Green());
+  saved->addAttribute("blue", (int)PenColor.Blue());
   saveDocData(saved);
 
   saved = new SaveElement();
-  saved->setKey(wxT("BrushColor"));
-  saved->addAttribute(wxT("red"), (int)BrushColor.Red());
-  saved->addAttribute(wxT("green"), (int)BrushColor.Green());
-  saved->addAttribute(wxT("blue"), (int)BrushColor.Blue());
+  saved->setKey("BrushColor");
+  saved->addAttribute("red", (int)BrushColor.Red());
+  saved->addAttribute("green", (int)BrushColor.Green());
+  saved->addAttribute("blue", (int)BrushColor.Blue());
   saveDocData(saved);
 }
 
@@ -328,30 +328,30 @@ void				Pattern::Load(SaveElementArray data)
 
   for (i = 0; i < data.GetCount(); i++)
     {
-      if (data[i]->getKey() == wxT("Name"))
+      if (data[i]->getKey() == "Name")
 	Name = data[i]->getValue();
-      else if (data[i]->getKey() == wxT("TrackIndex"))
+      else if (data[i]->getKey() == "TrackIndex")
         TrackIndex = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("Position"))
+      else if (data[i]->getKey() == "Position")
         pos = data[i]->getValueDouble();
-      else if (data[i]->getKey() == wxT("EndPosition"))
+      else if (data[i]->getKey() == "EndPosition")
 	endpos = data[i]->getValueDouble();
-      else if (data[i]->getKey() == wxT("Length"))
+      else if (data[i]->getKey() == "Length")
 	length = data[i]->getValueDouble();
-      else if (data[i]->getKey() == wxT("StateMask"))
+      else if (data[i]->getKey() == "StateMask")
 	StateMask = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("PenColor"))
+      else if (data[i]->getKey() == "PenColor")
 	{
-	  unsigned char		red = data[i]->getAttributeInt(wxT("red"));
-	  unsigned char		green = data[i]->getAttributeInt(wxT("green"));
-	  unsigned char		blue = data[i]->getAttributeInt(wxT("blue"));
+	  unsigned char		red = data[i]->getAttributeInt("red");
+	  unsigned char		green = data[i]->getAttributeInt("green");
+	  unsigned char		blue = data[i]->getAttributeInt("blue");
 	  SetDrawColour(wxColour(red, green, blue));
 	}
-      else if (data[i]->getKey() == wxT("BrushColor"))
+      else if (data[i]->getKey() == "BrushColor")
 	{
-	  unsigned char		red = data[i]->getAttributeInt(wxT("red"));
-	  unsigned char		green = data[i]->getAttributeInt(wxT("green"));
-	  unsigned char		blue = data[i]->getAttributeInt(wxT("blue"));
+	  unsigned char		red = data[i]->getAttributeInt("red");
+	  unsigned char		green = data[i]->getAttributeInt("green");
+	  unsigned char		blue = data[i]->getAttributeInt("blue");
 	  BrushColor = wxColour(red, green, blue);
 	}
     }

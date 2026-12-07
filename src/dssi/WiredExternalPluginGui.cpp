@@ -100,19 +100,19 @@ wxWindow	*WiredDSSIGui::CreateView(wxWindow *rack, wxPoint &pos, wxSize &size)
     }
   else
     {
-      wxImage		*beg = new wxImage(wxString(GetDataDir() + wxString(IMG_DL_BEG_BG), *wxConvCurrent));
-      wxImage		*mid = new wxImage(wxString(GetDataDir() + wxString(IMG_DL_MID_BG), *wxConvCurrent));
-      wxImage		*end = new wxImage(wxString(GetDataDir() + wxString(IMG_DL_END_BG), *wxConvCurrent));
+      wxImage beg(wxString(GetDataDir() + wxString(IMG_DL_BEG_BG), *wxConvCurrent));
+      wxImage mid(wxString(GetDataDir() + wxString(IMG_DL_MID_BG), *wxConvCurrent));
+      wxImage end(wxString(GetDataDir() + wxString(IMG_DL_END_BG), *wxConvCurrent));
       wxMemoryDC	dc;
 
       TpBmp = new wxBitmap(width, 100);
       dc.SelectObject(*TpBmp);
 
-      wxBitmap *tmp1 = new wxBitmap(*beg);
+      wxBitmap *tmp1 = new wxBitmap(beg);
       dc.DrawBitmap(*tmp1, wxPoint(0, 0), false);
-      wxBitmap *tmp2 = new wxBitmap(*end);
+      wxBitmap *tmp2 = new wxBitmap(end);
       dc.DrawBitmap(*tmp2, wxPoint(width - 200, 0), false);
-      wxBitmap *tmp = new wxBitmap(*mid);
+      wxBitmap *tmp = new wxBitmap(mid);
 
       for (int i = 200; i < width - 200; i += 200)
 	dc.DrawBitmap(*tmp, wxPoint(i, 0), false);

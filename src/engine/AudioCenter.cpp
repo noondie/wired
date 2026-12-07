@@ -42,7 +42,7 @@ WaveFile *AudioCenter::AddWaveFile(wxString filename)
     {
         cout << "Could not open file  !" << endl;
 	  wxMessageDialog msg(0x0,
-			  wxT("Could not open file :\n") + filename, wxT("Wired"),
+			  "Could not open file :\n" + filename, "Wired",
 			  wxOK | wxICON_EXCLAMATION |wxCENTRE);
 	  msg.ShowModal();
         w = 0;

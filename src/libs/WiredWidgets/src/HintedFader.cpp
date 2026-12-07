@@ -21,15 +21,15 @@ END_EVENT_TABLE()
 
 HintedFader::HintedFader(wxWindow *parent, wxWindowID id, wxWindow* hintparent,
 			 wxImage *img_bg, wxImage  *img_fg,
-			 long begin_value, long end_value, long val,
+			 float begin_value, float end_value, float *val, bool is_int,
 			 const wxPoint &pos, const wxSize &size, 
 			 const wxPoint &hintpos)//, const wxSize &size, )
-  : FaderCtrl(parent, id, img_bg, img_fg, begin_value, end_value, val, 
+  : FaderCtrl(parent, id, img_bg, img_fg, begin_value, end_value, val, is_int,
 	      pos, size)
 {
 
   wxString s;
-  s.Printf("%d", val);
+  s.Printf("%d", (int)*val);
   HintParent = hintparent;
   Label = new Hint(hintparent, -1, s, 
 		   //wxPoint( hintpos.x + GetSize().x, hintpos.y + GetSize().y ),

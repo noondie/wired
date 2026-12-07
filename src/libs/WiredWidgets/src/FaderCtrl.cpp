@@ -66,9 +66,9 @@ FaderCtrl::FaderCtrl(wxWindow *parent, wxWindowID id,
 
   wxString s;
   if (IsInteger)
-    s.Printf(wxT("%d"), (int)GetValue());
+    s.Printf("%d", (int)GetValue());
   else
-    s.Printf(wxT("%.2f"), GetValue());
+    s.Printf("%.2f", GetValue());
   Label = new Hint(hintparent, -1, s,
 		   wxPoint(GetPosition().x, GetPosition().y + GetSize().y), 
 		   wxDefaultSize, *wxWHITE, *wxBLACK);
@@ -111,9 +111,9 @@ void		FaderCtrl::OnLeftDown(wxMouseEvent& event)
       Label->Show(true);
       wxString s;
       if (IsInteger)
-	s.Printf(wxT("%d"), lrintf(GetValue()));
+	s.Printf("%d", lrintf(GetValue()));
       else
-	s.Printf(wxT("%.2f"), GetValue());
+	s.Printf("%.2f", GetValue());
       Label->SetLabel(s);
     }
   OnMouseEvent(event);
@@ -152,9 +152,9 @@ void		FaderCtrl::OnMouseEvent(wxMouseEvent &event)
     {
       wxString s;
       if (IsInteger)
-	s.Printf(wxT("%d"), lrintf(GetValue()));
+	s.Printf("%d", lrintf(GetValue()));
       else
-	s.Printf(wxT("%.2f"), GetValue());
+	s.Printf("%.2f", GetValue());
       Label->SetLabel(s);
       Label->Show((event.LeftIsDown()));
     }
@@ -229,9 +229,9 @@ void		FaderCtrl::OnKeyDown(wxKeyEvent& event)
     step = -Coeff;
   else if (event.GetKeyCode() == WXK_DOWN)
     step = Coeff;
-  else if (event.GetKeyCode() == WXK_NEXT)
+  else if (event.GetKeyCode() == WXK_PAGEDOWN)
     step = -Ord / 10;
-  else if (event.GetKeyCode() == WXK_PRIOR)
+  else if (event.GetKeyCode() == WXK_PAGEUP)
     step = Ord / 10;
   if (step)
     {
@@ -245,9 +245,9 @@ void		FaderCtrl::OnKeyDown(wxKeyEvent& event)
       Label->Show(true);
       wxString s;
       if (IsInteger)
-	s.Printf(wxT("%d"), lrintf(GetValue()));
+	s.Printf("%d", lrintf(GetValue()));
       else
-	s.Printf(wxT("%.2f"), GetValue());
+	s.Printf("%.2f", GetValue());
       Label->SetLabel(s);
     }
 }

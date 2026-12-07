@@ -22,9 +22,8 @@ DelayPlugin::DelayPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
   BufStart[1] = 0x0;
   Init();
 
-  wxImage *tr_bg = 
-    new wxImage(GetDataDir() + wxString(IMG_DL_BG), wxBITMAP_TYPE_PNG);
-  TpBmp = new wxBitmap(*tr_bg);
+  wxImage tr_bg(GetDataDir() + wxString(IMG_DL_BG), wxBITMAP_TYPE_PNG);
+  TpBmp = new wxBitmap(tr_bg);
 
   liquid_on = new wxImage(GetDataDir() + wxString(IMG_LIQUID_ON), wxBITMAP_TYPE_PNG);
   liquid_off = new wxImage(GetDataDir() + wxString(IMG_LIQUID_OFF), wxBITMAP_TYPE_PNG);
@@ -511,7 +510,7 @@ void DelayPlugin::OnDryWetController(wxMouseEvent &event)
 extern "C"
 {
 
-  PlugInitInfo init()
+  static PlugInitInfo init()
   {  
     WIRED_MAKE_STR(info.UniqueId, "DELA");
     info.Name = PLUGIN_NAME;
@@ -521,17 +520,19 @@ extern "C"
     info.Version = 1;
 
     return (info);
-  }
+  
+}
 
-  Plugin *create(PlugStartInfo *startinfo)
+  static Plugin *create(PlugStartInfo *startinfo)
   {
     Plugin *p = new DelayPlugin(*startinfo, &info);
     return (p);
   }
 
-  void destroy(Plugin *p)
+  static void destroy(Plugin *p)
   {
     delete p;
   }
 
 }
+

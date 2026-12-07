@@ -5,9 +5,17 @@
 #define __PLUGINLOADER_H__
 
 #include "Plugin.h"
-#include "WiredExternalPluginMgr.h"
 #include <wx/wx.h>
 #include <wx/dynlib.h>
+
+#ifdef __WXGTK__
+#include "WiredExternalPluginMgr.h"
+#include "WiredExternalPluginGui.h"
+#else
+// Forward declarations for non-Linux platforms
+class WiredExternalPluginMgr;
+class WiredDSSIGui;
+#endif
 
 using namespace std;
 

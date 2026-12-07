@@ -51,8 +51,7 @@ END_EVENT_TABLE()
 TestPlugin::TestPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
   : Plugin(startinfo, initinfo)
 {
-  wxImage *tr_bg = 
-    new wxImage("data/FilterPlug.bmp", wxBITMAP_TYPE_BMP);
+  wxImage tr_bg("data/FilterPlug.bmp", wxBITMAP_TYPE_BMP);
   TpBmp = new wxBitmap(tr_bg);
 
   bmp = new wxBitmap("plugins/test/effect_test.bmp", wxBITMAP_TYPE_BMP);  
@@ -62,7 +61,9 @@ TestPlugin::TestPlugin(PlugStartInfo &startinfo, PlugInitInfo *initinfo)
 
   img_bg = new wxImage("data/bg.png",wxBITMAP_TYPE_PNG );
   img_fg = new wxImage("data/fg.png",wxBITMAP_TYPE_PNG );
-  fader_test = new FaderCtrl(this, -1, img_bg, img_fg,0,200, 200,
+  
+  static float test_val = 100.0f;
+  fader_test = new FaderCtrl(this, -1, img_bg, img_fg, 0, 200, &test_val, true,
                              wxPoint(GetSize().x / 2, 10), wxSize(20,76));
   
   Connect(31, wxEVT_COMMAND_BUTTON_CLICKED , (wxObjectEventFunction)(wxEventFunction) (wxCommandEventFunction)&TestPlugin::OnButtonClick);
@@ -156,3 +157,4 @@ extern "C"
   }
 
 }
+

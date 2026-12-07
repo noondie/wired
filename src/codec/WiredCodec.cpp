@@ -212,10 +212,10 @@ void			WiredCodec::InitWLib()
   
   if (dir.IsOpened())
     {
-      cont = dir.GetFirst(&filename, wxT(""), wxDIR_FILES);
+      cont = dir.GetFirst(&filename, "", wxDIR_FILES);
       while (cont)
 	{
-	  if (filename.AfterLast('.') == wxT("so"))
+	  if (filename.AfterLast('.') == "so")
 	    _WiredSo.push_back(filename);
 	  cont = dir.GetNext(&filename);
 	}
@@ -227,7 +227,7 @@ void WiredCodec::WLoadLib()
   list<wxString>::const_iterator	iter;
   
   for (iter = _WiredSo.begin(); iter != _WiredSo.end(); iter++)
-    WLibLoader(_WiredPath + wxString(wxT("/"), *wxConvCurrent) + *iter);
+    WLibLoader(_WiredPath + wxString("/", *wxConvCurrent) + *iter);
 }
 
 void	WiredCodec::FeelExtension(list<t_LibInfo> Info)

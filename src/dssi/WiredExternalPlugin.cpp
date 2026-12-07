@@ -7,7 +7,7 @@ WiredDSSIPlugin::WiredDSSIPlugin()
 {
   _DSSIDescriptorFunction = NULL;
   _LADSPADescriptorFunction = NULL;
-  _FileName = wxT("");
+  _FileName = "";
 }
 
 WiredDSSIPlugin::WiredDSSIPlugin(const WiredDSSIPlugin& copy)

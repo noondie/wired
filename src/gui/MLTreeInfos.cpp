@@ -14,16 +14,16 @@ MLTreeInfos::MLTreeInfos(wxWindow *MediaLibraryPanel, wxPoint p, wxSize s, long 
   this->SetBackgroundColour(wxColour(206, 200, 200));
   new wxString(textContent);
   textContent.Append(infos._label);
-  textContent.Append(_("\nExtension : "));
+  textContent.Append("\nExtension : ");
   textContent.Append(infos._extension);
-  textContent.Append(_("\nLength : "));
+  textContent.Append("\nLength : ");
   textContent.Append(infos._length);
-  textContent.Append(_("\nBitrate"));
-  textContent.Append(_("\nSize : "));
-  textContent.Append(_("\nCodec : "));
+  textContent.Append("\nBitrate");
+  textContent.Append("\nSize : ");
+  textContent.Append("\nCodec : ");
   Text = new MywxStaticText((wxWindow*)this, (wxWindowID)-1, (const wxString&)textContent, wxPoint(2, 2),
-		   wxSize(200, 100), wxALIGN_LEFT| wxST_NO_AUTORESIZE, wxT(""));
-  Text->SetFont(wxFont(7, wxSWISS , wxNORMAL, wxNORMAL, false, _("Arial")));
+		   wxSize(200, 100), wxALIGN_LEFT| wxST_NO_AUTORESIZE, "");
+  Text->SetFont(wxFont(7, wxSWISS , wxNORMAL, wxNORMAL, false, "Arial"));
   Show(true);
 }
 
@@ -33,7 +33,7 @@ MLTreeInfos::~MLTreeInfos()
 }
 
 
-MywxStaticText::MywxStaticText(wxWindow* parent, wxWindowID id, const wxString& label, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = 0, const wxString& name = _("staticText"))
+MywxStaticText::MywxStaticText(wxWindow* parent, wxWindowID id, const wxString& label, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = 0, const wxString& name = "staticText")
   : wxStaticText(parent, id, label, pos, size, style, name)
 {
   this->infoParent = parent;

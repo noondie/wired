@@ -5,11 +5,11 @@
 
 struct s_format_types	_FormatTypes[] =
 {
-	{SF_FORMAT_PCM_U8, paUInt8, _("Unsigned 8 bits")},
-	{SF_FORMAT_PCM_S8, paInt8, _("8 bits")},
-	{SF_FORMAT_PCM_16, paInt16, _("16 bits")},
-	{SF_FORMAT_PCM_24, paInt24, _("24 bits")},
-	{SF_FORMAT_PCM_32, paFloat32, _("Floating 32 bits")},
+	{SF_FORMAT_PCM_U8, paUInt8, wxT("Unsigned 8 bits")},
+	{SF_FORMAT_PCM_S8, paInt8, wxT("8 bits")},
+	{SF_FORMAT_PCM_16, paInt16, wxT("16 bits")},
+	{SF_FORMAT_PCM_24, paInt24, wxT("24 bits")},
+	{SF_FORMAT_PCM_32, paFloat32, wxT("Floating 32 bits")},
 	{0, 0, NULL}
 };
 

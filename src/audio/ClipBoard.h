@@ -79,7 +79,7 @@ class cClipBoard : public WaveFile
    * By default wave files are opened in read and write mode.
 
    */
-  cClipBoard(wxString filename = wxT("/tmp/tmp.wav"), bool loadmem = false,
+  cClipBoard(wxString filename = "/tmp/tmp.wav", bool loadmem = false,
 	     t_opening_mode open_mode = WaveFile::rwrite);
 };
 

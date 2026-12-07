@@ -29,7 +29,7 @@ WaveFile::WaveFile()
   {
     Error = true;
     cout << "[WAVEFILE] Unable to create temporary file in read/write mode " << endl;
-    throw Error::File(wxString(wxT("")), wxString(sf_strerror(0), wxConvCurrent));
+    // throw Error::File(wxString(""), wxString(sf_strerror(0), wxConvCurrent));
   }
 }
 
@@ -199,7 +199,7 @@ int             WaveFile::Open(wxString filename, t_opening_mode open_mode, int 
         sffile = sf_open_fd(fd, SFM_RDWR, &sfinfo, TRUE);
       break;
     default:
-      throw cException(wxT("[WAVEFILE] : Unknow opening mode!!"));
+      throw cException("[WAVEFILE] : Unknow opening mode!!");
     }
 
   if (sffile == NULL)
@@ -423,7 +423,7 @@ bool WaveFile::Read(float *buf, long pos)
 int WaveFile::SetCurrentPosition (int position)
 {
   if (position > sfinfo.frames)
-    throw cException (wxT("Seek error : index overflow"));
+    throw cException ("Seek error : index overflow");
   return sf_seek (sffile, position, SEEK_SET);
 };
 

@@ -12,7 +12,9 @@
 #include "MidiThread.h"
 #include "MidiController.h"
 #include "Plugin.h"
+#if !defined(__WXOSX__)
 #include "HelpCtrl.h"
+#endif
 
 #include "version.h"
 
@@ -22,7 +24,7 @@ using namespace std;
 
 wxString	MakeExtFromVector(vector<wxString> *e)
 {
-  wxString extensions_chosen = wxT("");
+  wxString extensions_chosen = "";
   wxString desc;
   wxString ext;
   wxString extFilters;
@@ -31,10 +33,10 @@ wxString	MakeExtFromVector(vector<wxString> *e)
   {
     ext = (*e)[i];
     extFilters = ext.BeforeFirst('\t');
-    extFilters = wxT("*.") + extFilters;
-    extFilters.Replace(wxT(";"), wxT(";*."));
-    extensions_chosen += ext.AfterLast('\t') + wxT("|") +
-      extFilters + wxT("|");
+    extFilters = "*." + extFilters;
+    extFilters.Replace(";", ";*.");
+    extensions_chosen += ext.AfterLast('\t') + "|" +
+      extFilters + "|";
   }
   extensions_chosen = extensions_chosen.Mid(0, extensions_chosen.Len() - 1);
   return (extensions_chosen);
@@ -68,7 +70,7 @@ long HostCallback(Plugin *plug, long param, void *value)
 			  ((wxString *)value)->Append(WIRED_VERSION);
             break;
         case wiredHostVendorName :
-            value = (void *)_("P31");
+            value = (void *)"P31";
             break;
         case wiredGetDataDir :
         {
@@ -129,27 +131,27 @@ long HostCallback(Plugin *plug, long param, void *value)
 			{
 			  wtodel = true;
 			  w = new s_wired_l;
-			  w->t = wxT("");
+			  w->t = "";
 			  w->e = NULL;
 			}
-			extensions_chosen = wxT("");
+			extensions_chosen = "";
 			if (!w->e)
 			  extensions_chosen.Append(WIRED_SUPPORTED_SNDFILES);
 			else
 			  extensions_chosen += MakeExtFromVector(w->e);
 			//just in case...
-			//extensions_chosen.Append(wxT("|"));
+			//extensions_chosen.Append("|");
 			//extensions_chosen.Append(WIRED_SUPPORTED_CONFFILE);
-			extensions_chosen.Append(wxT("|All Files (*.*)|*.*"));
+			extensions_chosen.Append("|All Files (*.*)|*.*");
 #ifdef __DEBUG__
 			cout << "HostCallback() : extensions_chosen == " << extensions_chosen.mb_str() << endl;
 #endif
 
 
-			if (lastOpenDir && wxFileName::DirExists(lastOpenDir))
-			  dlg = new wxFileDialog(MainWin, w->t, lastOpenDir, wxT(""), extensions_chosen);
+			if (!lastOpenDir.IsEmpty() && wxFileName::DirExists(lastOpenDir))
+			  dlg = new wxFileDialog(MainWin, w->t, lastOpenDir, "", extensions_chosen);
 			else
-			  dlg = new wxFileDialog(MainWin, w->t, wxT(""), wxT(""), extensions_chosen);
+			  dlg = new wxFileDialog(MainWin, w->t, "", "", extensions_chosen);
             if (dlg->ShowModal() == wxID_OK)
 			{
 				w->result = dlg->GetPath();
@@ -172,25 +174,25 @@ long HostCallback(Plugin *plug, long param, void *value)
 			{
 			  wtodel = true;
 			  w = new s_wired_l;
-			  w->t = wxT("");
+			  w->t = "";
 			  w->e = NULL;
 			}
-			extensions_chosen = wxT("");
+			extensions_chosen = "";
 			if (!w->e)
 			  extensions_chosen.Append(WIRED_SUPPORTED_SNDFILES);
 			else
 			  extensions_chosen += MakeExtFromVector(w->e);
 			//just in case...
-			//extensions_chosen.Append(wxT("|"));
+			//extensions_chosen.Append("|");
 			//extensions_chosen.Append(WIRED_SUPPORTED_CONFFILE);
-			extensions_chosen.Append(wxT("|All Files (*.*)|*.*"));
+			extensions_chosen.Append("|All Files (*.*)|*.*");
 #ifdef __DEBUG__
 			cout << "HostCallback() : extensions_chosen == " << extensions_chosen.mb_str() << endl;
 #endif
-			if (lastSaveDir && wxFileName::DirExists(lastSaveDir))
-			  dlg = new wxFileDialog(MainWin, w->t, lastSaveDir, wxT(""), extensions_chosen, wxSAVE);
+			if (!lastSaveDir.IsEmpty() && wxFileName::DirExists(lastSaveDir))
+			  dlg = new wxFileDialog(MainWin, w->t, lastSaveDir, "", extensions_chosen, wxFD_SAVE);
 			else
-			  dlg = new wxFileDialog(MainWin, w->t, wxT(""), wxT(""), extensions_chosen, wxSAVE);
+			  dlg = new wxFileDialog(MainWin, w->t, "", "", extensions_chosen, wxFD_SAVE);
             if (dlg->ShowModal() == wxID_OK)
 			{
 			  w->result = dlg->GetPath();

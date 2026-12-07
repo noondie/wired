@@ -165,14 +165,14 @@ cImportMidiAction			cImportMidiAction::operator=(const cImportMidiAction& right)
 cImportAkaiAction::cImportAkaiAction (wxString& path, trackType kind)
 {
   mTrackKindFlag = kind;
-  mDevice = path.substr(0, path.find(wxT(":"), 0));
-  path = path.substr(path.find(wxT(":"), 0) + 1, path.size() - path.find(wxT(":"), 0));
+  mDevice = path.substr(0, path.find(":", 0));
+  path = path.substr(path.find(":", 0) + 1, path.size() - path.find(":", 0));
   mPath = path.substr(10, path.size() - 10);
-  int pos = mPath.find(wxT("/"), 0);
-  mPart = mPath.substr(0, pos).c_str()[0] - 64;
+  int pos = mPath.find("/", 0);
+  mPart = (int)mPath.substr(0, pos).c_str()[0] - 64;
   mPath = mPath.substr(pos, mPath.size() - pos);
   int opos = 0;
-  while ((pos = mPath.find(wxT("/"), opos)) != wxString::npos)
+  while ((pos = mPath.find("/", opos)) != wxString::npos)
 	opos = pos + 1;
 
   mName = mPath.substr(opos, mPath.size() - opos);
@@ -346,7 +346,7 @@ const wxString		cCreateEffectAction::getHistoryLabel()
 	wxString			result;
 
 	result = HISTORY_LABEL_CREATE_EFFECT_ACTION;
-	result += wxT(" ");
+	result += " ";
 	result += mPluginLoader->InitInfo.Name;
 	return result;
 }

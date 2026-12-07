@@ -11,8 +11,8 @@
 
 // wxMediaCtrl implementation
 
-#define	WIRED_VIDEO_NAME _("Wired Video")
-#define	VIDEO_FILE_FILTER _("AVI files (*.avi)|*.avi|MPEG files (*.mpg)|*.mpg")
+#define	WIRED_VIDEO_NAME "Wired Video"
+#define	VIDEO_FILE_FILTER "AVI files (*.avi)|*.avi|MPEG files (*.mpg)|*.mpg"
 
 class		WiredVideo : public wxMediaCtrl
 {

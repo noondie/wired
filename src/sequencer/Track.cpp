@@ -50,7 +50,7 @@ wxColour				PatternColours[MAX_AUTO_COLOURS] =
 
 Track::Track(WiredDocument* parentDoc, trackType type,
 	     wxPoint& pos, wxSize& size, wxWindow* TrackView) :
-  WiredDocument(wxT("Track"), parentDoc)
+  WiredDocument("Track", parentDoc)
 {
   LOG;
   // basic initialization
@@ -293,9 +293,9 @@ void						Track::SetAudioPattern(AudioPattern* ap)
 // WiredDocument implementation
 void						Track::Save()
 {
-  saveDocData(new SaveElement(wxT("Index"), (int)Index));
-  saveDocData(new SaveElement(wxT("ColourIndex"), (int)ColourIndex));
-  saveDocData(new SaveElement(wxT("PatternsSize"), (int)TrackPattern->Patterns.size()));
+  saveDocData(new SaveElement("Index", (int)Index));
+  saveDocData(new SaveElement("ColourIndex", (int)ColourIndex));
+  saveDocData(new SaveElement("PatternsSize", (int)TrackPattern->Patterns.size()));
 }
 
 void						Track::Load(SaveElementArray data)
@@ -303,7 +303,7 @@ void						Track::Load(SaveElementArray data)
   unsigned int						i;
 
   for (i = 0; i < data.GetCount(); i++)
-    if (data[i]->getKey() == wxT("Index"))
+    if (data[i]->getKey() == "Index")
       {
 	long		height = SeqPanel->GetSeqHeaderHeight();
 	wxPoint		pos;
@@ -317,9 +317,9 @@ void						Track::Load(SaveElementArray data)
 
   for (i = 0; i < data.GetCount(); i++)
     {
-      if (data[i]->getKey() == wxT("ColourIndex"))
+      if (data[i]->getKey() == "ColourIndex")
 	ColourIndex = data[i]->getValueInt();
-      else if (data[i]->getKey() == wxT("PatternsSize"))
+      else if (data[i]->getKey() == "PatternsSize")
 	{
 	  int					n;
 	  int					nbPattern;

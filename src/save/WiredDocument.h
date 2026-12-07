@@ -13,7 +13,7 @@ class WiredDocument;
 
 WX_DEFINE_ARRAY_PTR(WiredDocument *, WiredDocumentArray);
 
-#define WIRED_PROJECT_FILE wxT("WiredProjectFile")
+#define WIRED_PROJECT_FILE "WiredProjectFile"
 
 class WiredDocument
 {

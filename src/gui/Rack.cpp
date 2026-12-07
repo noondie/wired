@@ -27,13 +27,13 @@ Plugin*		gl_lastDeletedPlug = 0;
 
 RackTrack::RackTrack(Rack *parent, int index)
   : Parent(parent), Index(index) ,
-    WiredDocument(wxT("RackTrack"), (WiredDocument*)parent)
+    WiredDocument("RackTrack", (WiredDocument*)parent)
 {
   wxString s;
 
   Units = 0;
   CurrentBuffer = 0x0;
-  s.Printf(_("Rack %d"), index + 1);
+  s.Printf("Rack %d", index + 1);
 
   Output = Mix->AddChannel(false, true, true);
   ChanGui = MixerPanel->AddChannel(Output, s);
@@ -84,8 +84,8 @@ Plugin*				RackTrack::CreateRack(PlugStartInfo &startinfo, PluginLoader *p)
     plug->Play();
 
   wxChar str[128];
-  wxSnprintf(str, 128, wxT("%d"), ++RackCount);
-  plug->Name = plug->DefaultName() + wxT(" ") + str;
+  wxSnprintf(str, 128, "%d", ++RackCount);
+  plug->Name = plug->DefaultName() + " " + str;
   AddRack(plug);
   Parent->ResizeTracks();
   Parent->SetScrolling();
@@ -190,13 +190,13 @@ void				RackTrack::Load(SaveElementArray data)
 Rack::Rack(wxWindow* parent, wxWindowID id, const wxPoint& pos,
 	   const wxSize& size) :
   wxScrolledWindow(parent, id, pos, size, wxSUNKEN_BORDER), WasDragging(false),
-  WiredDocument(wxT("Rack"), NULL)
+  WiredDocument("Rack", NULL)
 {
   SetScrollRate(10, 10);
   SetVirtualSize(760, 180);
   InitContextMenu();
   copy_plug = NULL;
-  filePath.Printf(wxT("/tmp/.tmpccp"));
+  filePath.Printf("/tmp/.tmpccp");
   CleanChildren();
 }
 
@@ -231,17 +231,17 @@ void				Rack::InitContextMenu()
   instr_menu = new wxMenu();
   effects_menu  = new wxMenu();
 
-  menu->Append(ID_MENU_ADD, _("Add"), submenu);
-  submenu->Append(ID_INSTR_MENU, _("&Instruments"), instr_menu);
-  submenu->Append(ID_EFFECTS_MENU, _("&Effects"), effects_menu);
+  menu->Append(ID_MENU_ADD, "Add", submenu);
+  submenu->Append(ID_INSTR_MENU, "&Instruments", instr_menu);
+  submenu->Append(ID_EFFECTS_MENU, "&Effects", effects_menu);
 #ifndef DEBUG_1561088
-  menu->Append(ID_MENU_CUT, _("Cut"));
-  menu->Append(ID_MENU_COPY, _("Copy"));
-  menu->Append(ID_MENU_PASTE, _("Paste"), false);
+  menu->Append(ID_MENU_CUT, "Cut");
+  menu->Append(ID_MENU_COPY, "Copy");
+  menu->Append(ID_MENU_PASTE, "Paste");
   menu->Enable(ID_MENU_PASTE, false);
 #endif
   menu->AppendSeparator();
-  menu->Append(ID_MENU_DELETE, _("Delete"));
+  menu->Append(ID_MENU_DELETE, "Delete");
 
   /* XXX
   result = new t_RackTrackPlugin();
@@ -788,7 +788,7 @@ void				Rack::OnHelp(wxMouseEvent &event)
     	}
       else
     	{
-	  wxString s(_("This is the Rack view of Wired, where you can add plugins. Plugins are organized into tracks vertically, meaning the first plugin in a column will send its output signal to the plugin below it. You can connect sequencer tracks to plugins"));
+	  wxString s("This is the Rack view of Wired, where you can add plugins. Plugins are organized into tracks vertically, meaning the first plugin in a column will send its output signal to the plugin below it. You can connect sequencer tracks to plugins");
 	  HelpWin->SetText(s);
     	}
     }
@@ -881,7 +881,7 @@ void				Rack::SetAudioConfig(long bufferSize, double sampleRate)
 void				Rack::Save()
 {
   // not used right now
-  saveDocData(new SaveElement(wxT("RackTrackNumber"), (int)RackTracks.size()));
+  saveDocData(new SaveElement("RackTrackNumber", (int)RackTracks.size()));
 
   // save all racktracks
   t_ListRackTrack::iterator	itRackTrack;
@@ -893,14 +893,14 @@ void				Rack::Save()
     {
       for (it = (*itRackTrack)->Racks.begin(); it != (*itRackTrack)->Racks.end(); it++)
 	{
-	  SaveElement*			saved = new SaveElement(wxT("RackPlugin"), (int)(*itRackTrack)->Racks.size());
+	  SaveElement*			saved = new SaveElement("RackPlugin", (int)(*itRackTrack)->Racks.size());
 
-	  saved->addAttribute(wxT("Track"), no);
-	  saved->addAttribute(wxT("Name"), (*it)->Name);
-	  saved->addAttribute(wxT("PlugName"), (*it)->InitInfo->Name);
-	  saved->addAttribute(wxT("UniqueId"), wxString((*it)->InitInfo->UniqueId,*wxConvCurrent));
+	  saved->addAttribute("Track", no);
+	  saved->addAttribute("Name", (*it)->Name);
+	  saved->addAttribute("PlugName", (*it)->InitInfo->Name);
+	  saved->addAttribute("UniqueId", wxString((*it)->InitInfo->UniqueId,*wxConvCurrent));
 	  // toto : on pourrait ecrire qqchose la
-	  // saved->setValue(wxT("beatbox"));
+	  // saved->setValue("beatbox");
 	  saveDocData(saved);
 	}
       no++;
@@ -914,23 +914,23 @@ void				Rack::Load(SaveElementArray data)
   int					i;
 
   for (i = 0; i < data.GetCount(); i++)
-    if (data[i]->getKey() == wxT("RackTrackNumber"))
+    if (data[i]->getKey() == "RackTrackNumber")
       for (; i > 0; i--)
 	CreateRackTrack();
   for (i = 0; i < data.GetCount(); i++)
   {
-    if (data[i]->getKey() == wxT("RackPlugin"))
+    if (data[i]->getKey() == "RackPlugin")
       {
 #ifdef __DEBUG__
 	cout << "== Rackplugin" << endl;
-	cout << "Loaded Track:: " << data[i]->getAttributeInt(wxT("Track")) << endl;
-	cout << "Loaded Name: " << data[i]->getAttribute(wxT("Name")).mb_str() << endl;
-	cout << "Loaded PlugName: " << data[i]->getAttribute(wxT("PlugName")).mb_str() << endl;
-      	cout << "Loaded UniqueId: " << data[i]->getAttribute(wxT("UniqueId")).mb_str() << endl;
+	cout << "Loaded Track:: " << data[i]->getAttributeInt("Track") << endl;
+	cout << "Loaded Name: " << data[i]->getAttribute("Name").mb_str() << endl;
+	cout << "Loaded PlugName: " << data[i]->getAttribute("PlugName").mb_str() << endl;
+      	cout << "Loaded UniqueId: " << data[i]->getAttribute("UniqueId").mb_str() << endl;
 #endif
-	SelectTrackFromNumber(data[i]->getAttributeInt(wxT("Track")));
-	MainWin->CreatePluginFromUniqueId(data[i]->getAttribute(wxT("UniqueId")),
-					  data[i]->getAttribute(wxT("PlugName")));
+	SelectTrackFromNumber(data[i]->getAttributeInt("Track"));
+	MainWin->CreatePluginFromUniqueId(data[i]->getAttribute("UniqueId"),
+					  data[i]->getAttribute("PlugName"));
       }
   }
 }

@@ -183,13 +183,13 @@ bool				FileConversion::Decode(wxString &FileName)
 		unsigned long		Readen = 0;
 		unsigned long 		TotalReaden = 0;
 		int			sf_write_result = 0;
-		wxProgressDialog	ProgressDialog(_("Conversion"), _("Decoding file, please wait."),
+		wxProgressDialog	ProgressDialog("Conversion", "Decoding file, please wait.",
 																		PROGRESS_DIALOG_UNIT, NULL, wxPD_SMOOTH | wxPD_ELAPSED_TIME |
 																		wxPD_AUTO_HIDE | wxPD_CAN_ABORT | wxPD_REMAINING_TIME | wxPD_APP_MODAL);
 
-		RelativeFileName = FileNameLocal.substr(FileNameLocal.find_last_of(wxT("/")));
-		RelativeFileName.SetExt(wxT("wav"));
-		DestFileName = _WorkingDir + wxString(wxT("/"), *wxConvCurrent) + RelativeFileName.GetFullName();
+		RelativeFileName = FileNameLocal.substr(FileNameLocal.find_last_of("/"));
+		RelativeFileName.SetExt("wav");
+		DestFileName = _WorkingDir + wxString("/", *wxConvCurrent) + RelativeFileName.GetFullName();
 		Data.pcm = new float[_BufferSize];
 		memset(Data.pcm, 0, _BufferSize);
 		while ((Readen = _CodecConverter.Decode(FileNameLocal, &Data, _BufferSize)) > 0)
@@ -224,7 +224,7 @@ bool				FileConversion::Decode(wxString &FileName)
 bool				FileConversion::ConvertFromCodec(wxString &FileName)
 {
 	return Decode(FileName);
-//	EnqueueAction(AImportWaveFile, FileName, wxString(wxT("")));
+//	EnqueueAction(AImportWaveFile, FileName, wxString(""));
 	//FileConversionMutex.Unlock();
 }
 
@@ -239,7 +239,7 @@ bool				FileConversion::ConvertSamplerate(wxString &FileName)
 {
 	bool HasChangedPath;
 	return ConvertSamplerate(FileName, HasChangedPath);
-//	EnqueueAction(AConvertSampleRate, FileName, wxString(wxT("")));
+//	EnqueueAction(AConvertSampleRate, FileName, wxString(""));
 //	FileConversionMutex.Unlock();
 }
 
@@ -247,7 +247,7 @@ bool				FileConversion::ConvertSamplerateNoGraph(wxString &FileName)
 {
 	bool HasChangedPath;
 	return ConvertSamplerateNoGraph(FileName, HasChangedPath);
-//	EnqueueAction(AConvertSampleRate, FileName, wxString(wxT("")));
+//	EnqueueAction(AConvertSampleRate, FileName, wxString(""));
 //	FileConversionMutex.Unlock();
 }
 bool				FileConversion::ConvertSamplerateNoGraph(wxString &FileName, bool &HasChangedPath)
@@ -301,7 +301,7 @@ bool				FileConversion::ImportFile(wxString &FileName)
 void				FileConversion::ImportWaveFile(wxString &FileName)
 {
 	ImportWavePattern(FileName);
-//	EnqueueAction(AImportFile, FileName, wxString(wxT("")));
+//	EnqueueAction(AImportFile, FileName, wxString(""));
 	FileConversionMutex.Unlock();
 }
 
@@ -332,7 +332,7 @@ void				FileConversion::ImportWavePattern(wxString &FileName)
 void				FileConversion::CopyToWorkingDir(wxString &FileName)
 {
 
-	wxMessageDialog msg(_Parent, _("Do you want to copy this file to your project directory ?"), wxT("Wired"),
+	wxMessageDialog msg(_Parent, "Do you want to copy this file to your project directory ?", "Wired",
 						wxYES_NO | wxCANCEL | wxICON_QUESTION | wxCENTRE);
 	int res = msg.ShowModal();
 	if (res == wxID_OK)
@@ -343,7 +343,7 @@ void				FileConversion::CopyToWorkingDir(wxString &FileName)
 		cout << "[FILECONVERT] Will copy File {" << FileName.mb_str() << "} TO {" << fn.GetFullPath().mb_str() << "}" << endl;
 		if (!wxCopyFile(FileName, fn.GetFullPath()))
 		{
-			wxMessageDialog copymsg(_Parent, _("Could not copy file"), wxT("Wired"), wxOK | wxICON_EXCLAMATION | wxCENTRE);
+			wxMessageDialog copymsg(_Parent, "Could not copy file", "Wired", wxOK | wxICON_EXCLAMATION | wxCENTRE);
 			copymsg.ShowModal();
 		}
 		else

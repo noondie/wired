@@ -31,7 +31,7 @@ class HintedFader : public FaderCtrl
  public:
   HintedFader(wxWindow *parent, wxWindowID id, wxWindow* hintparent,
 	      wxImage *img_bg, wxImage  *img_fg,
-	      long begin_value, long end_value, long val,
+	      float begin_value, float end_value, float *val, bool is_int,
 	      const wxPoint &pos, const wxSize &size,
 	      const wxPoint &hintpos);
   virtual ~HintedFader();

@@ -32,7 +32,7 @@
 
 using namespace std;
 
-#define STR_UNKNOWN_FORMAT _("Unknown format")
+#define STR_UNKNOWN_FORMAT wxT("Unknown format")
 #define	NB_SAMPLERATE_QUALITY 5
 
 

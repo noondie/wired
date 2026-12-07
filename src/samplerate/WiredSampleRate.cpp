@@ -67,26 +67,26 @@ int						WiredSampleRate::OpenFile(wxString& Path, wxWindow* parent)
 		SameSampleRate = (int)Info.samplerate == (int)_ApplicationSettings.SampleRate ? true : false;
 		if (!SameFormat || !SameSampleRate)
 		{
-			wxString			strFormats(_("Would you like to convert your file from "));
+			wxString			strFormats("Would you like to convert your file from ");
 			wxChar				buf[1024];
 			int					res;
 
 			if (!SameFormat)
 			{
 				strFormats += GetFormatName(Info.format);
-				strFormats += _(" to ");
+				strFormats += " to ";
 				strFormats += GetFormatName(_ApplicationSettings.Format);
 			}
 			if (!SameSampleRate)
 			{
 				if (!SameFormat)
-					strFormats += _(" and  ");
-				strFormats += _("samplerate ");
-				wxSnprintf(buf, 1024, _("%d Hz to %ld Hz ?"), Info.samplerate, _ApplicationSettings.SampleRate);
+					strFormats += " and  ";
+				strFormats += "samplerate ";
+				wxSnprintf(buf, 1024, "%d Hz to %ld Hz ?", Info.samplerate, _ApplicationSettings.SampleRate);
 			}
 			strFormats += buf;
 
-			wxMessageDialog msg(parent, strFormats, _("File format mismatch"),
+			wxMessageDialog msg(parent, strFormats, "File format mismatch",
 								wxYES_NO | wxCANCEL  | wxICON_QUESTION | wxCENTRE);
 			res = msg.ShowModal();
         	if (res == wxID_YES)
@@ -128,8 +128,8 @@ int						WiredSampleRate::GetConverterQuality()
 {
 	wxArrayString			Choices;
 	int						Result;
-	wxString				Msg(_("Please Choose conversion quality (default is better)"));
-	wxString				Title(_("Conversion quality"));
+	wxString				Msg("Please Choose conversion quality (default is better)");
+	wxString				Title("Conversion quality");
 
 	for (int pos = 0; pos < NB_SAMPLERATE_QUALITY; pos ++)
 	{
@@ -187,11 +187,11 @@ bool					WiredSampleRate::Convert(SF_INFO *SrcInfo, wxString& SrcFile, SNDFILE *
 	
 	if (isgraph == true)
 	  {
-	    ProgressBar = new wxProgressDialog(_("Converting wave file"), _("Please wait..."),
+	    ProgressBar = new wxProgressDialog("Converting wave file", "Please wait...",
 					       SrcInfo->frames , NULL, wxPD_SMOOTH | wxPD_ELAPSED_TIME |
 					       wxPD_AUTO_HIDE | wxPD_CAN_ABORT | wxPD_REMAINING_TIME | wxPD_APP_MODAL);
 	  }
-	if (SrcFile.find(wxT("/")) != SrcFile.npos)
+	if (SrcFile.find("/") != SrcFile.npos)
 	{
 		DestFileName = saveCenter->getAudioDir() + SrcFile.AfterLast('/');
 		Info.samplerate = _ApplicationSettings.SampleRate;
@@ -220,7 +220,7 @@ bool					WiredSampleRate::Convert(SF_INFO *SrcInfo, wxString& SrcFile, SNDFILE *
 				SRC_STATE*	Converter = src_new(ConversionQuality, SrcInfo->channels, &ConverterError);
 
 				 if (isgraph == true)
-				   ProgressBar->Update(NbLoop, wxT(""), &HasFailed);
+				   ProgressBar->Update(NbLoop, "", &HasFailed);
 				Buffer = new float[_ApplicationSettings.SamplesPerBuffer * Info.channels];
 				while ((Readen = sf_readf_float(SrcData, Buffer, _ApplicationSettings.SamplesPerBuffer)) > 0)
 				{
@@ -329,19 +329,19 @@ void					WiredSampleRate::ChooseFileFormat(SF_INFO *DestInfo)
 	wxSize				DialogSize(350, 150);
 	wxSize				ComboSize(140, 20);
 	wxPoint				ComboPos(40, 70);
-	wxDialog 			Dialog(NULL, -1, _("File format selection"), wxDefaultPosition, DialogSize,
-								wxCENTRE | wxCAPTION | wxTHICK_FRAME | wxSTAY_ON_TOP);
-	wxStaticText		DialogText(&Dialog, -1, wxString(_("Please select the options that\nyou want for the downmix.\n(Defaults are current project values)")),
+	wxDialog 			Dialog(NULL, -1, "File format selection", wxDefaultPosition, DialogSize,
+								wxCENTRE | wxCAPTION | wxDEFAULT_FRAME_STYLE | wxSTAY_ON_TOP);
+	wxStaticText		DialogText(&Dialog, -1, wxString("Please select the options that\nyou want for the downmix.\n(Defaults are current project values)"),
 									wxPoint(13, 10), wxSize(-1, -1), wxALIGN_CENTER);
-	wxButton			DialogButton(&Dialog, wxID_OK, wxT(""), wxPoint(135, 110));
-	wxComboBox			CBFormat(&Dialog, -1, wxT(""), ComboPos, ComboSize, 0, NULL, wxCB_DROPDOWN | wxCB_READONLY);
+	wxButton			DialogButton(&Dialog, wxID_OK, "", wxPoint(135, 110));
+	wxComboBox			CBFormat(&Dialog, -1, "", ComboPos, ComboSize, 0, NULL, wxCB_DROPDOWN | wxCB_READONLY);
 	int					pos;
 
 	for (pos = 0; _FormatTypes[pos].SndFileFormat != 0;pos++)
 		CBFormat.Append(wxString(_FormatTypes[pos].FormatName, *wxConvCurrent));
 	ComboPos.x = 200;
 	ComboSize.x = 100;
-	wxComboBox			CBSampleRate(&Dialog, -1, wxT(""), ComboPos, ComboSize, 0, NULL, wxCB_DROPDOWN | wxCB_READONLY);
+	wxComboBox			CBSampleRate(&Dialog, -1, "", ComboPos, ComboSize, 0, NULL, wxCB_DROPDOWN | wxCB_READONLY);
 	for (pos = 0; _SampleRateTypes[pos].SampleRate != 0;pos++)
 		CBSampleRate.Append(wxString(_SampleRateTypes[pos].SampleRateName, *wxConvCurrent));
 	Dialog.SetReturnCode(wxID_OK);

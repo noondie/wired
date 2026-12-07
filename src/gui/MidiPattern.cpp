@@ -21,7 +21,7 @@ END_EVENT_TABLE()
 static int midi_pattern_count = 1;
 
 MidiPattern::MidiPattern(WiredDocument *parent, double pos, double endpos, long trackindex)
-  : Pattern(parent, wxT("MidiPattern"), pos, endpos, trackindex)
+  : Pattern(parent, "MidiPattern", pos, endpos, trackindex)
 {
   Init(parent);
   _to_write = false;
@@ -29,7 +29,7 @@ MidiPattern::MidiPattern(WiredDocument *parent, double pos, double endpos, long 
 
 MidiPattern::MidiPattern(WiredDocument *parent, double pos,
 			 MidiTrack *midiTrack, long trackindex)
-  : Pattern(parent, wxT("MidiPattern"), pos,
+  : Pattern(parent, "MidiPattern", pos,
 	    ((double) midiTrack->GetMaxPos()) /
 	    (Seq->SigNumerator * midiTrack->GetPPQN()),
 	    trackindex)
@@ -49,7 +49,7 @@ void					MidiPattern::Init(WiredDocument* parent)
 {
   _filename.clear();
   _noTrack = 0;
-  Name.Printf(wxT("T%d M%d"), TrackIndex + 1, midi_pattern_count++);
+  Name.Printf("T%d M%d", TrackIndex + 1, midi_pattern_count++);
   PenColor = CL_MIDI_DRAW;
   BrushColor = CL_MIDIDRAWER_BRUSH;
   ppqn = 92;
@@ -102,7 +102,7 @@ void					MidiPattern::OnHelp(wxMouseEvent &event)
       return;
   if (HelpWin->IsShown())
     {
-      wxString s(_("This is a MIDI pattern. Double-click on it to open the MIDI editor."));
+      wxString s("This is a MIDI pattern. Double-click on it to open the MIDI editor.");
       HelpWin->SetText(s);
     }
 }
@@ -410,8 +410,8 @@ void				MidiPattern::Save()
 #endif
   }
 
-  saved = new SaveElement(wxT("FileName"), _filename);
-  saved->addAttribute(wxT("NoTrack"), (int)_noTrack);
+  saved = new SaveElement("FileName", _filename);
+  saved->addAttribute("NoTrack", (int)_noTrack);
   saveDocData(saved);
 
   Pattern::Save();
@@ -423,14 +423,14 @@ void				MidiPattern::Load(SaveElementArray data)
 
   for (i = 0; i < data.GetCount(); i++)
     {
-      if (data[i]->getKey() == wxT("FileName"))
+      if (data[i]->getKey() == "FileName")
 	{
 	  MidiFile*	midiFile;
 	  int		noTrack;
 
 	  midiFile = new MidiFile(data[i]->getValue());
 	  midiFile->ReadMidiFile();
-	  noTrack = data[i]->getAttributeInt(wxT("NoTrack"));
+	  noTrack = data[i]->getAttributeInt("NoTrack");
 	  if (noTrack < midiFile->GetNumberOfTracks())
 	    SetMidiTrack(midiFile->GetTrack(noTrack));
 	  delete midiFile;

@@ -59,33 +59,33 @@ LoopSamplerView::LoopSamplerView(wxMutex *mutex, wxWindow *parent, const wxPoint
   
   wxStaticText *t;
 
-  NoteLabel = new wxStaticText(Toolbar, -1, wxT("0"), wxPoint(52, 2), wxSize(10, -1));
+  NoteLabel = new wxStaticText(Toolbar, -1, "0", wxPoint(52, 2), wxSize(10, -1));
   NoteLabel->SetFont(wxFont(7, wxDEFAULT, wxNORMAL, wxNORMAL));
   NoteLabel->SetForegroundColour(*wxWHITE);
 
-  PitchLabel = new wxStaticText(Toolbar, -1, wxT("0"), wxPoint(92, 2), wxSize(10, -1));
+  PitchLabel = new wxStaticText(Toolbar, -1, "0", wxPoint(92, 2), wxSize(10, -1));
   PitchLabel->SetFont(wxFont(7, wxDEFAULT, wxNORMAL, wxNORMAL));
   PitchLabel->SetForegroundColour(*wxWHITE);
 
-  t = new wxStaticText(Toolbar, -1, _("Note"), wxPoint(48, 50), wxSize(10, -1));
+  t = new wxStaticText(Toolbar, -1, "Note", wxPoint(48, 50), wxSize(10, -1));
   t->SetFont(wxFont(7, wxDEFAULT, wxNORMAL, wxNORMAL));
   t->SetForegroundColour(*wxWHITE);
-  t = new wxStaticText(Toolbar, -1, _("Pitch"), wxPoint(86, 50), wxSize(10, -1));
+  t = new wxStaticText(Toolbar, -1, "Pitch", wxPoint(86, 50), wxSize(10, -1));
   t->SetFont(wxFont(7, wxDEFAULT, wxNORMAL, wxNORMAL));
   t->SetForegroundColour(*wxWHITE);
 
-  VolLabel = new wxStaticText(Toolbar, -1, wxT("100"), wxPoint(48, 64), wxSize(10, -1));
+  VolLabel = new wxStaticText(Toolbar, -1, "100", wxPoint(48, 64), wxSize(10, -1));
   VolLabel->SetFont(wxFont(7, wxDEFAULT, wxNORMAL, wxNORMAL));
   VolLabel->SetForegroundColour(*wxWHITE);
 
-  AffectLabel = new wxStaticText(Toolbar, -1, wxT("C0"), wxPoint(90, 64), wxSize(10, -1));
+  AffectLabel = new wxStaticText(Toolbar, -1, "C0", wxPoint(90, 64), wxSize(10, -1));
   AffectLabel->SetFont(wxFont(7, wxDEFAULT, wxNORMAL, wxNORMAL));
   AffectLabel->SetForegroundColour(*wxWHITE);
 
-  t = new wxStaticText(Toolbar, -1, _("Volume"), wxPoint(40, 112), wxSize(10, -1));
+  t = new wxStaticText(Toolbar, -1, "Volume", wxPoint(40, 112), wxSize(10, -1));
   t->SetFont(wxFont(7, wxDEFAULT, wxNORMAL, wxNORMAL));
   t->SetForegroundColour(*wxWHITE);
-  t = new wxStaticText(Toolbar, -1, _("Affect"), wxPoint(84, 112), wxSize(10, -1));
+  t = new wxStaticText(Toolbar, -1, "Affect", wxPoint(84, 112), wxSize(10, -1));
   t->SetFont(wxFont(7, wxDEFAULT, wxNORMAL, wxNORMAL));
   t->SetForegroundColour(*wxWHITE);
 
@@ -230,19 +230,19 @@ void LoopSamplerView::OnSliceSelected(wxCommandEvent &event)
 	wxString s;
 
 	NoteKnob->SetValue((*i)->Note + 13);	
-	s.Printf(wxT("%d"), (*i)->Note);
+	s.Printf("%d", (*i)->Note);
 	NoteLabel->SetLabel(s);
 
 	PitchKnob->SetValue((int)((*i)->Pitch * 100));
-	s.Printf(wxT("%d"), (int)((*i)->Pitch * 100) - 100);
+	s.Printf("%d", (int)((*i)->Pitch * 100) - 100);
 	PitchLabel->SetLabel(s);
 	
 	VolKnob->SetValue((int)((*i)->Volume * 100));
-	s.Printf(wxT("%d"), (int)((*i)->Volume * 100));
+	s.Printf("%d", (int)((*i)->Volume * 100));
 	VolLabel->SetLabel(s);
 
 	AffectKnob->SetValue((*i)->AffectMidi);
-	s.Printf(wxT("%d"), (*i)->AffectMidi);
+	s.Printf("%d", (*i)->AffectMidi);
 	AffectLabel->SetLabel(s);
 	
 	break;
@@ -263,7 +263,7 @@ void LoopSamplerView::OnNote(wxScrollEvent &event)
 	 
 	 wxString s;
 	 
-	 s.Printf(wxT("%d"), (*i)->Note);
+	 s.Printf("%d", (*i)->Note);
 	 NoteLabel->SetLabel(s);
 	 break;
        } 
@@ -282,7 +282,7 @@ void LoopSamplerView::OnPitch(wxScrollEvent &event)
 	
 	wxString s;
 	
-	s.Printf(wxT("%d"), PitchKnob->GetValue() - 100);
+	s.Printf("%d", PitchKnob->GetValue() - 100);
 	PitchLabel->SetLabel(s);
 	break;
       } 
@@ -301,7 +301,7 @@ void LoopSamplerView::OnVolume(wxScrollEvent &event)
 	
 	wxString s;
 	
-	s.Printf(wxT("%d"), VolKnob->GetValue());
+	s.Printf("%d", VolKnob->GetValue());
 	VolLabel->SetLabel(s);
 	break;
       } 
@@ -320,7 +320,7 @@ void LoopSamplerView::OnAffectMidi(wxScrollEvent &event)
 
 	wxString s;
 	
-	s.Printf(wxT("%d"), AffectKnob->GetValue());
+	s.Printf("%d", AffectKnob->GetValue());
 	AffectLabel->SetLabel(s);
 	break;
       } 

@@ -41,20 +41,20 @@ MainWindow *MainWin;
 void	MainApp::OnInitCmdLine(wxCmdLineParser& parser)
 {
   parser.SetDesc (g_cmdLineDesc);
-  parser.SetSwitchChars(wxT("-"));
+  parser.SetSwitchChars("-");
 }
 
 bool	MainApp::OnCmdLineParsed(wxCmdLineParser& parser)
 {
   wxString	arg;
-  wxString	nosplash_str = wxT("wired-nosplash");
+  wxString	nosplash_str = "wired-nosplash";
 
-  // silent_mode = parser.Found(wxT("s"));
+  // silent_mode = parser.Found("s");
   //std::cout << "parser.GetParamCount() == " << parser.GetParamCount() << std::endl;
   if (MainApp::argc == 2)
     SessionDir = MainApp::argv[1];
   else
-    SessionDir = wxT("");
+    SessionDir = "";
   if (!nosplash_str.CompareTo(MainApp::argv[0]))
 	nosplash = true;
   else
@@ -65,7 +65,7 @@ bool	MainApp::OnCmdLineParsed(wxCmdLineParser& parser)
 // check if Wired is already launched
 bool		MainApp::checkDoubleStart()
 {
-  const wxString name = wxString::Format(wxT("wired-%s"), wxGetUserId().c_str());
+  const wxString name = wxString::Format("wired-%s", wxGetUserId().c_str());
   wxSingleInstanceChecker *Checker;
 
   Checker = new wxSingleInstanceChecker(name);
@@ -95,11 +95,11 @@ void                MainApp::InitLocale()
     cout << "[MAINWIN][InitLocale] locale initialized to wxLANGUAGE_DEFAULT" << endl;;
 
   // add wx basic translation (File, Window, About, ..) (It seems to never return true ...)
-  if (wLocale.AddCatalog(wxT("wxstd")) == true)
+  if (wLocale.AddCatalog("wxstd") == true)
     cout << "[MAINWIN][Initlocale] wxstd catalog added" << endl;;
 
   // add our translations
-  if (wLocale.AddCatalog(wxT("wired")) == true)
+  if (wLocale.AddCatalog("wired") == true)
     cout << "[MAINWIN][InitLocale] wired catalog added" << endl;;
 }
 
@@ -108,11 +108,11 @@ wxString	MainApp::ChooseSessionDir()
 {
   LOG;
 
-  wxDirDialog	dirDialog(NULL, _("Select a project folder"), wxGetCwd());
+  wxDirDialog	dirDialog(NULL, "Select a project folder", wxGetCwd());
 
   while(dirDialog.ShowModal() != wxID_OK)
-    AlertDialog(_("Warning"),
-		_("You have to select a project folder."));
+    AlertDialog("Warning",
+		"You have to select a project folder.");
 
   return (dirDialog.GetPath());
 }
@@ -155,7 +155,7 @@ void MainApp::ShowSplash(bool show)
     {
       wxBitmap        bitmap;
 
-      if (bitmap.LoadFile(wxString(DATA_DIR, *wxConvCurrent) + wxString(wxT("/wired/ihm/splash/splash.png")), wxBITMAP_TYPE_PNG))
+      if (bitmap.LoadFile(wxString(DATA_DIR, *wxConvCurrent) + wxString("/wired/ihm/splash/splash.png"), wxBITMAP_TYPE_PNG))
 	{
 	  if ( ! splash )
 	    {
@@ -199,9 +199,9 @@ bool MainApp::wxInitialization()
   wxImage::AddHandler(new wxGIFHandler);
 
   // set static stuff
-  SetAppName(wxT("wired"));
+  SetAppName("wired");
   SetUseBestVisual(true);
-  SetVendorName(wxT("Wired Team"));
+  SetVendorName("Wired Team");
 
   InitLocale();
 
@@ -267,7 +267,7 @@ bool MainApp::OnInit()
     {
       wxCommandEvent evt;
 
-      AlertDialog(_("Warning"), _("Your configuration file is deprecated or empty, settings need to be set."));
+      AlertDialog("Warning", "Your configuration file is deprecated or empty, settings need to be set.");
     }
 
   // open stream, start fileconverter and co
@@ -285,11 +285,11 @@ void MainApp::ShowWelcome()
 {
   LOG;
   wxString welcome;
-  welcome = wxT("Welcome to WIRED_NAME vWIRED_VERSION !\nPlease note that WIRED_NAME is still under heavy development and that some of its features may not work fully and/or correctly yet.\n\nYour first step will be to configure your soundcard settings in the Edit/Settings dialog. Select your device, a 32 bits float sample format (as it is the only working option right now) and any sample rate and latency that your sound card supports. Please note that the smaller the latency value is set, the more real time WIRED_NAME will perform but setting it too low will cause drops and glitches. You can try different values and see which one is the best for your soundcard (2048 samples per buffer will be ok in most cases).\n\nYou will find a contextual Help at the bottom right corner of the WIRED_NAME window. If you move your mouse over a control, it will show you the help associated with this item. You can replace it by the WIRED_NAME Mixer by clicking on the tool icon in the top right corner of this area.\n\nIf you find any bug, please make a bug report at :\nWIRED_BUGS\n\nIf you need help or want to discuss about WIRED_NAME, pleast visit our web site and our forum :\nWIRED_FORUMS\nAny feedback is also appreciated.\n\nEnjoy the free music experience !");
-  welcome.Replace(wxT("WIRED_VERSION"), WIRED_VERSION);
-  welcome.Replace(wxT("WIRED_NAME"), WIRED_NAME);
-  welcome.Replace(wxT("WIRED_BUGS"), WIRED_BUGS);
-  welcome.Replace(wxT("WIRED_FORUMS"), WIRED_FORUMS);
+  welcome = "Welcome to WIRED_NAME vWIRED_VERSION !\nPlease note that WIRED_NAME is still under heavy development and that some of its features may not work fully and/or correctly yet.\n\nYour first step will be to configure your soundcard settings in the Edit/Settings dialog. Select your device, a 32 bits float sample format (as it is the only working option right now) and any sample rate and latency that your sound card supports. Please note that the smaller the latency value is set, the more real time WIRED_NAME will perform but setting it too low will cause drops and glitches. You can try different values and see which one is the best for your soundcard (2048 samples per buffer will be ok in most cases).\n\nYou will find a contextual Help at the bottom right corner of the WIRED_NAME window. If you move your mouse over a control, it will show you the help associated with this item. You can replace it by the WIRED_NAME Mixer by clicking on the tool icon in the top right corner of this area.\n\nIf you find any bug, please make a bug report at :\nWIRED_BUGS\n\nIf you need help or want to discuss about WIRED_NAME, pleast visit our web site and our forum :\nWIRED_FORUMS\nAny feedback is also appreciated.\n\nEnjoy the free music experience !";
+  welcome.Replace("WIRED_VERSION", WIRED_VERSION);
+  welcome.Replace("WIRED_NAME", WIRED_NAME);
+  welcome.Replace("WIRED_BUGS", WIRED_BUGS);
+  welcome.Replace("WIRED_FORUMS", WIRED_FORUMS);
   wxMessageDialog msg(MainWin, welcome, WIRED_NAME, wxOK | wxICON_INFORMATION | wxCENTRE);
   msg.ShowModal();
 }
@@ -311,15 +311,8 @@ void MainApp::AlertDialog(const wxString& from, const wxString& msg)
 void MainApp::OnFatalException()
 {
   LOG;
-# if wxUSE_DEBUGREPORT
-  wxDebugReportCompress Report;
-  Report.AddAll();
-  if (wxDebugReportPreviewStd().Show(Report))
-  {
-    Report.Process();
-    Report.Reset();
-  }
-# endif
+  // wxDebugReport not available on all platforms/builds
+  // Skipping debug report generation
 }
 #endif
 
@@ -327,7 +320,7 @@ void MainApp::OnUnhandledException()
 {
   LOG;
   cout << "UnhandledException" << endl;
-  AlertDialog(_("Critical error"), _("An unhandled exception has occurred, aborting"));
+  AlertDialog("Critical error", "An unhandled exception has occurred, aborting");
 }
 
 int MainApp::OnExit()

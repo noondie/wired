@@ -25,7 +25,7 @@ extern SaveCenter	*saveCenter;
 
 // basically called when we add an empty audio track
 AudioPattern::AudioPattern(WiredDocument *parent, double pos, double endpos, long trackindex)
-  : Pattern(parent, wxT("AudioPattern"), pos, endpos, trackindex),
+  : Pattern(parent, "AudioPattern", pos, endpos, trackindex),
     WaveDrawer(Pattern::GetSize())
 {
   Init(NULL, parent);
@@ -33,7 +33,7 @@ AudioPattern::AudioPattern(WiredDocument *parent, double pos, double endpos, lon
 
 // basically called when we import a wave file
 AudioPattern::AudioPattern(WiredDocument *parent, double pos, WaveFile *w, long trackindex)
-  : Pattern(parent,wxT("AudioPattern"), pos, pos + Seq->MeasurePerSample * w->GetNumberOfFrames(), trackindex),
+  : Pattern(parent,"AudioPattern", pos, pos + Seq->MeasurePerSample * w->GetNumberOfFrames(), trackindex),
     WaveDrawer(Pattern::GetSize())
 {
   Init(w, parent);
@@ -54,7 +54,7 @@ void					AudioPattern::Init(WaveFile* w, WiredDocument* parent)
        << "; StartWavePos: " << StartWavePos << "; EndWavePos: " << EndWavePos << endl;
 #endif
   // init graphics things (must be prior)
-  Name = wxString::Format(wxT("T%d A%d"), (int) TrackIndex + 1, (int) audio_pattern_count++);
+  Name = wxString::Format("T%d A%d", (int) TrackIndex + 1, (int) audio_pattern_count++);
   wxSize s = GetSize();
   SetSize(s);
   WaveDrawer::SetWave(w, s); // the WaveDrawer has WaveFile instance.
@@ -98,7 +98,7 @@ void					AudioPattern::OnHelp(wxMouseEvent &event)
       return;
   if (HelpWin->IsShown())
     {
-      wxString s(_("This is an Audio pattern. Double-click on it to open the Audio editor."));
+      wxString s("This is an Audio pattern. Double-click on it to open the Audio editor.");
       HelpWin->SetText(s);
     }
 }
@@ -202,9 +202,9 @@ bool					AudioPattern::PrepareRecord(int type)
        << " with audio dir : " << saveCenter->getAudioDir().mb_str() << endl;
   while (!done)
     {
-      s = saveCenter->getAudioDir() + wxT("/wired_audio");
-      s += wxString::Format(wxT("%d"), i);
-      s += wxT(".wav");
+      s = saveCenter->getAudioDir() + "/wired_audio";
+      s += wxString::Format("%d", i);
+      s += ".wav";
 
       wxFileName f(s);
       if (!f.FileExists())
@@ -218,7 +218,7 @@ bool					AudioPattern::PrepareRecord(int type)
 	{
 	  long				sample_rate;
 
-	  wxString::Format(wxT("%f"), Audio->SampleRate).ToLong(&sample_rate);
+	  wxString::Format("%f", Audio->SampleRate).ToLong(&sample_rate);
 	  RecordWave = new WriteWaveFile(s, sample_rate, 1, type);
 	  FileName = s;
 	  InputChan = Mix->OpenInput(Seq->Tracks[TrackIndex]->GetTrackOpt()->DeviceId);
@@ -448,7 +448,7 @@ void				AudioPattern::Save()
   wxFileName			file(FileName);
 
   file.MakeRelativeTo(saveCenter->getAudioDir());
-  saveDocData(new SaveElement(wxT("FileName"), file.GetFullPath()));
+  saveDocData(new SaveElement("FileName", file.GetFullPath()));
   Pattern::Save();
 }
 
@@ -458,7 +458,7 @@ void				AudioPattern::Load(SaveElementArray data)
   WaveFile*		newWave;
   for (i = 0; i < data.GetCount(); i++)
     {
-      if (data[i]->getKey() == wxT("FileName"))
+      if (data[i]->getKey() == "FileName")
 	{
 	  wxFileName		file(data[i]->getValue());
 

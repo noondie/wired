@@ -20,7 +20,7 @@ BEGIN_EVENT_TABLE(MixerGui, wxScrolledWindow)
 END_EVENT_TABLE()
 
 MixerGui::MixerGui(wxWindow *parent, const wxPoint &pos, const wxSize &size, WiredDocument* docParent)
-: wxScrolledWindow(parent, -1, pos, size, wxNO_BORDER)/*SUNKEN_BORDER)*/, WiredDocument(wxT("MixerGui"), docParent)
+: wxScrolledWindow(parent, -1, pos, size, wxNO_BORDER)/*SUNKEN_BORDER)*/, WiredDocument("MixerGui", docParent)
 {
   MasterLeft  = 0;
   MasterRight = 0;
@@ -172,12 +172,12 @@ void	MixerGui::Load(SaveElementArray data)
 
   for (dataCompt = 0; dataCompt < data.GetCount(); dataCompt++)
     {
-      if (data[dataCompt]->getKey() == wxT("masterLeft"))
+      if (data[dataCompt]->getKey() == "masterLeft")
 	{
 	  MasterLeft = data[dataCompt]->getValueFloat();
 	  //vuMasterLeft = ->VumLeft;
 	}
-      else if (data[dataCompt]->getKey() == wxT("masterRight"))
+      else if (data[dataCompt]->getKey() == "masterRight")
 	{
 	  MasterRight = data[dataCompt]->getValueFloat();
 	  //vuMasterRight = gui->VumRight;
@@ -194,11 +194,11 @@ void	MixerGui::Save()
   SaveElement	*savedElem;
 
   //MasterLeft
-  savedElem = new SaveElement(wxT("masterLeft"), MasterLeft);
+  savedElem = new SaveElement("masterLeft", MasterLeft);
   saveDocData(savedElem);
 
   //MasterRight
-  savedElem = new SaveElement(wxT("masterRight"), MasterRight);
+  savedElem = new SaveElement("masterRight", MasterRight);
   saveDocData(savedElem);
 
   //ChannelGuiVector

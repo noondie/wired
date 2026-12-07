@@ -21,10 +21,10 @@ using namespace std;
 #define	TYPE_PLUGINS_INSTR 4
 #define	TYPE_PLUGINS_EFFECT 8
 
-#define ENV_NAME_PLUGINS_DSSI (wxT("DSSI_PATH"))
-#define ENV_NAME_PLUGINS_LADSPA (wxT("LADSPA_PATH"))
-#define DEFAULT_DSSI_PATH (wxT("/usr/lib/dssi:/usr/local/lib/dssi"))
-#define DEFAULT_LADSPA_PATH (wxT("/usr/lib/ladspa:/usr/local/lib/ladspa"))
+#define ENV_NAME_PLUGINS_DSSI ("DSSI_PATH")
+#define ENV_NAME_PLUGINS_LADSPA ("LADSPA_PATH")
+#define DEFAULT_DSSI_PATH ("/usr/lib/dssi:/usr/local/lib/dssi")
+#define DEFAULT_LADSPA_PATH ("/usr/lib/ladspa:/usr/local/lib/ladspa")
 #define ENV_PATH_SEPARATOR (':')
 
 class 	WiredExternalPluginMgr
@@ -37,7 +37,7 @@ public:
 	
 	void			LoadPLugins(int Type);
 	map<int, wxString>	GetPluginsList();
-	list<wxString>		GetSortedPluginsList(const wxString& Separator = wxT("#"));
+	list<wxString>		GetSortedPluginsList(const wxString& Separator = "#");
 	void			SetMenuItemId(int ModuleId, int MenuItemId);
 	int			GetPluginType(int PluginId);
 	WiredDSSIGui		*CreatePluginFromMenu(int MenuItemId, PlugStartInfo &info);

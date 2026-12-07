@@ -12,8 +12,8 @@
 #include <map>
 using namespace std;
 
-#define STR_DSSI_DESCRIPTOR_FUNCTION_NAME wxT("dssi_descriptor")
-#define STR_LADSPA_DESCRIPTOR_FUNCTION_NAME wxT("ladspa_descriptor")
+#define STR_DSSI_DESCRIPTOR_FUNCTION_NAME "dssi_descriptor"
+#define STR_LADSPA_DESCRIPTOR_FUNCTION_NAME "ladspa_descriptor"
 
 class	WiredDSSIPlugin
 {

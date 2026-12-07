@@ -58,7 +58,7 @@ void s_nodeInfo::Set(const wxString &label, const wxString &extension, const wxF
 }
 
 MLTree::MLTree(wxWindow *MediaLibraryPanel, wxPoint p, wxSize s, long style)
-  : wxTreeCtrl(MediaLibraryPanel, MLTree_Selected, p, s, style), WiredDocument(wxT("MLTree"), NULL)
+  : wxTreeCtrl(MediaLibraryPanel, MLTree_Selected, p, s, style), WiredDocument("MLTree", NULL)
 {
   LOG;
   SetIndent(10);
@@ -75,12 +75,12 @@ MLTree::MLTree(wxWindow *MediaLibraryPanel, wxPoint p, wxSize s, long style)
   AssignImageList(images);
 
   /* Create basic nodes */
-  s_nodeInfo infos(LOCAL_NODE, wxT(""), wxT(""));
+  s_nodeInfo infos(LOCAL_NODE, "", "");
   wxTreeItemId itemTemp = AppendItem(_root, LOCAL_NODE_NAME);
   SetItemImage(itemTemp, 0);
   _nodes[itemTemp] = infos;
 
-  s_nodeInfo infos1(PROJECT_NODE, wxT(""), wxT(""));
+  s_nodeInfo infos1(PROJECT_NODE, "", "");
   itemTemp = AppendItem(_root, PROJECT_NODE_NAME);
   SetItemImage(itemTemp, 0);
   _nodes[itemTemp] = infos1;
@@ -138,12 +138,12 @@ void MLTree::SaveTreeSC(wxTreeItemId parent, SaveElement *parentElem, bool relat
 
     if (ItemHasChildren(item))
     {
-      currSaveElem->setKey(wxT("folder"));
-      currSaveElem->addAttribute(wxT("name"), text);
+      currSaveElem->setKey("folder");
+      currSaveElem->addAttribute("name", text);
       if(IsExpanded(item))
-        currSaveElem->addAttribute(wxT("is_expanded"), wxT("true"));
+        currSaveElem->addAttribute("is_expanded", "true");
       else
-        currSaveElem->addAttribute(wxT("is_expanded"), wxT("false"));
+        currSaveElem->addAttribute("is_expanded", "false");
 
       //call recursively on our children
       SaveTreeSC(item, currSaveElem, relativePath);
@@ -152,17 +152,17 @@ void MLTree::SaveTreeSC(wxTreeItemId parent, SaveElement *parentElem, bool relat
     {
       if (infos._extension.Cmp(wxT("")))
       {
-        currSaveElem->setKey(wxT("file"));
-        currSaveElem->addAttribute(wxT("name"), text);
-        currSaveElem->addAttribute(wxT("infos_label"), path.GetFullPath());
-        currSaveElem->addAttribute(wxT("infos_length"), infos._length);
-        currSaveElem->addAttribute(wxT("infos_ext"), infos._extension);
+        currSaveElem->setKey("file");
+        currSaveElem->addAttribute("name", text);
+        currSaveElem->addAttribute("infos_label", path.GetFullPath());
+        currSaveElem->addAttribute("infos_length", infos._length);
+        currSaveElem->addAttribute("infos_ext", infos._extension);
       }
       else
       {
-        currSaveElem->setKey(wxT("folder"));
-        currSaveElem->addAttribute(wxT("name"), text);
-        currSaveElem->addAttribute(wxT("is_expanded"), wxT("false"));
+        currSaveElem->setKey("folder");
+        currSaveElem->addAttribute("name", text);
+        currSaveElem->addAttribute("is_expanded", "false");
       }
     }
     item = GetNextChild(parent, cookie);
@@ -172,7 +172,7 @@ void MLTree::SaveTreeSC(wxTreeItemId parent, SaveElement *parentElem, bool relat
 void MLTree::OnSave(wxString filename)
 {
   LOG;
-  wxString	mlpath = wxString(saveCenter->getProjectPath().GetFullPath() + wxT("MediaLibrary/MLTree"));
+  wxString	mlpath = wxString(saveCenter->getProjectPath().GetFullPath() + "MediaLibrary/MLTree");
   cout << "le path de la ml : '" << mlpath.mb_str() << "'" << endl;
   SavePatch(mlpath, filename);
 }
@@ -266,10 +266,10 @@ void MLTree::LoadItem(wxTreeItemId parent, SaveElement *parentData)
     for (unsigned int i = 0; i < saveElemChildren.GetCount(); i++)
     {
         currSaveElem = saveElemChildren.Item(i);
-        if(currSaveElem->getKey() == wxT("folder"))
+        if(currSaveElem->getKey() == "folder")
         {
-            infos.Set(currSaveElem->getAttribute(wxT("name")), wxT(""), wxT(""));
-            if(currSaveElem->getAttribute(wxT("is_expanded")) == wxT("true"))
+            infos.Set(currSaveElem->getAttribute("name"), "", "");
+            if(currSaveElem->getAttribute("is_expanded") == "true")
                 expand = true;
             else
                 expand = false;
@@ -280,15 +280,15 @@ void MLTree::LoadItem(wxTreeItemId parent, SaveElement *parentData)
                 SetItemImage(next, 0);
             LoadItem(next, currSaveElem);
         }
-        else if (currSaveElem->getKey() == wxT("file"))
+        else if (currSaveElem->getKey() == "file")
         {
-            path = currSaveElem->getAttribute(wxT("infos_label"));
+            path = currSaveElem->getAttribute("infos_label");
             if (path.IsRelative())
                 path.MakeAbsolute(saveCenter->getAudioDir());
-            infos.Set(path.GetFullPath(), currSaveElem->getAttribute(wxT("infos_ext")), currSaveElem->getAttribute(wxT("infos_length")));
-            AddFile(parent, currSaveElem->getAttribute(wxT("name")), infos, false);
+            infos.Set(path.GetFullPath(), currSaveElem->getAttribute("infos_ext"), currSaveElem->getAttribute("infos_length"));
+            AddFile(parent, currSaveElem->getAttribute("name"), infos, false);
         }
-        if (parentData->getAttribute(wxT("is_expanded")) == wxT("true"))
+        if (parentData->getAttribute("is_expanded") == "true")
             Expand(parent);
     }
 }
@@ -331,8 +331,8 @@ void				MLTree::Load(SaveElementArray data)
 
  //  if (parent == GetRootItem())
 //     {
-//       XmlSession->MyStartElement(XmlSession, _("root"));
-//       XmlSession->MyWriteAttribute(XmlSession, _("name"), GetItemText(parent));
+//       XmlSession->MyStartElement(XmlSession, "root");
+//       XmlSession->MyWriteAttribute(XmlSession, "name", GetItemText(parent));
 //       XmlSession->MyEndElement(XmlSession);
 //     }
   while (item.IsOk())
@@ -342,8 +342,8 @@ void				MLTree::Load(SaveElementArray data)
 
       if (ItemHasChildren(item))
 	{
-	  XmlSession->MyStartElement(XmlSession, _("folder"));
-	  XmlSession->MyWriteAttribute(XmlSession, _("name"), text);
+	  XmlSession->MyStartElement(XmlSession, "folder");
+	  XmlSession->MyWriteAttribute(XmlSession, "name", text);
 	  SaveTree(XmlSession, item);
 	  XmlSession->MyEndElement(XmlSession);
 	}
@@ -351,15 +351,15 @@ void				MLTree::Load(SaveElementArray data)
 	{
 	  if (infos.extention.Cmp(wxT("")))
 	    {
-	      XmlSession->MyStartElement(XmlSession, _("file"));
-	      XmlSession->MyWriteAttribute(XmlSession, _("name"), text);
-	      XmlSession->MyWriteAttribute(XmlSession, _("ext"), infos.extention);
+	      XmlSession->MyStartElement(XmlSession, "file");
+	      XmlSession->MyWriteAttribute(XmlSession, "name", text);
+	      XmlSession->MyWriteAttribute(XmlSession, "ext", infos.extention);
 	      XmlSession->MyEndElement(XmlSession);
 	    }
 	  else
 	    {
-	      XmlSession->MyStartElement(XmlSession, _("folder"));
-	      XmlSession->MyWriteAttribute(XmlSession, _("name"), text);
+	      XmlSession->MyStartElement(XmlSession, "folder");
+	      XmlSession->MyWriteAttribute(XmlSession, "name", text);
 	      XmlSession->MyEndElement(XmlSession);
 	    }
 	}
@@ -383,7 +383,7 @@ void				MLTree::LoadTree(WiredSessionXml *XmlSession)
 
 void				MLTree::SaveML()
 {
-  CurrXmlSession = new WiredSessionXml(wxString(wxT(""), *wxConvCurrent));
+  CurrXmlSession = new WiredSessionXml(wxString("", *wxConvCurrent));
   CurrXmlSession->InitSaveML();
   SaveTree(CurrXmlSession, GetRootItem());
   CurrXmlSession->EndSaveML();
@@ -391,7 +391,7 @@ void				MLTree::SaveML()
 
 void				MLTree::LoadML()
 {
-  CurrXmlSession = new WiredSessionXml(wxString(wxT(""), *wxConvCurrent));
+  CurrXmlSession = new WiredSessionXml(wxString("", *wxConvCurrent));
   //CurrXmlSession->InitLoadML(STR_XMLFILE_ML);
   LoadTree(CurrXmlSession);
   //  CurrXmlSession->EndSaveML();
@@ -417,7 +417,7 @@ bool MLTree::LoadKnownExtensions()
   wxTextFile file(WiredSettings->ConfDir + EXT_FILE);
   wxString   l;
   wxString   *itemdata = NULL;
-  _filters = wxT("");
+  _filters = "";
   if (file.Open())
   {
     for (l = file.GetFirstLine(); ; l = file.GetNextLine())
@@ -428,7 +428,7 @@ bool MLTree::LoadKnownExtensions()
       {
         itemdata = new wxString(l.BeforeFirst('\t'));
         _Exts.push_back(*itemdata);
-        _filters += *itemdata + wxT(";");
+        _filters += *itemdata + ";";
       }
       if (file.Eof())
         break;
@@ -471,9 +471,9 @@ bool MLTree::IsTreeCollapsed()
 void MLTree::OnCreateDir()
 {
   LOG;
-  s_nodeInfo infos(_("New Directory"), wxT(""), wxT(""));
+  s_nodeInfo infos("New Directory", "", "");
   wxTreeItemId itemParent = GetSelection();
-  wxTreeItemId itemAdded = AppendItem(itemParent, _("New Directory"));
+  wxTreeItemId itemAdded = AppendItem(itemParent, "New Directory");
 
   SetItemImage(itemAdded, 0);
   _nodes[itemAdded] = infos;
@@ -484,7 +484,7 @@ void MLTree::OnCreateDir()
 wxTreeItemId MLTree::OnCreateDirName(wxString dirName, wxTreeItemId itemParent)
 {
   LOG;
-  s_nodeInfo        infos(dirName, wxT(""), wxT(""));
+  s_nodeInfo        infos(dirName, "", "");
   wxTreeItemId      itemAdded;
   wxTreeItemIdValue cookie;
   wxTreeItemId      itemSearch = GetFirstChild(itemParent, cookie);
@@ -537,7 +537,7 @@ void MLTree::DisplayInfos()
   _mouse_pos.y += 50;
   _mouse_pos.x += 30;
   // BAD Why a new (infos will be lost, delete impossible)
-  MLTreeInfos *infos = new MLTreeInfos(MediaLibraryPanel, wxPoint(2, _mouse_pos.y), wxSize(197, 100), wxCAPTION | wxMINIMIZE_BOX | wxMAXIMIZE_BOX | wxTHICK_FRAME, info);
+  MLTreeInfos *infos = new MLTreeInfos(MediaLibraryPanel, wxPoint(2, _mouse_pos.y), wxSize(197, 100), wxCAPTION | wxMINIMIZE_BOX | wxMAXIMIZE_BOX | wxBORDER_RAISED, info);
 }
 
 // When adding a file
@@ -780,13 +780,13 @@ void MLTree::OnAddOnNode(wxString FileToAdd, wxTreeItemId selection)
 void MLTree::ImportDir()
 {
   LOG;
-  wxDirDialog   dlg(this, _("Import directory"), wxGetCwd());
+  wxDirDialog   dlg(this, "Import directory", wxGetCwd());
   if (dlg.ShowModal() == wxID_OK)
   {
     wxString seldir = dlg.GetPath();
     this->OnAddDirectory(seldir);
     if (CheckEmptyDir(GetTreeItemIdFromLabel(LOCAL_NODE)) == 0)
-      wxMessageBox(wxT("This folder does not contain any allowed file."));
+      wxMessageBox("This folder does not contain any allowed file.");
   }
 }
 
@@ -889,7 +889,7 @@ wxString MLTree::getSelection(int flag)
                 temp = GetTreeItemStructFromId(selection[i]);
                 return (temp._label);
             }
-    return (wxT(""));
+    return ("");
 }
 
 // When removing an element
@@ -967,18 +967,18 @@ void MLTree::OnRightClick(wxMouseEvent& event)
   s_nodeInfo infos = GetTreeItemStructFromId(item);
   if (infos._extension.Cmp(wxT("")))
   {
-    myMenu.Append(ML_ID_MENU_INFOS, _("Infos"), _("Infos"));
-    myMenu.Append(ML_ID_MENU_PREVIEW, _("Preview"), _("Preview"));
-    myMenu.Append(ML_ID_MENU_INSERT, _("Insert"), _("Insert"));
-    myMenu.Append(ML_ID_MENU_EDIT, _("Edit"), _("Edit"));
+    myMenu.Append(ML_ID_MENU_INFOS, "Infos", "Infos");
+    myMenu.Append(ML_ID_MENU_PREVIEW, "Preview", "Preview");
+    myMenu.Append(ML_ID_MENU_INSERT, "Insert", "Insert");
+    myMenu.Append(ML_ID_MENU_EDIT, "Edit", "Edit");
     myMenu.AppendSeparator();
   }
   else
   {
-    myMenu.Append(ML_ID_MENU_CREATEDIR, _("New Directory"), _("New Directory"));
-    myMenu.Append(ML_ID_MENU_ADDDIR, _("Import Directory"), _("Import Directory"));
+    myMenu.Append(ML_ID_MENU_CREATEDIR, "New Directory", "New Directory");
+    myMenu.Append(ML_ID_MENU_ADDDIR, "Import Directory", "Import Directory");
   }
-  myMenu.Append(ML_ID_MENU_DELETE, _("Delete"), _("Delete"));
+  myMenu.Append(ML_ID_MENU_DELETE, "Delete", "Delete");
   PopupMenu(&myMenu);
 }
 
@@ -1037,7 +1037,7 @@ wxTreeItemId                    MLTree::Copy(wxTreeItemId item)
 
 
   infos = GetTreeItemStructFromId(item_to_drag);
-  if (infos._label != wxT(""))
+  if (infos._label != "")
     {
       if (infos._extension.Cmp(wxT("")))
 	{
@@ -1132,7 +1132,7 @@ void MLTree::OnLeftClick(wxMouseEvent &event)
   int x, y;
   s_nodeInfo infos = GetTreeItemStructFromId(item_to_drag);
 
-  if (infos._label != wxT(""))
+  if (infos._label != "")
   {
 	if (infos._extension.Cmp(wxT("")))
 	{

@@ -19,11 +19,11 @@ using namespace	std;
 
 void	MakeMidiFileName(wxString &filename, unsigned long seqTrackIndex)
 {
-  wxString ext = wxT("mid");
+  wxString ext = "mid";
 
   filename.Clear();
   filename << DEFAULT_MIDI_PATH << wxFileName::GetPathSeparator()
-    << DEFAULT_MIDI_NAME << seqTrackIndex << wxT(".") << ext;
+    << DEFAULT_MIDI_NAME << seqTrackIndex << "." << ext;
 }
 
 /*************************************************************************************/
@@ -169,7 +169,7 @@ MidiTrack::MidiTrack(vector<MidiEvent *> &evts, unsigned short PPQN, wxString fi
 
 MidiTrack::MidiTrack(unsigned long len, unsigned short PPQN)
 {
-  _filename = wxT("");
+  _filename = "";
   vector<MidiEvent *> evts;
   MaxPos = len;
   

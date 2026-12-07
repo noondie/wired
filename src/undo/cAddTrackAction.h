@@ -11,7 +11,7 @@
 #include "SequencerGui.h"
 #include "Track.h"
 
-#define	HISTORY_LABEL_ADD_TRACK_ACTION	_("AddTrackAction")
+#define	HISTORY_LABEL_ADD_TRACK_ACTION	"AddTrackAction"
 
 class				SequencerGui;
 

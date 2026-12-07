@@ -36,7 +36,9 @@
 #include "Mixer.h"
 #include "MidiThread.h"
 #include "PluginLoader.h"
+#ifdef __WXGTK__
 #include "WiredExternalPluginMgr.h"
+#endif
 #include "FileConversion.h"
 #include "Threads.h"
 #include "MediaLibrary.h"
@@ -61,14 +63,20 @@
 Rack			*RackPanel = NULL;
 SequencerGui		*SeqPanel = NULL;
 Sequencer		*Seq = NULL;
+#if !defined(__WXOSX__)
 WiredVideo		*WiredVideoObject = NULL;
+#endif
 AudioEngine		*Audio = NULL;
 Mixer			*Mix = NULL;
 AudioCenter		WaveCenter;
 Transport		*TransportPanel = NULL;
 PlugStartInfo		StartInfo;
 vector<PluginLoader *>	LoadedPluginsList;
+#ifdef __WXGTK__
 WiredExternalPluginMgr	*LoadedExternalPlugins = NULL;
+#else
+WiredExternalPluginMgr	*LoadedExternalPlugins = NULL;
+#endif
 MediaLibrary		*MediaLibraryPanel = NULL;
 FileConversion		*FileConverter = NULL;
 SettingWindow		*SettingsWin = NULL;
@@ -78,20 +86,22 @@ wxCondition		*SeqStopped = NULL;
 
 MainWindow::MainWindow(const wxString &title, const wxPoint &pos, const wxSize &size, WiredDocument *parent)
   : wxFrame((wxFrame *) NULL, wxID_ANY, title, pos, size,
-	    wxDEFAULT_FRAME_STYLE | wxWS_EX_PROCESS_IDLE | wxMAXIMIZE, wxT("wired")),
-    WiredDocument(wxT("MainWindow"), parent)
+	    wxDEFAULT_FRAME_STYLE | wxWS_EX_PROCESS_IDLE | wxMAXIMIZE, "wired"),
+    WiredDocument("MainWindow", parent)
 {
   LOG;
   wxFileName	path;
 
-  m_FrameTitle = wxT("wired");
+  m_FrameTitle = "wired";
   SeqTimer = NULL;
 
 #if wxUSE_STATUSBAR
   CreateStatusBar(2);
 #endif
+#ifdef __WXGTK__
   LoadedExternalPlugins = new WiredExternalPluginMgr();
-  LogWin = new wxLogWindow(this, wxT("Wired log"), false);
+#endif
+  LogWin = new wxLogWindow(this, "Wired log", false);
 
   try
     {
@@ -125,7 +135,9 @@ MainWindow::MainWindow(const wxString &title, const wxPoint &pos, const wxSize &
   MenuBar = new wxMenuBar;
   FileMenu = new wxMenu;
   EditMenu = new wxMenu;
+#if !defined(__WXOSX__)
   VideoMenu = new wxMenu;
+#endif
   UndoMenu = new wxMenu;
   RedoMenu = new wxMenu;
   SequencerMenu = new wxMenu;
@@ -138,80 +150,84 @@ MainWindow::MainWindow(const wxString &title, const wxPoint &pos, const wxSize &
 
   //calls exec... will *not* work on windows
 #ifdef __LINUX__
-  FileMenu->Append(MainWin_New, _("&Open Wizard\tCtrl-N"));
+  FileMenu->Append(MainWin_New, "&Open Wizard\tCtrl-N");
   FileMenu->AppendSeparator();
 #endif
-  FileMenu->Append(MainWin_ImportDir, _("&Import directory..."));
-  FileMenu->Append(MainWin_ImportWave, _("&Import Wave file..."));
-  FileMenu->Append(MainWin_ImportMIDI, _("Import &MIDI file..."));
-  FileMenu->Append(MainWin_ImportAKAI, _("Import A&KAI sample..."));
+  FileMenu->Append(MainWin_ImportDir, "&Import directory...");
+  FileMenu->Append(MainWin_ImportWave, "&Import Wave file...");
+  FileMenu->Append(MainWin_ImportMIDI, "Import &MIDI file...");
+  FileMenu->Append(MainWin_ImportAKAI, "Import A&KAI sample...");
   FileMenu->AppendSeparator();
-  FileMenu->Append(MainWin_Save, _("&Save\tCtrl-S"));
-  FileMenu->Append(MainWin_SaveAs, _("Save &as...\tF12"));
+  FileMenu->Append(MainWin_Save, "&Save\tCtrl-S");
+  FileMenu->Append(MainWin_SaveAs, "Save &as...\tF12");
   FileMenu->AppendSeparator();
-  FileMenu->Append(MainWin_ExportWave, _("E&xport Wave file..."));
-  FileMenu->Append(MainWin_ExportMIDI, _("Ex&port MIDI file..."));
+  FileMenu->Append(MainWin_ExportWave, "E&xport Wave file...");
+  FileMenu->Append(MainWin_ExportMIDI, "Ex&port MIDI file...");
   FileMenu->AppendSeparator();
   FileMenu->AppendSeparator();
-  FileMenu->Append(MainWin_SaveML, _("Save Media Library"));
-  FileMenu->Append(MainWin_LoadML, _("Load Media Library"));
+  FileMenu->Append(MainWin_SaveML, "Save Media Library");
+  FileMenu->Append(MainWin_LoadML, "Load Media Library");
   FileMenu->AppendSeparator();
-  FileMenu->Append(MainWin_Quit, _("&Quit\tCtrl-Q"));
+  FileMenu->Append(MainWin_Quit, "&Quit\tCtrl-Q");
 
   // add undo/redo before others menuitem
   InitUndoRedoMenuItems();
-  EditMenu->Append(MainWin_Cut, _("C&ut\tCtrl+X"));
-  EditMenu->Append(MainWin_Copy, _("&Copy\tCtrl+C"));
-  EditMenu->Append(MainWin_Paste, _("&Paste\tCtrl+V"));
+  EditMenu->Append(MainWin_Cut, "C&ut\tCtrl+X");
+  EditMenu->Append(MainWin_Copy, "&Copy\tCtrl+C");
+  EditMenu->Append(MainWin_Paste, "&Paste\tCtrl+V");
   EditMenu->AppendSeparator();
-  EditMenu->Append(MainWin_Delete, _("&Delete\tDel"));
-  EditMenu->Append(MainWin_SelectAll, _("Select &all\tCtrl+A"));
+  EditMenu->Append(MainWin_Delete, "&Delete\tDel");
+  EditMenu->Append(MainWin_SelectAll, "Select &all\tCtrl+A");
   EditMenu->AppendSeparator();
-  EditMenu->Append(MainWin_Settings, _("&Settings..."));
+  EditMenu->Append(MainWin_Settings, "&Settings...");
 
-  SequencerMenu->Append(MainWin_AddTrackAudio, _("&Add Audio Track"));
-  SequencerMenu->Append(MainWin_AddTrackMidi, _("Add &MIDI Track"));
-  SequencerMenu->Append(MainWin_DeleteTrack, _("&Delete Track (Backspace)"));
+  SequencerMenu->Append(MainWin_AddTrackAudio, "&Add Audio Track");
+  SequencerMenu->Append(MainWin_AddTrackMidi, "Add &MIDI Track");
+  SequencerMenu->Append(MainWin_DeleteTrack, "&Delete Track (Backspace)");
   SequencerMenu->AppendSeparator();
-  SequencerMenu->Append(MainWin_SoloTrack, _("&Toggle solo (Enter)"));
+  SequencerMenu->Append(MainWin_SoloTrack, "&Toggle solo (Enter)");
 
-  RacksMenu->Append(MainWin_DeleteRack, _("D&elete Rack"));
+  RacksMenu->Append(MainWin_DeleteRack, "D&elete Rack");
 
-  HelpMenu->Append(MainWin_IntHelp, _("&Show Integrated Help"));
-  HelpMenu->Append(MainWin_About, _("&About..."));
+  HelpMenu->Append(MainWin_IntHelp, "&Show Integrated Help");
+  HelpMenu->Append(MainWin_About, "&About...");
 
-  MediaLibraryMenu->Append(MainWin_MediaLibraryBeta, _("This feature is currently in alpha stage"));
+  MediaLibraryMenu->Append(MainWin_MediaLibraryBeta, "This feature is currently in alpha stage");
   MediaLibraryMenu->Enable(MainWin_MediaLibraryBeta, false);
-  MediaLibraryMenu->Append(MainWin_SaveML, _("&Save Media Library"));
-  MediaLibraryMenu->Append(MainWin_LoadML, _("&Load Media Library"));
+  MediaLibraryMenu->Append(MainWin_SaveML, "&Save Media Library");
+  MediaLibraryMenu->Append(MainWin_LoadML, "&Load Media Library");
 
+#if !defined(__WXOSX__)
   InitVideoMenuItems();
+#endif
 
-  WindowMenu->Append(MainWin_SwitchRack, _("Switch &Rack/Optional view"));
-  WindowMenu->Append(MainWin_SwitchSeq, _("Switch &Sequencer/Optional view"));
+  WindowMenu->Append(MainWin_SwitchRack, "Switch &Rack/Optional view");
+  WindowMenu->Append(MainWin_SwitchSeq, "Switch &Sequencer/Optional view");
   WindowMenu->AppendSeparator();
-  ItemShowMediaLibrary = WindowMenu->AppendCheckItem(MainWin_MediaLibraryShow, _("Show/&Hide MediaLibrary\tCtrl-M"));
+  ItemShowMediaLibrary = WindowMenu->AppendCheckItem(MainWin_MediaLibraryShow, "Show/&Hide MediaLibrary\tCtrl-M");
   WindowMenu->AppendSeparator();
-  ItemFloatingMediaLibrary = WindowMenu->AppendCheckItem(MainWin_FloatMediaLibrary, _("Floating &MediaLibrary"));
-  ItemFloatingTrans = WindowMenu->AppendCheckItem(MainWin_FloatTransport, _("Floating &Transport"));
-  ItemFloatingSeq = WindowMenu->AppendCheckItem(MainWin_FloatSequencer,_("Floating S&equencer"));
-  ItemFloatingRacks = WindowMenu->AppendCheckItem(MainWin_FloatRacks, _("Floating R&acks"));
+  ItemFloatingMediaLibrary = WindowMenu->AppendCheckItem(MainWin_FloatMediaLibrary, "Floating &MediaLibrary");
+  ItemFloatingTrans = WindowMenu->AppendCheckItem(MainWin_FloatTransport, "Floating &Transport");
+  ItemFloatingSeq = WindowMenu->AppendCheckItem(MainWin_FloatSequencer,"Floating S&equencer");
+  ItemFloatingRacks = WindowMenu->AppendCheckItem(MainWin_FloatRacks, "Floating R&acks");
   WindowMenu->AppendSeparator();
   ItemFullscreenToggle = WindowMenu->AppendCheckItem(MainWin_FullScreen,
-						     _("&Fullscreen"));
+						     "&Fullscreen");
   WindowMenu->AppendSeparator();
-  WindowMenu->AppendCheckItem(MainWin_ShowLog, _("&Log window"));
+  WindowMenu->AppendCheckItem(MainWin_ShowLog, "&Log window");
 
-  MenuBar->Append(FileMenu, _("&File"));
-  MenuBar->Append(EditMenu, _("&Edit"));
-  MenuBar->Append(SequencerMenu, _("&Sequencer"));
-  MenuBar->Append(RacksMenu, _("&Racks"));
-  MenuBar->Append(CreateInstrMenu, _("&Instruments"));
-  MenuBar->Append(CreateEffectMenu, _("Effec&ts"));
-  MenuBar->Append(MediaLibraryMenu, _("&MediaLibrary"));
-  MenuBar->Append(VideoMenu, _("&Video"));
-  MenuBar->Append(WindowMenu, _("&Window"));
-  MenuBar->Append(HelpMenu, _("&Help"));
+  MenuBar->Append(FileMenu, "&File");
+  MenuBar->Append(EditMenu, "&Edit");
+  MenuBar->Append(SequencerMenu, "&Sequencer");
+  MenuBar->Append(RacksMenu, "&Racks");
+  MenuBar->Append(CreateInstrMenu, "&Instruments");
+  MenuBar->Append(CreateEffectMenu, "Effec&ts");
+  MenuBar->Append(MediaLibraryMenu, "&MediaLibrary");
+#if !defined(__WXOSX__)
+  MenuBar->Append(VideoMenu, "&Video");
+#endif
+  MenuBar->Append(WindowMenu, "&Window");
+  MenuBar->Append(HelpMenu, "&Help");
 
   SetMenuBar(MenuBar);
 
@@ -282,7 +298,7 @@ MainWindow::MainWindow(const wxString &title, const wxPoint &pos, const wxSize &
   wxIcon wiredIcon;
   wxString iconPath;
 
-  iconPath << WiredSettings->DataDir << wxT("ihm/splash/icon-small.gif");
+  iconPath << WiredSettings->DataDir << "ihm/splash/icon-small.gif";
 
   if(wiredIcon.LoadFile(iconPath, wxBITMAP_TYPE_GIF))
     SetIcon(wiredIcon);
@@ -327,8 +343,8 @@ int			MainWindow::Init()
     {
       // avoid to flood user, he already knows he has a deprecated config!
       if (!WiredSettings->ConfIsDeprecated())
-	wxGetApp().AlertDialog(_("audio engine"),
-		    _("Could not open audio device : check that the device is not busy (used by another application) and that your audio settings are correct."));
+	wxGetApp().AlertDialog("audio engine",
+		    "Could not open audio device : check that the device is not busy (used by another application) and that your audio settings are correct.");
     }
   InitFileConverter();
 
@@ -536,7 +552,7 @@ void					MainWindow::InitFileConverter()
   // 	int i;
   // 	if (Audio->UserData->Sets->WorkingDir.empty())
   // 	  {
-  // 	    wxDirDialog dir(this, _("Choose the audio working directory"), wxFileName::GetCwd(), wxDD_NEW_DIR_BUTTON | wxCAPTION | wxSUNKEN_BORDER);
+  // 	    wxDirDialog dir(this, "Choose the audio working directory", wxFileName::GetCwd(), wxDD_NEW_DIR_BUTTON | wxCAPTION | wxSUNKEN_BORDER);
   // 	    if (dir.ShowModal() == wxID_OK)
   // 	      CurrentXmlSession->GetAudioDir() = dir.GetPath();
   // 	    else
@@ -564,11 +580,11 @@ void					MainWindow::InitUndoRedoMenuItems()
 {
   LOG;
 
-  EditMenu->Append(MainWin_UndoRedoBeta, _("Cancelling action is currently in alpha stage"));
+  EditMenu->Append(MainWin_UndoRedoBeta, "Cancelling action is currently in alpha stage");
   EditMenu->Enable(MainWin_UndoRedoBeta, false);
   EditMenu->AppendSeparator();
-  EditMenu->Insert(INDEX_MENUITEM_UNDO, MainWin_Undo, _("U&ndo"), UndoMenu);
-  EditMenu->Insert(INDEX_MENUITEM_REDO, MainWin_Redo, _("&Redo"), RedoMenu);
+  EditMenu->Insert(INDEX_MENUITEM_UNDO, MainWin_Undo, "U&ndo", UndoMenu);
+  EditMenu->Insert(INDEX_MENUITEM_REDO, MainWin_Redo, "&Redo", RedoMenu);
   EditMenu->AppendSeparator();
 
   // undo/redo has no action saved at initialization
@@ -576,20 +592,22 @@ void					MainWindow::InitUndoRedoMenuItems()
   EditMenu->Enable(MainWin_Redo, false);
 }
 
+#if !defined(__WXOSX__)
 void					MainWindow::InitVideoMenuItems()
 {
   LOG;
 
-  VideoMenu->Append(MainWin_VideoBeta, _("This feature is currently in alpha stage"));
+  VideoMenu->Append(MainWin_VideoBeta, "This feature is currently in alpha stage");
   VideoMenu->Enable(MainWin_VideoBeta, false);
-  VideoMenu->Append(MainWin_OpenVideo, _("&Open video"));
-  VideoMenu->Append(MainWin_CloseVideo, _("&Close video"));
-  VideoMenu->AppendCheckItem(MainWin_SeekVideo, _("&Seek with video playing"));
+  VideoMenu->Append(MainWin_OpenVideo, "&Open video");
+  VideoMenu->Append(MainWin_CloseVideo, "&Close video");
+  VideoMenu->AppendCheckItem(MainWin_SeekVideo, "&Seek with video playing");
 
   WiredVideoObject = new WiredVideo();
   VideoMenu->Enable(MainWin_OpenVideo, true);
   VideoMenu->Enable(MainWin_CloseVideo, false);
 }
+#endif
 
 void					MainWindow::OnClose(wxCloseEvent &event)
 {
@@ -599,7 +617,7 @@ void					MainWindow::OnClose(wxCloseEvent &event)
   vector<PluginLoader *>::iterator	k;
   int					res;
 
-  wxMessageDialog *msg = new wxMessageDialog(this, _("Save current session ?"), wxT("Wired"),
+  wxMessageDialog *msg = new wxMessageDialog(this, "Save current session ?", "Wired",
 					     wxYES_NO | wxCANCEL | wxICON_QUESTION | wxCENTRE);
   res = msg->ShowModal();
   msg->Hide();
@@ -668,8 +686,10 @@ void					MainWindow::OnClose(wxCloseEvent &event)
   delete LogWin;
 
   cout << "[MAINWIN] Unloading external plugins..." << endl;
+#ifdef __WXGTK__
   if (LoadedExternalPlugins)
     delete LoadedExternalPlugins;
+#endif
 
   cout << "[MAINWIN] Closing Media Library" << endl;
   if(MediaLibraryPanel)
@@ -704,7 +724,7 @@ bool					MainWindow::NewSession()
 {
   LOG;
   // an existing session is opened, we'll ask for confirmation
-  wxMessageDialog			msg(this, _("Save current session ?"), wxT("Wired"),
+  wxMessageDialog			msg(this, "Save current session ?", "Wired",
 					    wxYES_NO | wxCANCEL | wxICON_QUESTION);
   int					res;
 
@@ -759,7 +779,7 @@ void					MainWindow::CleanChildren()
 void					MainWindow::OnOpen(wxCommandEvent &event)
 {
   LOG;
-  wxDirDialog	dirDialog(NULL, _("Select a project folder"),
+  wxDirDialog	dirDialog(NULL, "Select a project folder",
 			  saveCenter->getProjectPath().GetPath());
 
   if (dirDialog.ShowModal() == wxID_OK)
@@ -781,7 +801,7 @@ void					MainWindow::OnSave(wxCommandEvent &event)
 void					MainWindow::OnSaveAs(wxCommandEvent &event)
 {
   LOG;
-  wxDirDialog	dirDialog(NULL, _("Select a project folder"),
+  wxDirDialog	dirDialog(NULL, "Select a project folder",
 			  saveCenter->getProjectPath().GetPath());
 
   if(dirDialog.ShowModal() == wxID_OK)
@@ -796,7 +816,7 @@ void					MainWindow::OnSaveAs(wxCommandEvent &event)
 void MainWindow::OnImportWave(wxCommandEvent &event)
 {
   LOG;
-  wxFileDialog dlg(this, _("Loading sound file"), wxT(""), wxT(""), WIRED_SUPPORTED_SNDFILES, wxMULTIPLE);
+  wxFileDialog dlg(this, "Loading sound file", "", "", WIRED_SUPPORTED_SNDFILES, wxFD_MULTIPLE);
   if (dlg.ShowModal() == wxID_OK)
   {
     wxArrayString paths;
@@ -817,13 +837,13 @@ void MainWindow::OnImportWave(wxCommandEvent &event)
 void MainWindow::OnImportMIDI(wxCommandEvent &event)
 {
   LOG;
-  wxFileDialog dlg(this, _("Import MIDI file"), wxT(""), wxT(""), _("Midi file (*.mid)|*.mid"));
+  wxFileDialog dlg(this, "Import MIDI file", "", "", "Midi file (*.mid)|*.mid");
   if (dlg.ShowModal() == wxID_OK)
   {
     wxString selfile = dlg.GetPath();
 
     cout << "[MAINWIN] Users imports MIDI file : " << selfile.mb_str() << endl;
-    wxProgressDialog Progress(_("Loading midi file"), _("Please wait..."), 100,
+    wxProgressDialog Progress("Loading midi file", "Please wait...", 100,
       this, wxPD_AUTO_HIDE | wxPD_CAN_ABORT | wxPD_REMAINING_TIME);
     Progress.Update(1);
     cImportMidiAction* action = new cImportMidiAction(selfile, eMidiTrack);
@@ -842,11 +862,11 @@ void					MainWindow::OnImportAKAI(wxCommandEvent &event)
 {
   LOG;
   //TransportPanel->OnStop(event);
-  wxFileDialog dlg(this, _("Import AKAI samples"));
+  wxFileDialog dlg(this, "Import AKAI samples");
   if (dlg.ShowModal() == wxID_OK)
   {
     wxString selfile = dlg.GetPath();
-    wxProgressDialog Progress(_("Loading midi file"), _("Please wait..."), 100,
+    wxProgressDialog Progress("Loading midi file", "Please wait...", 100,
       this, wxPD_AUTO_HIDE | wxPD_CAN_ABORT | wxPD_REMAINING_TIME);
     Progress.Update(1);
     cImportAkaiAction* action = new cImportAkaiAction(selfile, eAudioTrack);
@@ -897,18 +917,18 @@ void MainWindow::OnExportWave(wxCommandEvent &event)
 
   if (total <= 0)
   {
-    wxMessageDialog msg(this, _("Please correctly place the Left and Right markers"), wxT("Wired"), wxOK | wxICON_EXCLAMATION | wxCENTRE);
+    wxMessageDialog msg(this, "Please correctly place the Left and Right markers", "Wired", wxOK | wxICON_EXCLAMATION | wxCENTRE);
     msg.ShowModal();
     return;
   }
-  wxFileDialog dlg(this, _("Exporting sound file"), wxT(""), wxT(""), wxT(""), wxSAVE);
+  wxFileDialog dlg(this, "Exporting sound file", "", "", "", wxFD_SAVE);
   if (dlg.ShowModal() == wxID_OK)
   {
     wxString selfile = dlg.GetPath();
     wxFileName f(selfile);
     if (f.GetExt().IsEmpty())
     {
-      f.SetExt(wxT("wav"));
+      f.SetExt("wav");
       selfile = f.GetFullPath();
     }
     cout << "[MAINWIN] User exports " << selfile.mb_str() << endl;
@@ -917,7 +937,7 @@ void MainWindow::OnExportWave(wxCommandEvent &event)
       cout << "[MAINWIN] Export canceled by user " << endl;
       return;
     }
-    wxProgressDialog Progress(_("Exporting mix"), _("Please wait..."), (int)Seq->EndLoopPos * 1000, this,
+    wxProgressDialog Progress("Exporting mix", "Please wait...", (int)Seq->EndLoopPos * 1000, this,
       wxPD_CAN_ABORT | wxPD_REMAINING_TIME | wxPD_AUTO_HIDE |
       wxPD_APP_MODAL | wxPD_ELAPSED_TIME | wxPD_ESTIMATED_TIME);
     bool done = false;
@@ -935,7 +955,7 @@ void MainWindow::OnExportWave(wxCommandEvent &event)
 void MainWindow::OnExportMIDI(wxCommandEvent &event)
 {
   LOG;
-  wxFileDialog dlg(this, _("Export MIDI file"), wxT(""), wxT(""), _("Midi file (*.mid)|*.mid"), wxSAVE);
+  wxFileDialog dlg(this, "Export MIDI file", "", "", "Midi file (*.mid)|*.mid", wxFD_SAVE);
   if (dlg.ShowModal() == wxID_OK)
   {
     wxString selfile = dlg.GetPath();
@@ -1006,12 +1026,13 @@ void					MainWindow::LoadExternalPlugins()
   int							PluginId;
   long							LongPluginId;
   wxString						PluginName;
-  wxString						Sep(wxT("#"));
+  wxString						Sep("#");
 
   CreateDSSIInstrMenu = NULL;
   CreateLADSPAInstrMenu = NULL;
   CreateDSSIEffectMenu = NULL;
   CreateLADSPAEffectMenu = NULL;
+#ifdef __WXGTK__
   LoadedExternalPlugins->LoadPLugins(TYPE_PLUGINS_DSSI | TYPE_PLUGINS_LADSPA);
   LoadedExternalPlugins->SetStartInfo(StartInfo);
   PluginsList = LoadedExternalPlugins->GetSortedPluginsList(Sep);
@@ -1029,11 +1050,13 @@ void					MainWindow::LoadExternalPlugins()
 					   AddPluginMenuItem(PluginInfo, PluginInfo & TYPE_PLUGINS_EFFECT, PluginName));
     }
   cout << "[MAINWIN] Loaded " << PluginsList.size() << " external plugins" << endl;
+#endif
 }
 
 int						MainWindow::AddPluginMenuItem(int Type, bool IsEffect, const wxString& MenuName)
 {
   LOG;
+#ifdef __WXGTK__
   int					Id = PluginMenuIndexCount++;
   wxMenuItem			*NewItem;
 
@@ -1044,7 +1067,7 @@ int						MainWindow::AddPluginMenuItem(int Type, bool IsEffect, const wxString& 
 	  if (!CreateDSSIEffectMenu)
 	    {
 	      CreateDSSIEffectMenu = new wxMenu();
-	      CreateEffectMenu->Append(Id, wxT("DSSI"), CreateDSSIEffectMenu);
+	      CreateEffectMenu->Append(Id, "DSSI", CreateDSSIEffectMenu);
 	      Id = PluginMenuIndexCount++;
 	    }
 	  NewItem = CreateDSSIEffectMenu->Append(Id, MenuName);
@@ -1054,7 +1077,7 @@ int						MainWindow::AddPluginMenuItem(int Type, bool IsEffect, const wxString& 
 	  if (!CreateLADSPAEffectMenu)
 	    {
 	      CreateLADSPAEffectMenu = new wxMenu();
-	      CreateEffectMenu->Append(Id, wxT("LADSPA"), CreateLADSPAEffectMenu);
+	      CreateEffectMenu->Append(Id, "LADSPA", CreateLADSPAEffectMenu);
 	      Id = PluginMenuIndexCount++;
 	    }
 	  NewItem = CreateLADSPAEffectMenu->Append(Id, MenuName);
@@ -1067,7 +1090,7 @@ int						MainWindow::AddPluginMenuItem(int Type, bool IsEffect, const wxString& 
 	  if (!CreateDSSIInstrMenu)
 	    {
 	      CreateDSSIInstrMenu = new wxMenu();
-	      CreateInstrMenu->Append(Id, wxT("DSSI"), CreateDSSIInstrMenu);
+	      CreateInstrMenu->Append(Id, "DSSI", CreateDSSIInstrMenu);
 	      Id = PluginMenuIndexCount++;
 	    }
 	  NewItem = CreateDSSIInstrMenu->Append(Id, MenuName);
@@ -1077,7 +1100,7 @@ int						MainWindow::AddPluginMenuItem(int Type, bool IsEffect, const wxString& 
 	  if (!CreateLADSPAInstrMenu)
 	    {
 	      CreateLADSPAInstrMenu = new wxMenu();
-	      CreateInstrMenu->Append(Id, wxT("LADSPA"), CreateLADSPAInstrMenu);
+	      CreateInstrMenu->Append(Id, "LADSPA", CreateLADSPAInstrMenu);
 	      Id = PluginMenuIndexCount++;
 	    }
 	  NewItem = CreateLADSPAInstrMenu->Append(Id, MenuName);
@@ -1088,6 +1111,9 @@ int						MainWindow::AddPluginMenuItem(int Type, bool IsEffect, const wxString& 
 	    (wxObjectEventFunction)(wxEventFunction)
 	    (wxCommandEventFunction)&MainWindow::OnCreateExternalPlugin);
   return Id;
+#else
+  return -1;
+#endif
 }
 
 void					MainWindow::CreatePluginFromUniqueId(wxString UniqueId,
@@ -1109,11 +1135,12 @@ void					MainWindow::CreatePluginFromUniqueId(wxString UniqueId,
 	return;
       }
 
+#ifdef __WXGTK__
   // if it's a bad UniqueId, we search from its name
   // basically it will be an external plugin
   list<wxString>::iterator		IterPluginsList;
   list<wxString>			PluginsList;
-  wxString				Sep(wxT("#"));
+  wxString				Sep("#");
   wxString				PluginName;
   long					PluginId;
 
@@ -1132,11 +1159,13 @@ void					MainWindow::CreatePluginFromUniqueId(wxString UniqueId,
 	    }
 	}
     }
+#endif
 }
 
 void					MainWindow::OnCreateExternalPlugin(wxCommandEvent &event)
 {
   LOG;
+#ifdef __WXGTK__
   if (LoadedExternalPlugins)
     {
       cout << "[MAINWIN] Creating rack for plugin id :" << event.GetId() << endl;
@@ -1145,6 +1174,7 @@ void					MainWindow::OnCreateExternalPlugin(wxCommandEvent &event)
       LoadedPluginsList.push_back(NewPlugin);
       cActionManager::Global().AddEffectAction(&StartInfo, NewPlugin, true);
     }
+#endif
 }
 
 void					MainWindow::OnCreateRackClick(wxCommandEvent &event)
@@ -1222,7 +1252,7 @@ wxFrame					*MainWindow::FloatTransport()
       BottomSizer->Detach(TransportPanel);
       BottomSizer->Layout();
 
-      TransportFrame = new FloatingFrame(0x0, -1, _("Transport"), TransportPanel->GetPosition(),
+      TransportFrame = new FloatingFrame(0x0, -1, "Transport", TransportPanel->GetPosition(),
 					 TransportPanel->GetSize(), TransportPanel->GetParent(),
 					 ItemFloatingTrans, MainWin_FloatTransport);
       TransportPanel->Reparent(TransportFrame);
@@ -1258,7 +1288,7 @@ wxFrame					*MainWindow::FloatSequencer()
       else
 	BottomSizer->Detach(SeqPanel);
 
-      SequencerFrame = new FloatingFrame(0x0, -1, _("Sequencer"), SeqPanel->GetPosition(),
+      SequencerFrame = new FloatingFrame(0x0, -1, "Sequencer", SeqPanel->GetPosition(),
 					 SeqPanel->GetSize(), SeqPanel->GetParent(),
 					 ItemFloatingSeq, MainWin_FloatSequencer);
       SeqPanel->Reparent(SequencerFrame);
@@ -1309,7 +1339,7 @@ wxFrame					*MainWindow::FloatRack()
       else
 	BottomSizer->Detach(RackPanel);
 
-      RackFrame = new FloatingFrame(0x0, -1, _("Racks"), RackPanel->GetPosition(),
+      RackFrame = new FloatingFrame(0x0, -1, "Racks", RackPanel->GetPosition(),
 				    RackPanel->GetSize(), RackPanel->GetParent(),
 				    ItemFloatingRacks, MainWin_FloatRacks);
       RackPanel->Reparent(RackFrame);
@@ -1356,7 +1386,7 @@ void					MainWindow::ShowMediaLibrary(panelState show)
 	  // force size to be large enough
 	  size.SetWidth(200);
 	  size.SetHeight(400);
-	  MediaLibraryFrame = new FloatingFrame(0x0, -1, _("MediaLibrary"),
+	  MediaLibraryFrame = new FloatingFrame(0x0, -1, "MediaLibrary",
 						MediaLibraryPanel->GetPosition(),
 						size, MediaLibraryPanel->GetParent(),
 						ItemFloatingMediaLibrary, MainWin_FloatMediaLibrary);
@@ -1573,12 +1603,13 @@ void					MainWindow::OnSettings(wxCommandEvent &event)
 	{
 	  // avoid to flood user, he already knows he has a deprecated config!
 	  if (!WiredSettings->ConfIsDeprecated())
-	    wxGetApp().AlertDialog(_("audio engine"),
-			_("Could not open audio device : check that the device is not busy (used by another application) and that your audio settings are correct."));
+	    wxGetApp().AlertDialog("audio engine",
+			"Could not open audio device : check that the device is not busy (used by another application) and that your audio settings are correct.");
 	}
     }
 }
 
+#if !defined(__WXOSX__)
 void					MainWindow::OnOpenVideo(wxCommandEvent &event)
 {
   LOG;
@@ -1607,6 +1638,7 @@ void					MainWindow::OnSeekVideo(wxCommandEvent &event)
   else
     WiredVideoObject->Stop();
 }
+#endif
 
 void					MainWindow::SetSelectedSolo(wxCommandEvent &event)
 {
@@ -1696,7 +1728,7 @@ void					MainWindow::CreateUndoRedoMenus(wxMenu *callingMenu)
 	{
 	  tmpString = wxString((*iter)->label);
 	  if (count == 0)
-	    tmpString += wxT("\tCtrl+Z");
+	    tmpString += "\tCtrl+Z";
 	  insertedMenuItem = undoMenu->Append((*iter)->id, tmpString);
 	  Connect((*iter)->id, wxEVT_COMMAND_MENU_SELECTED, (wxObjectEventFunction)(wxEventFunction)
 		  (wxCommandEventFunction)&MainWindow::OnUndo);
@@ -1705,7 +1737,7 @@ void					MainWindow::CreateUndoRedoMenus(wxMenu *callingMenu)
 	{
 	  tmpString = wxString((*iter)->label);
 	  if (separatorIndex == 0)
-	    tmpString += wxT("\tCtrl+Shift+Z");
+	    tmpString += "\tCtrl+Shift+Z";
 	  insertedMenuItem = redoMenu->Append((*iter)->id, tmpString);
 	  Connect((*iter)->id, wxEVT_COMMAND_MENU_SELECTED, (wxObjectEventFunction)(wxEventFunction)
 		  (wxCommandEventFunction)&MainWindow::OnRedo);
@@ -1758,7 +1790,7 @@ void					MainWindow::OnAbout(wxCommandEvent &event)
   LOG;
   wxBitmap aboutbtm;
   if (aboutbtm.LoadFile(wxString(WiredSettings->DataDir +
-				 wxString(wxT("ihm/splash/about.png"))),
+				 wxString("ihm/splash/about.png")),
 			wxBITMAP_TYPE_PNG))
     {
       // splash screen delete itself at timeout
@@ -1900,7 +1932,7 @@ void					MainWindow::OnIdle(wxIdleEvent &WXUNUSED(event))
 	{
 	  Size = Size.GetValue() / 1024 / 1024;
 
-	  label = _("Free memory : ") + Size.ToString() + wxT("MB");
+	  label = "Free memory : " + Size.ToString() + "MB";
 	  SetStatusText(label, pos++);
 	}
 
@@ -1910,7 +1942,7 @@ void					MainWindow::OnIdle(wxIdleEvent &WXUNUSED(event))
 	  Total = Total.GetValue() / 1024 / 1024;
 	  Free = Free.GetValue() / 1024 / 1024;
 
-	  label = _("Left space on drive : ") + Free.ToString() + wxT("/") + Total.ToString() + wxT("MB");
+	  label = "Left space on drive : " + Free.ToString() + "/" + Total.ToString() + "MB";
 	  SetStatusText(label, pos++);
 	}
     }
@@ -1934,79 +1966,79 @@ void		MainWindow::Save()
   wxSize	size;
   wxPoint	pos;
 
-  saveElem = new SaveElement(wxT("MainWindow"), wxT(""));
+  saveElem = new SaveElement("MainWindow", "");
   size = MainWin->GetSize();
   pos = MainWin->GetPosition();
   if (IsFullScreen())
     {
-      saveElem->addAttribute(wxT("Width"), WindowSize.GetWidth());
-      saveElem->addAttribute(wxT("Height"), WindowSize.GetHeight());
-      saveElem->addAttribute(wxT("Pos_x"), WindowPos.x);
-      saveElem->addAttribute(wxT("Pos_y"), WindowPos.y);
+      saveElem->addAttribute("Width", WindowSize.GetWidth());
+      saveElem->addAttribute("Height", WindowSize.GetHeight());
+      saveElem->addAttribute("Pos_x", WindowPos.x);
+      saveElem->addAttribute("Pos_y", WindowPos.y);
     }
   else
     {
-      saveElem->addAttribute(wxT("Width"), size.GetWidth());
-      saveElem->addAttribute(wxT("Height"), size.GetHeight());
-      saveElem->addAttribute(wxT("Pos_x"), pos.x);
-      saveElem->addAttribute(wxT("Pos_y"), pos.y);
+      saveElem->addAttribute("Width", size.GetWidth());
+      saveElem->addAttribute("Height", size.GetHeight());
+      saveElem->addAttribute("Pos_x", pos.x);
+      saveElem->addAttribute("Pos_y", pos.y);
     }
   saveDocData(saveElem);
 
-  saveElem = new SaveElement(wxT("SwitchView"), wxT(""));
-  saveElem->addAttribute(wxT("RackModeView"), RackModeView);
-  saveElem->addAttribute(wxT("SeqModeView"), SeqModeView);
+  saveElem = new SaveElement("SwitchView", "");
+  saveElem->addAttribute("RackModeView", RackModeView);
+  saveElem->addAttribute("SeqModeView", SeqModeView);
   saveDocData(saveElem);
 
-  saveElem = new SaveElement(wxT("FullScreen"), IsFullScreen());
+  saveElem = new SaveElement("FullScreen", IsFullScreen());
   saveDocData(saveElem);
 
   size = MediaLibraryPanel->GetSize();
   if (MediaLibraryFrame)
     pos = MediaLibraryFrame->GetPosition();
-  saveElem = new SaveElement(wxT("MediaLibrary"), wxT(""));
-  saveElem->addAttribute(wxT("Show"), MediaLibraryPanel->IsVisible());
-  saveElem->addAttribute(wxT("floating"), MediaLibraryPanel->IsFloating());
-  saveElem->addAttribute(wxT("Width"), size.GetWidth());
-  saveElem->addAttribute(wxT("Height"), size.GetHeight());
-  saveElem->addAttribute(wxT("Pos_x"), pos.x);
-  saveElem->addAttribute(wxT("Pos_y"), pos.y);
-  saveElem->addAttribute(wxT("SashPos"), splitVert->GetSashPosition());
+  saveElem = new SaveElement("MediaLibrary", "");
+  saveElem->addAttribute("Show", MediaLibraryPanel->IsVisible());
+  saveElem->addAttribute("floating", MediaLibraryPanel->IsFloating());
+  saveElem->addAttribute("Width", size.GetWidth());
+  saveElem->addAttribute("Height", size.GetHeight());
+  saveElem->addAttribute("Pos_x", pos.x);
+  saveElem->addAttribute("Pos_y", pos.y);
+  saveElem->addAttribute("SashPos", splitVert->GetSashPosition());
   saveDocData(saveElem);
 
   size = TransportPanel->GetSize();
   if (TransportFrame)
     pos = TransportFrame->GetPosition();
-  saveElem = new SaveElement(wxT("Transport"), wxT(""));
-  saveElem->addAttribute(wxT("Floating"), (WindowMenu->IsChecked(MainWin_FloatTransport)));
-  saveElem->addAttribute(wxT("Width"), size.GetWidth());
-  saveElem->addAttribute(wxT("Height"), size.GetHeight());
-  saveElem->addAttribute(wxT("Pos_x"), pos.x);
-  saveElem->addAttribute(wxT("Pos_y"), pos.y);
+  saveElem = new SaveElement("Transport", "");
+  saveElem->addAttribute("Floating", (WindowMenu->IsChecked(MainWin_FloatTransport)));
+  saveElem->addAttribute("Width", size.GetWidth());
+  saveElem->addAttribute("Height", size.GetHeight());
+  saveElem->addAttribute("Pos_x", pos.x);
+  saveElem->addAttribute("Pos_y", pos.y);
   saveDocData(saveElem);
 
   size = SeqPanel->GetSize();
   if (SequencerFrame)
     pos = SequencerFrame->GetPosition();
-  saveElem = new SaveElement(wxT("Sequencer"), wxT(""));
-  saveElem->addAttribute(wxT("Floating"), (WindowMenu->IsChecked(MainWin_FloatSequencer)));
-  saveElem->addAttribute(wxT("Width"), size.GetWidth());
-  saveElem->addAttribute(wxT("Height"), size.GetHeight());
-  saveElem->addAttribute(wxT("Pos_x"), pos.x);
-  saveElem->addAttribute(wxT("Pos_y"), pos.y);
-  saveElem->addAttribute(wxT("SashPos"), split->GetSashPosition());
+  saveElem = new SaveElement("Sequencer", "");
+  saveElem->addAttribute("Floating", (WindowMenu->IsChecked(MainWin_FloatSequencer)));
+  saveElem->addAttribute("Width", size.GetWidth());
+  saveElem->addAttribute("Height", size.GetHeight());
+  saveElem->addAttribute("Pos_x", pos.x);
+  saveElem->addAttribute("Pos_y", pos.y);
+  saveElem->addAttribute("SashPos", split->GetSashPosition());
   saveDocData(saveElem);
 
   size = RackPanel->GetSize();
   if (RackFrame)
     pos = RackFrame->GetPosition();
-  saveElem = new SaveElement(wxT("Rack"), wxT(""));
-  saveElem->addAttribute(wxT("Floating"), (WindowMenu->IsChecked(MainWin_FloatRacks)));
-  saveElem->addAttribute(wxT("Width"), size.GetWidth());
-  saveElem->addAttribute(wxT("Height"), size.GetHeight());
-  saveElem->addAttribute(wxT("Pos_x"), pos.x);
-  saveElem->addAttribute(wxT("Pos_y"), pos.y);
-  saveElem->addAttribute(wxT("SashPos"), split->GetSashPosition());
+  saveElem = new SaveElement("Rack", "");
+  saveElem->addAttribute("Floating", (WindowMenu->IsChecked(MainWin_FloatRacks)));
+  saveElem->addAttribute("Width", size.GetWidth());
+  saveElem->addAttribute("Height", size.GetHeight());
+  saveElem->addAttribute("Pos_x", pos.x);
+  saveElem->addAttribute("Pos_y", pos.y);
+  saveElem->addAttribute("SashPos", split->GetSashPosition());
   saveDocData(saveElem);
 }
 
@@ -2047,40 +2079,40 @@ void		MainWindow::Load(SaveElementArray data)
 
    for (i = 0; i < data.GetCount(); i++)
      {
-       if (data[i]->getKey() == wxT("MainWindow"))
+       if (data[i]->getKey() == "MainWindow")
 	 {
-	   pos.x = data[i]->getAttributeInt(wxT("Pos_x"));
-	   pos.y = data[i]->getAttributeInt(wxT("Pos_y"));
-	   MainWin->SetSize(data[i]->getAttributeInt(wxT("Width")),
-			    data[i]->getAttributeInt(wxT("Height")));
+	   pos.x = data[i]->getAttributeInt("Pos_x");
+	   pos.y = data[i]->getAttributeInt("Pos_y");
+	   MainWin->SetSize(data[i]->getAttributeInt("Width"),
+			    data[i]->getAttributeInt("Height"));
            MainWin->SetPosition(pos);
          }
 
-       else if (data[i]->getKey() == wxT("SwitchView"))
+       else if (data[i]->getKey() == "SwitchView")
 	 {
-	   if (!(data[i]->getAttributeInt(wxT("RackModeView")) == RackModeView))
+	   if (!(data[i]->getAttributeInt("RackModeView") == RackModeView))
 	     MainWin->SwitchRackOptView();
-	   if (!(data[i]->getAttributeInt(wxT("SeqModeView")) == SeqModeView))
+	   if (!(data[i]->getAttributeInt("SeqModeView") == SeqModeView))
 	     MainWin->SwitchSeqOptView();
 	 }
 
-       else if (data[i]->getKey() == wxT("FullScreen"))
+       else if (data[i]->getKey() == "FullScreen")
 	 {
 	   if (data[i]->getValueInt() == 1)
 	     ShowFullScreen(!IsFullScreen(), wxFULLSCREEN_NOBORDER|wxFULLSCREEN_NOCAPTION );
 	 }
 
-       else if (data[i]->getKey() == wxT("MediaLibrary"))
+       else if (data[i]->getKey() == "MediaLibrary")
 	 {
 	   isFloating = MediaLibraryPanel->IsFloating();
-           if (data[i]->getAttributeInt(wxT("Show")) == 1)
+           if (data[i]->getAttributeInt("Show") == 1)
 	     {
 	       if (!MediaLibraryPanel->IsVisible())
 		 {
 		   ShowMediaLibrary(panelShow);
 		   ItemShowMediaLibrary->Check(true);
 		 }
-	       splitVert->SetSashPosition(data[i]->getAttributeInt(wxT("SashPos")));
+	       splitVert->SetSashPosition(data[i]->getAttributeInt("SashPos"));
 	     }
 	   else
 	     {
@@ -2090,18 +2122,18 @@ void		MainWindow::Load(SaveElementArray data)
 		   ItemShowMediaLibrary->Check(false);
 		 }
 	     }
-	   if (data[i]->getAttributeInt(wxT("floating")) == 1)
+	   if (data[i]->getAttributeInt("floating") == 1)
 	     {
 	       if (!isFloating)
 		 {
 		   ShowMediaLibrary(panelShowInWindow);
 		   ItemFloatingMediaLibrary->Check(true);
 		 }
-	       pos.x = data[i]->getAttributeInt(wxT("Pos_x"));
-	       pos.y = data[i]->getAttributeInt(wxT("Pos_y"));
+	       pos.x = data[i]->getAttributeInt("Pos_x");
+	       pos.y = data[i]->getAttributeInt("Pos_y");
 	       MediaLibraryFrame->SetPosition(pos);
-	       MediaLibraryFrame->SetSize(data[i]->getAttributeInt(wxT("Width")),
-					  data[i]->getAttributeInt(wxT("Height")));
+	       MediaLibraryFrame->SetSize(data[i]->getAttributeInt("Width"),
+					  data[i]->getAttributeInt("Height"));
 	     }
 	   else
 	     {
@@ -2109,43 +2141,43 @@ void		MainWindow::Load(SaveElementArray data)
 		 {
 		   ShowMediaLibrary(panelHideFromWindow);
 		   ItemFloatingMediaLibrary->Check(false);
-		   splitVert->SetSashPosition(data[i]->getAttributeInt(wxT("SashPos")));
+		   splitVert->SetSashPosition(data[i]->getAttributeInt("SashPos"));
 		 }
 	     }
 	 }
 
-       else if (data[i]->getKey() == wxT("Transport"))
+       else if (data[i]->getKey() == "Transport")
 	 {
 	   wxCommandEvent evtFloatTrans(wxEVT_COMMAND_MENU_SELECTED, MainWin_FloatTransport);
-	   SwitchDockedFloat(WindowMenu->IsChecked(MainWin_FloatTransport), data[i]->getAttributeInt(wxT("Floating")),
+	   SwitchDockedFloat(WindowMenu->IsChecked(MainWin_FloatTransport), data[i]->getAttributeInt("Floating"),
 			     evtFloatTrans,
-			     wxPoint(data[i]->getAttributeInt(wxT("Pos_x")), data[i]->getAttributeInt(wxT("Pos_y"))),
-			     wxSize(data[i]->getAttributeInt(wxT("Width")), data[i]->getAttributeInt(wxT("Height"))),
+			     wxPoint(data[i]->getAttributeInt("Pos_x"), data[i]->getAttributeInt("Pos_y")),
+			     wxSize(data[i]->getAttributeInt("Width"), data[i]->getAttributeInt("Height")),
 			     MainWin_FloatTransport, (wxFrame *) TransportFrame, &MainWindow::FloatTransport);
 	 }
 
-       else if (data[i]->getKey() == wxT("Sequencer"))
+       else if (data[i]->getKey() == "Sequencer")
 	 {
 	   wxCommandEvent evtFloatSeq(wxEVT_COMMAND_MENU_SELECTED, MainWin_FloatSequencer);
-	   SwitchDockedFloat(WindowMenu->IsChecked(MainWin_FloatSequencer), data[i]->getAttributeInt(wxT("Floating")),
+	   SwitchDockedFloat(WindowMenu->IsChecked(MainWin_FloatSequencer), data[i]->getAttributeInt("Floating"),
                              evtFloatSeq,
-                             wxPoint(data[i]->getAttributeInt(wxT("Pos_x")), data[i]->getAttributeInt(wxT("Pos_y"))),
-                             wxSize(data[i]->getAttributeInt(wxT("Width")), data[i]->getAttributeInt(wxT("Height"))),
+                             wxPoint(data[i]->getAttributeInt("Pos_x"), data[i]->getAttributeInt("Pos_y")),
+                             wxSize(data[i]->getAttributeInt("Width"), data[i]->getAttributeInt("Height")),
                              MainWin_FloatSequencer, (wxFrame *) SequencerFrame, &MainWindow::FloatSequencer);
-	   if (!data[i]->getAttributeInt(wxT("Floating")) == 1)
-	     split->SetSashPosition(data[i]->getAttributeInt(wxT("SashPos")));
+	   if (!data[i]->getAttributeInt("Floating") == 1)
+	     split->SetSashPosition(data[i]->getAttributeInt("SashPos"));
 	 }
 
-       else if (data[i]->getKey() == wxT("Rack"))
+       else if (data[i]->getKey() == "Rack")
 	 {
 	   wxCommandEvent evtFloatRack(wxEVT_COMMAND_MENU_SELECTED, MainWin_FloatRacks);
-	   SwitchDockedFloat(WindowMenu->IsChecked(MainWin_FloatRacks), data[i]->getAttributeInt(wxT("Floating")),
+	   SwitchDockedFloat(WindowMenu->IsChecked(MainWin_FloatRacks), data[i]->getAttributeInt("Floating"),
                              evtFloatRack,
-                             wxPoint(data[i]->getAttributeInt(wxT("Pos_x")), data[i]->getAttributeInt(wxT("Pos_y"))),
-                             wxSize(data[i]->getAttributeInt(wxT("Width")), data[i]->getAttributeInt(wxT("Height"))),
+                             wxPoint(data[i]->getAttributeInt("Pos_x"), data[i]->getAttributeInt("Pos_y")),
+                             wxSize(data[i]->getAttributeInt("Width"), data[i]->getAttributeInt("Height")),
                              MainWin_FloatRacks, (wxFrame *) RackFrame, &MainWindow::FloatRack);
-	   if (!data[i]->getAttributeInt(wxT("Floating")) == 1)
-	     split->SetSashPosition(data[i]->getAttributeInt(wxT("SashPos")));
+	   if (!data[i]->getAttributeInt("Floating") == 1)
+	     split->SetSashPosition(data[i]->getAttributeInt("SashPos"));
 	 }
      }
 }
@@ -2154,7 +2186,7 @@ void MainWindow::OnLoadML(wxCommandEvent &WXUNUSED(event))
 {
   LOG;
 
-    wxFileDialog dlg(this, _("Load Media Library"), wxT(""), wxT(""), _("Media Library file (*.xml)|*.xml"));
+    wxFileDialog dlg(this, "Load Media Library", "", "", "Media Library file (*.xml)|*.xml");
     if (dlg.ShowModal() == wxID_OK)
         MediaLibraryPanel->MLTreeView->LoadPatch(dlg.GetPath());
 }
@@ -2162,7 +2194,7 @@ void MainWindow::OnLoadML(wxCommandEvent &WXUNUSED(event))
 void MainWindow::OnSaveML(wxCommandEvent &WXUNUSED(event))
 {
   LOG;
-    wxFileDialog dlg(this, _("Save Media Library"), wxT(""), wxT(""), _("Media Library file (*.xml)|*.xml"), wxSAVE);
+    wxFileDialog dlg(this, "Save Media Library", "", "", "Media Library file (*.xml)|*.xml", wxFD_SAVE);
     if (dlg.ShowModal() == wxID_OK)
         MediaLibraryPanel->MLTreeView->OnSave(dlg.GetPath());
 }
@@ -2223,9 +2255,11 @@ BEGIN_DECLARE_EVENT_TYPES()
   EVT_BUTTON(FileLoader_Start, MainWindow::OnFileLoaderStart)
   EVT_BUTTON(FileLoader_Stop, MainWindow::OnFileLoaderStop)
 */
+#if !defined(__WXOSX__)
    EVT_MENU(MainWin_OpenVideo, MainWindow::OnOpenVideo)
    EVT_MENU(MainWin_CloseVideo, MainWindow::OnCloseVideo)
    EVT_MENU(MainWin_SeekVideo, MainWindow::OnSeekVideo)
+#endif
   //EVT_TEXT_MAXLEN(101010, MainWindow::OnSetPosition)
   //EVT_PLAYPOSITION(313131, MainWindow::OnSetPosition)
 END_EVENT_TABLE()

@@ -14,10 +14,10 @@
 //wxArrayString
 #include <wx/arrstr.h>
 
-#define WIRED_DEFAULT_PROJECT_NAME wxT("WiredProject")
+#define WIRED_DEFAULT_PROJECT_NAME "WiredProject"
 
 //define standard XML tags for the project file
-#define WIRED_TAG_WIREDDOC wxT("wiredDoc")
+#define WIRED_TAG_WIREDDOC "wiredDoc"
 
 typedef struct
 {
@@ -108,7 +108,7 @@ class SaveCenter : public WiredDocument
    * \param file The name of the file we want to save
    * \param path The path to the file to write.
    */
-  void		SaveFile(WiredDocument *doc, wxString file, wxString path = wxT(""));
+  void		SaveFile(WiredDocument *doc, wxString file, wxString path = "");
 
   /** Main function to call when loading a saved project.
    * It loads the project designated by getProjectPath().
@@ -119,7 +119,7 @@ class SaveCenter : public WiredDocument
    * \param filename the path to the external file.
    * \return The data contained in the external file.
    */
-  SaveElementArray	LoadFile(wxString filename, bool fullpath = false, wxString rootTag = wxT(""));
+  SaveElementArray	LoadFile(wxString filename, bool fullpath = false, wxString rootTag = "");
   SaveElementArray	LoadProjectFile(wxString filename);
   SaveElementArray	LoadLocalFile(wxString filename);
 
